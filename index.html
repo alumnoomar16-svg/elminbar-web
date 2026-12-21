@@ -208,6 +208,45 @@ footer a{text-decoration:none}footer a:hover{color:var(--sand)}
 .band .balanza{flex:0 0 auto;width:clamp(210px,26vw,290px)}
 .band .scale{width:100%;height:auto;display:block}
 @media(max-width:760px){.band .balanza{margin:4px auto 0;width:min(260px,70vw)}}
+/* Pop-up libro / La carta del Minbar */
+.newsov{position:fixed;inset:0;z-index:140;display:none;align-items:center;justify-content:center;padding:20px;background:radial-gradient(130% 120% at 50% 15%,#2a1815ee,#120a09f7);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+.newsov.on{display:flex;animation:ovin .55s ease}
+@keyframes ovin{from{opacity:0}to{opacity:1}}
+.newsx{position:absolute;top:18px;right:20px;width:46px;height:46px;border-radius:50%;border:1px solid #ffffff2e;background:#0000003a;color:#F1E6D6;font:300 26px/1 Mulish,sans-serif;cursor:pointer;display:grid;place-items:center;z-index:2}
+.newsx:hover{background:#00000060}
+.book{position:relative;width:clamp(290px,90vw,420px);aspect-ratio:1/1.2;perspective:2000px}
+.book.float{animation:bookbob 4.2s ease-in-out infinite}
+@keyframes bookbob{0%,100%{transform:translateY(0) rotate(-.5deg)}50%{transform:translateY(-13px) rotate(.5deg)}}
+.spread,.cover{position:absolute;inset:0;border-radius:8px 15px 15px 8px}
+.spread{background:linear-gradient(90deg,#ecdcbf,#fbf1dc 15%,#fdf5e4);box-shadow:0 34px 80px #000a,inset 12px 0 26px -14px #0007;display:flex;flex-direction:column;justify-content:center;gap:11px;padding:clamp(26px,6.5vw,40px);color:#2B1917;overflow:hidden}
+.spread::before{content:"";position:absolute;left:0;top:0;bottom:0;width:14px;background:linear-gradient(90deg,#0000002b,transparent)}
+.cover{transform-origin:left center;transform-style:preserve-3d;transition:transform 1.05s cubic-bezier(.6,.02,.2,1);background:linear-gradient(135deg,#5c372b,#3e2522 58%,#2c1915);box-shadow:0 34px 80px #000b;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:15px;text-align:center;color:var(--sand);cursor:pointer;backface-visibility:hidden}
+.book.open .cover{transform:rotateY(-160deg)}
+.cover::before{content:"";position:absolute;inset:15px;border:1.5px solid #c9a88761;border-radius:5px;box-shadow:inset 0 0 0 4px #00000026,inset 0 0 0 5.5px #c9a88730;pointer-events:none}
+.cover .mark{width:86px;color:var(--sand);filter:drop-shadow(0 5px 12px #0008)}
+.cover .ctitle{font:400 31px/1 Marcellus,serif;letter-spacing:.02em;margin:0}
+.cover .csub{font:600 11.5px Mulish,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#d9bf99cf;margin:0}
+.cover .ohint{position:absolute;bottom:26px;display:inline-flex;align-items:center;gap:8px;font:600 13px Mulish,sans-serif;letter-spacing:.05em;color:#ecd3ac;animation:hintp 1.9s ease-in-out infinite}
+.cover .ohint svg{width:16px;height:16px}
+@keyframes hintp{0%,100%{opacity:.55;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
+.cover .cnr{position:absolute;width:15px;height:15px;border:1.5px solid #c9a8878c}
+.cover .k1{top:21px;left:21px;border-right:0;border-bottom:0}.cover .k2{top:21px;right:21px;border-left:0;border-bottom:0}
+.cover .k3{bottom:21px;left:21px;border-right:0;border-top:0}.cover .k4{bottom:21px;right:21px;border-left:0;border-top:0}
+.spread .nk{font:600 11px Mulish,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#9A4E36}
+.spread h3{font:400 clamp(24px,6.5vw,31px) Marcellus,serif;margin:3px 0 0;line-height:1.08}
+.spread .lead2{margin:0;font-size:14px;line-height:1.5;color:#4b3b34}
+.spread form{display:flex;flex-direction:column;gap:10px;margin-top:5px}
+.spread form input{width:100%;padding:13px 14px;border:1px solid #0000002e;border-radius:11px;background:#fff8ec;color:#2B1917;font:400 15px Mulish,sans-serif}
+.spread form input:focus{outline:none;border-color:#9A4E36;box-shadow:0 0 0 3px #9a4e3622}
+.spread form .btn{width:100%;justify-content:center;margin-top:2px}
+.spread .fine{font-size:11.5px;color:#6a564d;margin:2px 0 0;text-align:center}
+.spread .npmsg{min-height:0;font-size:13px;color:#9A4E36;font-weight:600}
+.spread .npmsg:empty{display:none}
+.npthanks{text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px}
+.npthanks .tk{width:52px;height:52px;border-radius:50%;background:#9A4E36;display:grid;place-items:center}
+.npthanks .tk svg{width:28px;height:28px;stroke:#fff;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.npthanks h3{margin:0}
+@media(prefers-reduced-motion:reduce){.book.float,.cover .ohint{animation:none}}
 .shero{background:var(--brown);color:#F1E6D6;position:relative;overflow:hidden}
 .shero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:40px;align-items:center;padding-block:clamp(48px,7vw,96px)}
 .shero h1{font-size:clamp(38px,5.4vw,62px);color:#F6ECDD;margin:18px 0 20px}
@@ -839,7 +878,58 @@ addEventListener('hashchange',()=>show(false));
 show(true);
 (function(){const box=document.getElementById('spembed');if(box&&!IS_PREVIEW){const id=box.getAttribute('data-show');const f=document.createElement('iframe');f.src='https://open.spotify.com/embed/show/'+id+'?utm_source=generator&theme=0';f.width='100%';f.height='232';f.loading='lazy';f.title='Reproductor de El Minbar en Spotify';f.setAttribute('frameborder','0');f.setAttribute('allow','autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture');f.style.cssText='border:0;border-radius:14px';box.innerHTML='';box.appendChild(f)}})();
 (function(){var v=document.getElementById('btsvid');if(!v)return;v.muted=true;v.defaultMuted=true;v.setAttribute('muted','');var go=function(){v.muted=true;var p=v.play();if(p&&p.catch)p.catch(function(){})};['loadeddata','canplay','canplaythrough'].forEach(function(e){v.addEventListener(e,go)});go();if(v.readyState<2){try{v.load()}catch(e){}}document.addEventListener('visibilitychange',function(){if(!document.hidden)go()});var once=function(){go();window.removeEventListener('touchstart',once);window.removeEventListener('pointerdown',once)};window.addEventListener('touchstart',once,{passive:true});window.addEventListener('pointerdown',once,{passive:true})})();
+document.addEventListener('DOMContentLoaded',function(){var KEY='mnb_news';try{if(localStorage.getItem(KEY)==='done'||localStorage.getItem(KEY)==='seen')return}catch(e){}
+var ov=document.getElementById('newsov');if(!ov)return;var book=document.getElementById('nbook');
+var mark=function(v){try{localStorage.setItem(KEY,v)}catch(e){}};var opened=false;
+var openBook=function(){if(opened)return;opened=true;book.classList.remove('float');book.classList.add('open');setTimeout(function(){var f=document.getElementById('npname');if(f)f.focus()},720)};
+book.addEventListener('click',function(e){if(!opened&&!e.target.closest('form'))openBook()});
+var esc=function(e){if(e.key==='Escape')closeOv()};
+var closeOv=function(){ov.classList.remove('on');mark('seen');document.removeEventListener('keydown',esc)};
+document.getElementById('newsx').addEventListener('click',closeOv);
+ov.addEventListener('click',function(e){if(e.target===ov)closeOv()});
+setTimeout(function(){if(!document.hidden){ov.classList.add('on');book.classList.add('float');document.addEventListener('keydown',esc)}},5000);
+var f=document.getElementById('npform'),msg=document.getElementById('npmsg'),th=document.getElementById('npthanks');
+f.addEventListener('submit',async function(e){e.preventDefault();
+var nombre=document.getElementById('npname').value.trim(),email=document.getElementById('npmail').value.trim();var falta=[];
+if(!nombre)falta.push('tu nombre');if(!email)falta.push('tu correo');else if(!okMail(email))falta.push('un correo válido');
+if(falta.length){msg.textContent=falta.length===1?'Solo te falta '+falta[0]+'.':'Te faltan '+falta.slice(0,-1).join(', ')+' y '+falta[falta.length-1]+'.';return}
+var btn=f.querySelector('button[type=submit]');btn.disabled=true;var prev=btn.textContent;btn.textContent='Enviando…';msg.textContent='';
+var done=function(){mark('done');f.hidden=true;th.hidden=false};
+if(IS_PREVIEW){setTimeout(done,500);return}
+try{var r=await fetch('https://formsubmit.co/ajax/'+DEST_MAIL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'Nueva suscripción — La carta del Minbar',_template:'table',_captcha:'false',Nombre:nombre,Email:email,Origen:'Pop-up del libro'})});
+var d=await r.json();if(d.success===true||d.success==='true'){done()}else{msg.textContent='Uy, no se ha podido enviar ahora mismo. Inténtalo otra vez.';btn.disabled=false;btn.textContent=prev}}
+catch(err){msg.textContent='Uy, revisa tu conexión e inténtalo otra vez.';btn.disabled=false;btn.textContent=prev}});
+});
 }
 </script>
+<div class="newsov" id="newsov" role="dialog" aria-modal="true" aria-label="Suscríbete a La carta del Minbar">
+<button class="newsx" id="newsx" type="button" aria-label="Cerrar">✕</button>
+<div class="book" id="nbook">
+<div class="spread">
+<form id="npform" novalidate>
+<span class="nk">La carta del Minbar</span>
+<h3>Súbete al minbar</h3>
+<p class="lead2">Déjanos tu nombre y tu correo y recibe cada semana una carta: una reflexión sobre el islam, el nuevo episodio y algo para recapacitar. In sha Allah.</p>
+<input id="npname" type="text" autocomplete="name" placeholder="Tu nombre">
+<input id="npmail" type="email" autocomplete="email" placeholder="Tu correo">
+<button class="btn b-brick" type="submit">Quiero recibir la carta</button>
+<div class="npmsg" id="npmsg" aria-live="polite"></div>
+<p class="fine">Sin spam. Te das de baja cuando quieras.</p>
+</form>
+<div class="npthanks" id="npthanks" hidden>
+<div class="tk" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div>
+<h3>¡Bienvenido al minbar!</h3>
+<p class="lead2">Ya formas parte de La carta del Minbar. Revisa tu correo: pronto recibirás la primera. In sha Allah.</p>
+</div>
+</div>
+<div class="cover">
+<span class="cnr k1"></span><span class="cnr k2"></span><span class="cnr k3"></span><span class="cnr k4"></span>
+<span class="mark"></span>
+<p class="ctitle">El Minbar</p>
+<p class="csub">La carta del Minbar</p>
+<span class="ohint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v13M3 5.5C6 4 9.5 4 12 6c2.5-2 6-2 9-.5V18c-3-1.5-6.5-1.5-9 0-2.5-1.5-6-1.5-9 0z"/></svg>Abre el libro</span>
+</div>
+</div>
+</div>
 </body>
 </html>
