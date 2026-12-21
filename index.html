@@ -530,7 +530,7 @@ details p{color:var(--soft);margin-top:10px;max-width:70ch}
 <section class="sec about" id="nosotros">
 <div class="wrap"><h2 class="abouthead">La historia de El Minbar</h2></div>
 <div class="wrap agrid">
-<div class="quote"><div class="btsvid"><video src="elminbar-bts.mp4" poster="bts-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Detrás de cámaras de El Minbar"></video></div></div>
+<div class="quote"><div class="btsvid"><video id="btsvid" src="elminbar-bts.mp4" poster="bts-poster.jpg" autoplay muted loop playsinline webkit-playsinline disablepictureinpicture preload="auto" aria-label="Detrás de cámaras de El Minbar"></video></div></div>
 <div>
 <h2>Sobre El Minbar</h2>
 <p class="lead">El Minbar nació de algo muy sencillo: las ganas de unir a nuestra comunidad. Lo fundé pensando en nosotros, los musulmanes, en todo lo que podemos darnos cuando nos escuchamos y nos ayudamos de verdad.</p>
@@ -805,6 +805,7 @@ loader.classList.add('on');setTimeout(()=>{go();setTimeout(()=>loader.classList.
 addEventListener('hashchange',()=>show(false));
 show(true);
 (function(){const box=document.getElementById('spembed');if(box&&!IS_PREVIEW){const id=box.getAttribute('data-show');const f=document.createElement('iframe');f.src='https://open.spotify.com/embed/show/'+id+'?utm_source=generator&theme=0';f.width='100%';f.height='232';f.loading='lazy';f.title='Reproductor de El Minbar en Spotify';f.setAttribute('frameborder','0');f.setAttribute('allow','autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture');f.style.cssText='border:0;border-radius:14px';box.innerHTML='';box.appendChild(f)}})();
+(function(){var v=document.getElementById('btsvid');if(!v)return;v.muted=true;v.defaultMuted=true;v.setAttribute('muted','');var go=function(){v.muted=true;var p=v.play();if(p&&p.catch)p.catch(function(){})};['loadeddata','canplay','canplaythrough'].forEach(function(e){v.addEventListener(e,go)});go();if(v.readyState<2){try{v.load()}catch(e){}}document.addEventListener('visibilitychange',function(){if(!document.hidden)go()});var once=function(){go();window.removeEventListener('touchstart',once);window.removeEventListener('pointerdown',once)};window.addEventListener('touchstart',once,{passive:true});window.addEventListener('pointerdown',once,{passive:true})})();
 }
 </script>
 </body>
