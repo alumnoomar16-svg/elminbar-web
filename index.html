@@ -381,7 +381,7 @@ details p{color:var(--soft);margin-top:10px;max-width:70ch}
 .cthanks p{margin:0 auto 16px;max-width:30ch;color:var(--ink)}
 .linklike{background:none;border:0;color:var(--brick);font-weight:700;cursor:pointer;font-size:15px;text-decoration:underline;padding:6px}
 @keyframes cfade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.spembed{margin:16px 0 10px}
+.spembed{margin:16px 0 10px;max-width:460px}
 .spcard{display:flex;align-items:center;gap:14px;background:#121212;color:#fff;border-radius:14px;padding:12px 16px 12px 12px;text-decoration:none;box-shadow:0 12px 30px -16px rgba(0,0,0,.6)}
 .spcover{width:56px;height:56px;border-radius:8px;object-fit:cover;flex:none}
 .spinfo{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
@@ -876,7 +876,7 @@ if(v===shown||first){go();return}
 loader.classList.add('on');setTimeout(()=>{go();setTimeout(()=>loader.classList.remove('on'),150)},matchMedia('(prefers-reduced-motion: reduce)').matches?100:900)};
 addEventListener('hashchange',()=>show(false));
 show(true);
-(function(){const box=document.getElementById('spembed');if(box&&!IS_PREVIEW){const id=box.getAttribute('data-show');const f=document.createElement('iframe');f.src='https://open.spotify.com/embed/show/'+id+'?utm_source=generator&theme=0';f.width='100%';f.height='232';f.loading='lazy';f.title='Reproductor de El Minbar en Spotify';f.setAttribute('frameborder','0');f.setAttribute('allow','autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture');f.style.cssText='border:0;border-radius:14px';box.innerHTML='';box.appendChild(f)}})();
+(function(){const box=document.getElementById('spembed');if(box&&!IS_PREVIEW){const id=box.getAttribute('data-show');const f=document.createElement('iframe');f.src='https://open.spotify.com/embed/show/'+id+'?utm_source=generator&theme=0';f.width='100%';f.height='152';f.loading='lazy';f.title='Reproductor de El Minbar en Spotify';f.setAttribute('frameborder','0');f.setAttribute('allow','autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture');f.style.cssText='border:0;border-radius:14px';box.innerHTML='';box.appendChild(f)}})();
 (function(){var v=document.getElementById('btsvid');if(!v)return;v.muted=true;v.defaultMuted=true;v.setAttribute('muted','');var go=function(){v.muted=true;var p=v.play();if(p&&p.catch)p.catch(function(){})};['loadeddata','canplay','canplaythrough'].forEach(function(e){v.addEventListener(e,go)});go();if(v.readyState<2){try{v.load()}catch(e){}}document.addEventListener('visibilitychange',function(){if(!document.hidden)go()});var once=function(){go();window.removeEventListener('touchstart',once);window.removeEventListener('pointerdown',once)};window.addEventListener('touchstart',once,{passive:true});window.addEventListener('pointerdown',once,{passive:true})})();
 document.addEventListener('DOMContentLoaded',function(){var KEY='mnb_news';try{if(localStorage.getItem(KEY)==='done'||localStorage.getItem(KEY)==='seen')return}catch(e){}
 var ov=document.getElementById('newsov');if(!ov)return;var book=document.getElementById('nbook');
