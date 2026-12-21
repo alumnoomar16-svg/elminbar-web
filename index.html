@@ -897,7 +897,9 @@ show(true);
 document.addEventListener('DOMContentLoaded',function(){var KEY='mnb_news';var force=/libro/i.test(location.hash)||/[?&]libro/i.test(location.search);try{if(!force&&(localStorage.getItem(KEY)==='done'||localStorage.getItem(KEY)==='seen'))return}catch(e){}
 var ov=document.getElementById('newsov');if(!ov)return;var book=document.getElementById('nbook');
 var mark=function(v){try{localStorage.setItem(KEY,v)}catch(e){}};var opened=false,spoke=false;
-var speak=function(){if(spoke)return;var S=window.speechSynthesis;if(!S)return;try{S.cancel();if(S.resume)S.resume();var u=new SpeechSynthesisUtterance('Abre el libro');u.lang='es-ES';u.rate=.84;u.pitch=.72;u.volume=1;var vs=S.getVoices()||[];var pick=vs.filter(function(x){return /es(-|_)/i.test(x.lang)||/spanish|español/i.test(x.name)});var male=pick.filter(function(x){return /(jorge|diego|pablo|carlos|enrique|miguel|male|hombre)/i.test(x.name)});var v=male[0]||pick[0];if(v)u.voice=v;u.onstart=function(){spoke=true};S.speak(u)}catch(e){}};
+var voz=document.getElementById('nvoz');
+var ttsSpeak=function(){var S=window.speechSynthesis;if(!S)return;try{S.cancel();if(S.resume)S.resume();var u=new SpeechSynthesisUtterance('Abre el libro y súbete al minbar');u.lang='es-ES';u.rate=.82;u.pitch=.6;u.volume=1;var vs=S.getVoices()||[];var pick=vs.filter(function(x){return /es(-|_)/i.test(x.lang)||/spanish|español/i.test(x.name)});var male=pick.filter(function(x){return /(jorge|diego|pablo|carlos|enrique|miguel|male|hombre)/i.test(x.name)});var vv=male[0]||pick[0];if(vv)u.voice=vv;u.onstart=function(){spoke=true};S.speak(u)}catch(e){}};
+var speak=function(){if(spoke)return;if(voz){try{voz.currentTime=0;voz.volume=1;var p=voz.play();if(p&&p.then){p.then(function(){spoke=true}).catch(function(){ttsSpeak()});return}spoke=true;return}catch(e){}}ttsSpeak()};
 try{if(window.speechSynthesis)window.speechSynthesis.onvoiceschanged=function(){if(!spoke&&ov.classList.contains('on'))speak()}}catch(e){}
 var armSpeak=function(){var g=function(){speak();window.removeEventListener('pointerdown',g);window.removeEventListener('touchstart',g);window.removeEventListener('keydown',g)};window.addEventListener('pointerdown',g,{passive:true});window.addEventListener('touchstart',g,{passive:true});window.addEventListener('keydown',g)};
 var openBook=function(){if(opened)return;opened=true;speak();book.classList.remove('float');book.classList.add('open');setTimeout(function(){var el=document.getElementById('npname');if(el)el.focus()},760)};
@@ -925,6 +927,7 @@ catch(err){msg.textContent='Uy, revisa tu conexión e inténtalo otra vez.';btn.
 </script>
 <div class="newsov" id="newsov" role="dialog" aria-modal="true" aria-label="Suscríbete a La carta del Minbar">
 <button class="newsx" id="newsx" type="button" aria-label="Cerrar">✕</button>
+<audio id="nvoz" src="elminbar-voz.mp3" preload="auto" playsinline></audio>
 <div class="book" id="nbook">
 <div class="openbook">
 <div class="pg pg-l">
