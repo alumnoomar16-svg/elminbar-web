@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>El Minbar · Podcast</title>
-<meta name="claude:search" content="Versión de la web del podcast El Minbar, para la comunidad musulmana en España. Página de inicio con portada ilustrada, página de la suscripción SADAQAH y de las aportaciones, pantalla de carga con el logo de un arco andalusí, último episodio, listado de episodios con enlaces a YouTube y Spotify, sobre nosotros, newsletter y contacto. Estilo cálido en marrón oscuro y arena con tipografía serif elegante.">
+<meta name="claude:search" content="Versión de la web del podcast El Minbar, para la comunidad musulmana en España. Página de inicio con portada ilustrada, página de La Sadaqah, la comunidad de suscriptores del podcast, y de las aportaciones, pantalla de carga con el logo de un arco andalusí, último episodio, listado de episodios con enlaces a YouTube y Spotify, sobre nosotros, newsletter y contacto. Estilo cálido en marrón oscuro y arena con tipografía serif elegante.">
 <link rel="preload" as="image" href="cookies-papel-movil.webp" media="(max-width:560px)">
 <link rel="preload" as="image" href="cookies-papel.webp" media="(min-width:561px)">
 <style>
@@ -450,13 +450,15 @@ footer a{text-decoration:none}footer a:hover{color:var(--sand)}
 .shero .big{color:var(--sand);justify-self:center;width:min(280px,70%)}
 .back{color:var(--sand);font-weight:700;text-decoration:none;font-size:15px}
 .sadh{background:#150d09;isolation:isolate}
-.sadh .sfoto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 60%;z-index:-2}
+.sjar{position:absolute;z-index:-2;top:0;bottom:0;right:max(0px,calc((100vw - 1320px)/2));width:min(58%,760px);-webkit-mask-image:linear-gradient(90deg,#0000,#000 34%,#000 82%,#0009);mask-image:linear-gradient(90deg,#0000,#000 34%,#000 82%,#0009)}
+.sjar>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%}
 .svid{opacity:0;transition:opacity .8s ease;pointer-events:none}.svid.on{opacity:1}.svid::-webkit-media-controls{display:none!important}
-.sadh::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#150d09e6 0,#150d09b8 38%,#150d0900 66%)}
-.sadh .wrap{min-height:min(640px,82vh)}
-.shero.sadh h1{margin-bottom:0;font-size:clamp(40px,6vw,76px);line-height:1.1}
-.sar{white-space:nowrap;color:var(--sand)}.sar bdi{font-family:"Amiri Quran","Amiri",serif;font-size:.86em;line-height:1}
-.slema{font:400 clamp(24px,3vw,36px)/1.25 Marcellus,serif;color:var(--sand);margin:10px 0 18px}
+.sadh .wrap{min-height:min(720px,86vh)}
+.shero.sadh h1{margin:0;font-size:clamp(50px,7vw,92px);line-height:1.05}
+.scom{margin:22px 0 10px;font-weight:700;font-size:17px;color:var(--sand)}
+.slema{font:400 clamp(24px,2.8vw,34px)/1.25 Marcellus,serif;color:var(--sand);margin:10px 0 18px}
+.sadh .lead{max-width:50ch}
+.spre{margin:22px 0 0;color:#D9C5AC}.spre b{font:400 clamp(26px,2.6vw,32px)/1 Marcellus,serif;color:#F6ECDD;margin-right:8px}
 .sadcab{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:24px clamp(28px,5vw,72px);align-items:start}
 .sadhadiz{margin:0}.sadhadiz p{font:400 clamp(19px,2vw,23px)/1.5 Marcellus,serif;margin:0 0 10px}
 .sadhadiz cite{font-style:normal;color:var(--soft);font-size:15px}.sadhadiz a{color:var(--brick)}
@@ -464,18 +466,31 @@ footer a{text-decoration:none}footer a:hover{color:var(--sand)}
 .sadlista li{border-top:2px solid var(--sand);padding-top:18px}
 .sadlista h3{font-size:22px;line-height:1.25}.sadlista p{color:var(--soft);font-size:16px;margin-top:8px}
 .sadlista .don{border-color:var(--brick)}.sadlista .don h3{color:var(--brick)}
-.sadhoja{position:relative;margin:clamp(56px,7vw,88px) auto 0;max-width:880px;padding:clamp(48px,6vw,68px) clamp(34px,8vw,96px);background:url(cookies-papel.webp) center/100% 100% no-repeat;color:#2F1C16;text-align:center;scroll-margin-top:110px;filter:drop-shadow(0 16px 26px #3e25223d)}
-.sadhoja h2{color:#3E2522;font-size:clamp(28px,3.6vw,40px)}.sadhoja p{max-width:54ch;margin:12px auto 0;color:#4a3026}
+.sadhoja{position:relative;margin:clamp(48px,6vw,76px) auto 0;max-width:1040px;padding:clamp(48px,6vw,72px) clamp(34px,7vw,84px);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,4vw,52px);align-items:center;background:url(cookies-papel.webp) center/100% 100% no-repeat;color:#2F1C16;scroll-margin-top:110px;filter:drop-shadow(0 16px 26px #3e25223d)}
+.sadhoja h2{color:#3E2522;font-size:clamp(28px,3.2vw,38px)}.sadhoja p{margin:12px 0 0;color:#4a3026}
 .sadhoja .small{font-size:14px}
-.sadsello{position:absolute;width:86px;height:auto;top:-34px;left:50%;transform:translateX(-50%)}
-#sadform{display:grid;grid-template-columns:1fr 1fr auto;gap:14px;align-items:end;margin-top:24px;text-align:left}
+.carne{position:relative;container-type:inline-size;aspect-ratio:1038/666;transform:rotate(-2.5deg);transition:transform .5s cubic-bezier(.2,.8,.3,1);filter:drop-shadow(0 14px 16px #2b19177a)}
+.carne:hover{transform:rotate(0) scale(1.02)}
+.carne>img:first-child{display:block;width:100%;height:100%;border-radius:5.2% / 8.2%}
+.cartit,.carnom{position:absolute;left:9%;color:#dcb972;font-family:Marcellus,serif;text-shadow:0 1px 0 #f7e2ae40,0 -1px 1px #140a07}
+.cartit{top:13%;font-size:7.6cqw;line-height:1.1}
+.carnom{bottom:15%;max-width:64%;font-size:calc(7.4cqw / var(--n,1));line-height:1.15;opacity:.5;white-space:nowrap;transition:opacity .3s}.carnom.puesto{opacity:1}
+.carsello{position:absolute;right:5%;bottom:-9%;width:25%;height:auto;opacity:0}
+.sellado .carsello{animation:sella .5s cubic-bezier(.5,0,.9,.5) forwards}
+@keyframes sella{0%{opacity:0;transform:scale(2.4) rotate(-18deg)}70%{opacity:1;transform:scale(.94) rotate(6deg)}100%{opacity:1;transform:scale(1) rotate(6deg)}}
+#sadform{display:grid;gap:14px;margin-top:20px}
 #sadform label{font-weight:700;font-size:14.5px;color:#3E2522}
 #sadform input{display:block;width:100%;min-height:50px;margin-top:6px;padding:10px 14px;border:1.5px solid #8a6a4c;border-radius:10px;background:#fff8ea;color:#2F1C16;font:500 16px Mulish,sans-serif}
 #sadform .btn{min-height:50px;justify-content:center}
 .sadhoja .sadmsg{font-weight:700;color:#7E1F1A}.sadmsg:empty{display:none}#sadok:focus{outline:none}
+@media(prefers-reduced-motion:reduce){.sellado .carsello{animation:none;opacity:1}.carne{transition:none}}
 @media(max-width:1000px){.sadlista{grid-template-columns:1fr 1fr}}
-@media(max-width:860px){.sadcab{grid-template-columns:1fr}.sadh .wrap{min-height:0;padding-bottom:min(88vw,560px)}.sadh .sfoto{top:auto;height:auto;aspect-ratio:4/5;object-position:50% 100%}.sadh::before{background:linear-gradient(#150d09 0,#150d09 calc(100% - 125vw),#150d0999 calc(100% - 95vw),#150d0900 calc(100% - 66vw))}}
-@media(max-width:640px){.sadlista{grid-template-columns:1fr;gap:24px}#sadform{grid-template-columns:1fr}.sadhoja{background-image:url(cookies-papel-movil.webp);padding:64px 34px 54px}}
+@media(max-width:860px){.sadcab{grid-template-columns:1fr}.sadh .wrap>div{max-width:min(54%,420px)}.sadh .wrap{min-height:680px}}
+@media(min-width:1321px){.sjar{-webkit-mask-image:linear-gradient(90deg,#0000,#000 34%,#000 70%,#0000);mask-image:linear-gradient(90deg,#0000,#000 34%,#000 70%,#0000)}}
+@media(max-width:640px){.sjar::after{content:"";background:linear-gradient(#150d09d9,#150d0900 24%)}.sadh .back{color:#F1E6D6}.sadh .wrap{min-height:0;align-items:start;padding-top:22px;padding-bottom:44px}.sadh .wrap>div{max-width:none}.sadh .scom{margin-top:min(66vw,330px)}.sadh .ctas .btn{flex:1 1 auto;justify-content:center}
+.sjar{bottom:auto;right:0;width:100%;height:min(104vw,520px);-webkit-mask-image:linear-gradient(#000 52%,#0000 90%);mask-image:linear-gradient(#000 52%,#0000 90%)}.sjar>*{object-position:50% 56%}.spre b{display:block;margin:0 0 6px}}
+@media(max-width:640px){.sadlista{grid-template-columns:1fr;gap:24px}}
+@media(max-width:760px){.sadhoja{grid-template-columns:1fr;background-image:url(cookies-papel-movil.webp);padding:48px 30px 52px}}
 .once{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 .amt{min-height:48px;min-width:84px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:700 17px Mulish,sans-serif;cursor:pointer}
 .amt[aria-pressed=true]{background:var(--brown);color:var(--sand);border-color:var(--brown)}
@@ -842,7 +857,7 @@ details p{color:var(--soft);margin-top:10px;max-width:70ch}
 </div>
 </section>
 
-<section class="band"><div class="wrap"><div class="bandtext"><h2>El Minbar se sostiene gracias a ti</h2><p>Apoyar El Minbar es sadaqa yaria: una ayuda que sigue dando su fruto. Cada persona que escucha, aprende o se acerca a su fe a través de este podcast es parte de tu recompensa, in sha Allah. No tenemos anunciantes que nos marquen el tono, solo te tenemos a ti. Ayúdanos a que siga saliendo cada semana.</p><a class="btn b-sand" href="#apoyar">Conoce SADAQAH</a></div><div class="balanza">
+<section class="band"><div class="wrap"><div class="bandtext"><h2>El Minbar se sostiene gracias a ti</h2><p>Apoyar El Minbar es sadaqa yaria: una ayuda que sigue dando su fruto. Cada persona que escucha, aprende o se acerca a su fe a través de este podcast es parte de tu recompensa, in sha Allah. No tenemos anunciantes que nos marquen el tono, solo te tenemos a ti. Ayúdanos a que siga saliendo cada semana.</p><a class="btn b-sand" href="#apoyar">Conoce La Sadaqah</a></div><div class="balanza">
 <div class="bal" id="bal" role="img" aria-label="Una balanza: tu sadaqah pesa más que lo de esta vida">
 <img class="bpie" src="balanza-pie.webp" width="380" height="970" alt="">
 <div class="bbarra"><div class="bpl oro"><img src="balanza-luz.webp" width="460" height="621" alt=""><span class="bluz"><i></i><i></i><i></i><i></i><i></i></span></div><div class="bpl vida"><img src="balanza-vida.webp" width="460" height="631" alt=""></div><img src="balanza-barra.webp" width="1000" height="192" alt=""></div>
@@ -883,18 +898,20 @@ details p{color:var(--soft);margin-top:10px;max-width:70ch}
 </main>
 
 <main id="apoyar-page" class="view" hidden>
-<section class="shero sadh"><picture><source media="(max-width:860px)" srcset="sadaqah-brote-movil.webp"><img class="sfoto" src="sadaqah-brote.webp" width="1920" height="1080" alt=""></picture><video class="sfoto svid" id="brote" muted loop playsinline webkit-playsinline disablepictureinpicture preload="none" aria-hidden="true" tabindex="-1"></video><div class="wrap">
+<section class="shero sadh"><div class="sjar"><img src="sadaqah-jardin.webp" width="1080" height="1440" alt=""><video class="svid" id="vivo" src="sadaqah-vivo.mp4" muted loop playsinline webkit-playsinline disablepictureinpicture preload="none" aria-hidden="true" tabindex="-1"></video><video class="svid" id="crece" src="sadaqah-palmera.mp4" poster="sadaqah-semilla.webp" muted playsinline webkit-playsinline disablepictureinpicture preload="none" aria-hidden="true" tabindex="-1"></video></div><div class="wrap">
 <div>
 <a class="back" href="#inicio">← Volver al inicio</a>
-<h1>SADAQAH <span class="sar">(<bdi lang="ar">صدقة</bdi>)</span></h1>
+<p class="scom">La comunidad de El Minbar</p>
+<h1>La Sadaqah</h1>
 <p class="slema">Siembra para el paraíso</p>
-<p class="lead">Cada paso cuenta. Cada bien deja huella. Una comunidad para aprender, viajar, compartir y contribuir.</p>
-<div class="ctas"><a class="btn b-sand" href="#avisame">Avísame cuando abra</a><a class="btn b-line" href="#planes">Qué incluirá</a></div>
+<p class="lead">Toda palmera empieza con una semilla. La Sadaqah es el punto de encuentro de quienes escuchamos El Minbar: una comunidad para aprender, viajar, compartir y contribuir. Cada paso cuenta. Cada bien deja huella.</p>
+<p class="spre"><b>Muy pronto</b> suscripción mensual, sin permanencia</p>
+<div class="ctas"><a class="btn b-sand" href="#avisame">Entrar en La Sadaqah</a><a class="btn b-line" href="#planes">Qué tendrás dentro</a></div>
 </div>
 </div></section>
 
 <section class="sec" id="planes"><div class="wrap">
-<div class="sadcab"><h2>Qué incluirá</h2>
+<div class="sadcab"><h2>Dentro de La Sadaqah</h2>
 <blockquote class="sadhadiz"><p>«Ningún musulmán planta un árbol o siembra una semilla de la que luego coma un ave, una persona o un animal, sin que eso le cuente como sadaqah».</p><cite>El Profeta Muhammad ﷺ&lrm;, <a href="https://sunnah.com/bukhari:2320" target="_blank" rel="noopener">Sahih al-Bujari 2320</a></cite></blockquote></div>
 <ul class="sadlista">
 <li><h3>Entradas para asistir en persona</h3><p>Vive la grabación detrás de cámaras, en el Minbar, y pregúntale al invitado lo que quieras.</p></li>
@@ -906,13 +923,14 @@ details p{color:var(--soft);margin-top:10px;max-width:70ch}
 <li><h3>Libros y guías</h3><p>Para seguir aprendiendo sobre el islam.</p></li>
 <li class="don"><h3>El 15 % va a donaciones</h3><p>De cada suscripción, un 15 % irá destinado a las donaciones de Arahma Tours.</p></li>
 </ul>
-<div class="sadhoja" id="avisame"><img class="sadsello" src="cookies-sello.webp" alt="" loading="lazy">
-<div id="sadpide"><h2>Avísame cuando abra</h2>
-<p>SADAQAH todavía no está abierta. Déjanos tu correo y te escribiremos el día que puedas unirte, con el precio y todos los detalles.</p>
-<form id="sadform" novalidate><label>Nombre<input id="sadn" autocomplete="given-name" maxlength="80"></label><label>Correo electrónico<input id="sade" type="email" autocomplete="email" inputmode="email" maxlength="120"></label><button class="btn b-dark" type="submit">Avísame</button></form>
+<div class="sadhoja" id="avisame">
+<div class="carne" id="carne" aria-hidden="true"><img src="club-carne.webp" width="1038" height="666" alt="" loading="lazy"><span class="cartit">La Sadaqah</span><span class="carnom" id="carnom">Tu nombre</span><img class="carsello" src="cookies-sello.webp" alt="" loading="lazy"></div>
+<div><div id="sadpide"><h2>Tu carné te espera</h2>
+<p>La Sadaqah todavía no está abierta. Escribe tu nombre en el carné y déjanos tu correo: te avisaremos el día que puedas entrar, con el precio y todos los detalles.</p>
+<form id="sadform" novalidate><label>Tu nombre<input id="sadn" autocomplete="given-name" maxlength="32"></label><label>Tu correo<input id="sade" type="email" autocomplete="email" inputmode="email" maxlength="120"></label><button class="btn b-dark" type="submit">Avísame cuando abra</button></form>
 <p class="sadmsg" id="sadmsg" role="status"></p>
-<p class="small">Sin pagar nada ahora. Solo usaremos tu correo para avisarte de SADAQAH.</p></div>
-<div id="sadok" tabindex="-1" hidden><h2>Tu semilla está plantada</h2><p>Te escribiremos en cuanto abra SADAQAH, in sha Allah.</p></div>
+<p class="small">Sin pagar nada ahora. Solo usaremos tu correo para avisarte de La Sadaqah.</p></div>
+<div id="sadok" tabindex="-1" hidden><h2>Tu semilla está plantada</h2><p>Te escribiremos en cuanto abra La Sadaqah, in sha Allah.</p></div></div>
 </div>
 </div></section>
 
@@ -942,7 +960,7 @@ details p{color:var(--soft);margin-top:10px;max-width:70ch}
 </div></section>
 
 <section class="sec about" id="faq"><div class="wrap split">
-<div><h2>Preguntas frecuentes</h2><p class="lead">Si te queda alguna duda, escríbenos desde la página de contacto.</p><div class="ctas"><a class="btn b-sand" href="#planes">Ver SADAQAH</a></div></div>
+<div><h2>Preguntas frecuentes</h2><p class="lead">Si te queda alguna duda, escríbenos desde la página de contacto.</p><div class="ctas"><a class="btn b-sand" href="#planes">Ver La Sadaqah</a></div></div>
 <div id="faqs"></div>
 </div></section>
 </main>
@@ -1166,9 +1184,9 @@ if(d.success===true||d.success==='true'){m.textContent='';mostrarGracias()}
 else{m.textContent='Uy, no se ha podido enviar ahora mismo. Inténtalo de nuevo en un momento.'}}
 catch(err){m.textContent='Uy, no se ha podido enviar. Revisa tu conexión e inténtalo de nuevo.'}
 finally{btn.disabled=false;btn.textContent=prev}});
-const faqs=[['¿Qué es SADAQAH?','Es la suscripción de El Minbar: una comunidad con ventajas para quienes quieren aprender, viajar, compartir y contribuir. Un 15 % de cada suscripción irá a las donaciones de Arahma Tours.'],
+const faqs=[['¿Qué es La Sadaqah?','Es la comunidad de El Minbar. Se entra con una suscripción mensual y tiene ventajas para quienes quieren aprender, viajar, compartir y contribuir. Un 15 % de cada suscripción irá a las donaciones de Arahma Tours.'],
 ['¿Cuándo abre y cuánto costará?','Todavía no está abierta. Déjanos tu correo en esta página y te avisaremos con la fecha y el precio.'],
-['¿Podré cancelar cuando quiera?','Sí. SADAQAH no tendrá permanencia.'],
+['¿Podré cancelar cuando quiera?','Sí. La Sadaqah no tendrá permanencia.'],
 ['¿Y si solo quiero ayudar una vez?','Puedes hacer una aportación única, sin suscribirte.'],
 ['¿El podcast seguirá siendo gratis?','Sí. Todos los episodios seguirán siendo gratuitos en YouTube y Spotify. El apoyo sirve para mantenerlo así.'],
 ['¿Cómo se paga?','Con tarjeta o con los métodos de la plataforma de pago que elijamos. En esta maqueta los botones aún no cobran nada.'],
@@ -1181,21 +1199,28 @@ amtsEl.addEventListener('click',e=>{const b=e.target.closest('.amt');if(b){amt=+
 otro.addEventListener('input',()=>{otro.value=otro.value.replace(/[^0-9,.]/g,'');drawA()});
 drawA();
 give.addEventListener('click',()=>{const m=document.getElementById('gmsg');m.classList.add('show');m.textContent='Gracias. Aquí se abrirá el pago de '+(otro.value||amt)+' € cuando conectemos la plataforma (Stripe, PayPal o la que elijas).'});
-/* El brote crece en bucle: solo se carga y se mueve cuando se ve; si el móvil no lo permite, queda la foto */
-{const v=document.getElementById('brote'),mv=matchMedia('(max-width:860px)');let visto=false;
+/* La semilla crece una sola vez hasta ser palmera y luego queda el jardín vivo en bucle. Si el móvil no deja, queda la foto del jardín */
+{const c=document.getElementById('crece'),j=document.getElementById('vivo');let visto=false,hecho=false,t=0;
 if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-v.muted=v.defaultMuted=true;v.setAttribute('muted','');
-const anda=()=>{if(!visto||document.hidden)return;const f=mv.matches?'sadaqah-crece-movil.mp4':'sadaqah-crece.mp4';if(v.getAttribute('src')!==f){v.classList.remove('on');v.src=f}const p=v.play();if(p&&p.catch)p.catch(()=>{})};
-v.addEventListener('playing',()=>v.classList.add('on'));
-new IntersectionObserver(e=>{visto=e[e.length-1].isIntersecting;if(visto)anda();else v.pause()}).observe(v.parentNode);
-document.addEventListener('visibilitychange',anda);mv.addEventListener('change',anda);
-['touchstart','click'].forEach(g=>addEventListener(g,()=>{if(v.paused)anda()},{passive:true}))}}
+const toca=v=>{const q=v.play();if(q&&q.catch)q.catch(()=>{})};
+[c,j].forEach(v=>{v.muted=v.defaultMuted=true;v.setAttribute('muted','')});c.classList.add('on');
+const crecido=()=>{hecho=true;clearTimeout(t);c.classList.remove('on')};
+const anda=()=>{if(!visto||document.hidden)return;if(hecho){toca(j);return}
+if(!t)t=setTimeout(()=>{if(!c.currentTime){crecido();c.pause();anda()}},6000);toca(c)};
+c.addEventListener('timeupdate',()=>{if(c.currentTime>3&&j.preload!=='auto'){j.preload='auto';j.load()}});
+c.addEventListener('ended',()=>{hecho=true;anda();setTimeout(crecido,700)});c.addEventListener('error',()=>{crecido();anda()});
+j.addEventListener('playing',()=>j.classList.add('on'));
+new IntersectionObserver(e=>{visto=e[e.length-1].isIntersecting;if(visto)anda();else{c.pause();j.pause()}}).observe(c.parentNode);
+document.addEventListener('visibilitychange',anda);
+['touchstart','click'].forEach(g=>addEventListener(g,()=>{if(hecho?j.paused:c.paused)anda()},{passive:true}))}}
+/* El nombre se graba en el carné mientras se escribe */
+{const n=document.getElementById('sadn'),k=document.getElementById('carnom');n.addEventListener('input',()=>{const v=n.value.trim();k.textContent=v||'Tu nombre';k.classList.toggle('puesto',!!v);k.style.setProperty('--n',Math.max(1,v.length/15))})}
 document.getElementById('sadform').addEventListener('submit',async e=>{e.preventDefault();const g=i=>document.getElementById(i),m=g('sadmsg'),n=g('sadn').value.trim(),v=g('sade').value.trim(),b=e.target.querySelector('button');
 if(!okMail(v)){m.textContent=v?'Revisa tu correo, parece que falta algo.':'Solo te falta tu correo.';g('sade').focus();return}
-const listo=()=>{g('sadpide').hidden=true;g('sadok').hidden=false;g('sadok').focus({preventScroll:true})};
+const listo=()=>{g('sadpide').hidden=true;g('sadok').hidden=false;g('carne').classList.add('sellado');g('sadok').focus({preventScroll:true})};
 b.disabled=true;m.textContent='Enviando…';
 if(IS_PREVIEW){setTimeout(listo,450);return}
-try{const r=await fetch('https://formsubmit.co/ajax/'+DEST_MAIL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'Lista de espera de SADAQAH',_template:'table',_captcha:'false',Nombre:n,Email:v,Origen:'Lista de espera de SADAQAH'})});const d=await r.json();
+try{const r=await fetch('https://formsubmit.co/ajax/'+DEST_MAIL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'Lista de espera de La Sadaqah',_template:'table',_captcha:'false',Nombre:n,Email:v,Origen:'Lista de espera de La Sadaqah'})});const d=await r.json();
 if(d.success===true||d.success==='true')listo();else throw 0}
 catch(err){m.textContent='Uy, no se ha podido enviar. Inténtalo de nuevo en un momento.';b.disabled=false}});
 {const g=document.getElementById('dstars');if(g){let seed=7;const r=()=>(seed=(seed*9301+49297)%233280)/233280;let h='';for(let i=0;i<110;i++){const x=r()*1440,y=r()*500,rad=(.5+r()*1.3).toFixed(2);h+=`<circle class="st" cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${rad}" style="opacity:${(.3+r()*.5).toFixed(2)};animation-delay:${(r()*9).toFixed(2)}s;animation-duration:${(5+r()*6).toFixed(1)}s"/>`}g.innerHTML=h}
