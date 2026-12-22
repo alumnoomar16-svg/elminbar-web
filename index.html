@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>El Minbar · Podcast</title>
 <meta name="claude:search" content="Versión de la web del podcast El Minbar, para la comunidad musulmana en España. Página de inicio con portada ilustrada, página para apoyar el podcast con membresías y aportaciones, pantalla de carga con el logo de un arco andalusí, último episodio, listado de episodios con enlaces a YouTube y Spotify, sobre nosotros, newsletter y contacto. Estilo cálido en marrón oscuro y arena con tipografía serif elegante.">
+<link rel="preload" as="image" href="cookies-papel-movil.webp" media="(max-width:560px)">
+<link rel="preload" as="image" href="cookies-papel.webp" media="(min-width:561px)">
 <style>
 /* Tipografías propias: la web no pide nada a Google */
 @font-face{font-family:'Marcellus';font-style:normal;font-weight:400;font-display:swap;src:url(fuentes/marcellus-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
@@ -591,38 +593,42 @@ details p{color:var(--soft);margin-top:10px;max-width:70ch}
 .contact .back-ink{color:var(--brick)}
 :root[data-theme=dark] .contact .back-ink{color:#E0A487}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .contact .back-ink{color:#E0A487}}
-/* cookies */
-.cookies{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:58;width:min(760px,calc(100% - 28px));max-height:calc(100dvh - 28px);overflow:auto;background:#FBF1DC;color:#2B1917;border-radius:18px;padding:22px 24px;box-shadow:0 24px 60px -12px #000a,0 0 0 1px #c9a88766;animation:cksube .35s ease-out both}
-@keyframes cksube{from{opacity:0;transform:translate(-50%,24px)}}
-.cookies h2{font-size:23px;line-height:1.2;color:#2B1917}
+/* cookies: pergamino antiguo con el sello de lacre */
+.cookies{position:fixed;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:58;width:min(800px,calc(100% - 16px));color:#2B1710;animation:cksube .5s cubic-bezier(.2,.9,.3,1.1) both}
+.cookies::before{content:"";position:absolute;inset:0;background:url(cookies-papel.webp) 0 0/100% 100% no-repeat;filter:drop-shadow(0 18px 22px #000a) drop-shadow(0 2px 3px #0007)}
+.cksello{position:absolute;right:26px;top:-22px;width:86px;height:auto;transform:rotate(9deg);filter:drop-shadow(0 5px 5px #2b17108c);pointer-events:none}
+.ckin{position:relative;padding:32px 44px 34px;max-height:calc(100dvh - 40px);overflow:auto;scrollbar-width:thin}
+@keyframes cksube{from{opacity:0;transform:translate(-50%,36px) rotate(-.6deg)}}
+.cookies h2{font-size:27px;line-height:1.15;color:#2B1710;padding-right:84px}
 .cookies h2:focus{outline:none}
-.cookies p{margin:8px 0 0;font-size:15px;line-height:1.5;color:#4A332A}
-.cookies a{color:#7E1F1A;text-underline-offset:3px}
-.ckbts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:16px}
-.ckbts .btn{justify-content:center;padding:0 12px;background:#3E2522;color:#FBF1DC}
-.ckbts .btn:hover{background:#54342F}
-.ckbts .btn.cklin{background:none;border-color:#3E2522;color:#3E2522}
-.ckbts .btn.cklin:hover{background:#3E252212}
-.ckpan{margin-top:14px;border-top:1px solid #DCC8A4}
-.ckop{display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:center;padding:14px 0;border-bottom:1px solid #DCC8A4;font-size:16px}
-.ckop b{font-weight:700}.ckop small{grid-column:1/-1;font-weight:400;font-size:14px;line-height:1.5;color:#4A332A}
-.ckop em{font-style:normal;font-size:14px;font-weight:600;color:#6B4B3C}
-.ckop input{appearance:none;width:52px;height:30px;min-height:0;padding:0;margin:0;border:0;border-radius:99px;background:#8A7365;position:relative;cursor:pointer;transition:background .2s}
+.cookies p{margin:8px 0 0;font-size:15.5px;line-height:1.5;font-weight:500;color:#33190F}
+.cookies a{color:#6E1512;font-weight:700;text-underline-offset:3px}
+.ckbts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:16px}
+.ckbts .btn{justify-content:center;padding:0 12px;border:0;border-radius:5px;font:400 18px Marcellus,serif;background:#3A1F18;color:#F8E8C8;box-shadow:inset 0 0 0 3px #3A1F18,inset 0 0 0 4px #C9A88799,0 3px 6px -2px #2b171099}
+.ckbts .btn:hover{background:#4E2B22;box-shadow:inset 0 0 0 3px #4E2B22,inset 0 0 0 4px #C9A887,0 3px 6px -2px #2b171099}
+.ckbts .btn.cklin{background:none;color:#33190F;box-shadow:inset 0 0 0 1.5px #5A3426}
+.ckbts .btn.cklin:hover{background:#3a1f1814}
+.ckpan{margin-top:14px;border-top:1px solid #7a512f73}
+.ckop{display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:center;padding:13px 0;border-bottom:1px solid #7a512f73;font-size:16px}
+.ckop b{font-weight:700}.ckop small{grid-column:1/-1;font-weight:400;font-size:14px;line-height:1.5;color:#33190F}
+.ckop em{font-style:normal;font-size:14px;font-weight:700;color:#4A2A1C}
+.ckop input{appearance:none;width:52px;height:30px;min-height:0;padding:0;margin:0;border:0;border-radius:99px;background:#7A5A45;position:relative;cursor:pointer;transition:background .2s}
 .ckop input::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .2s}
 .ckop input:checked{background:#3F6B3A}.ckop input:checked::after{transform:translateX(22px)}
 .cookies :focus-visible,.ckpie:focus-visible,.spactiva:focus-visible{outline:3px solid #9A4E36;outline-offset:3px}
-@media(max-width:560px){.cookies{padding:18px 18px 16px;border-radius:16px}.cookies h2{font-size:21px}.cookies p{font-size:14.5px}.ckbts{grid-template-columns:1fr 1fr}.ckbts .cklin{grid-column:1/-1}}
+@media(max-width:560px){.cookies::before{background-image:url(cookies-papel-movil.webp)}.ckin{padding:24px 26px 26px}.cksello{width:68px;right:16px;top:-20px}.cookies h2{font-size:23px;padding-right:62px}.cookies p{font-size:14.5px}.ckbts{grid-template-columns:1fr 1fr;gap:10px}.ckbts .cklin{grid-column:1/-1}}
 @media(prefers-reduced-motion:reduce){.cookies{animation:none}}
 .ckpie{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer}.ckpie:hover{color:var(--sand)}
 .legal nav{display:flex;flex-wrap:wrap;gap:6px 18px}
 .spactiva{display:block;width:100%;margin-top:10px;padding:12px 14px;border:1px dashed var(--soft);border-radius:12px;background:none;color:var(--ink);font:600 14px/1.45 Mulish,sans-serif;text-align:left;cursor:pointer}
 .spactiva span{display:block;font-weight:400;font-size:13.5px;color:var(--soft)}
-.polit{background:#F6E9D0;color:#2F1C16;padding:clamp(32px,5vw,60px) 0 clamp(56px,7vw,90px)}
+.polit{background:radial-gradient(circle at 50% 30%,#5E3A33,#2B1917 80%);color:#2B1710}
+.polit .wrap{max-width:none;padding:0}
 .polit .back{display:inline-block;margin-bottom:22px;color:var(--deep)}
 .polit h1{font-size:clamp(34px,5.6vw,56px);max-width:760px;margin-inline:auto}
-.polit .ctexto{max-width:760px;font-size:17px}.polit .ctexto h1+p{margin-top:12px}
+.polit .ctexto{max-width:940px;font-size:17px;padding:clamp(36px,5vw,64px) max(9.5%,34px) clamp(56px,7vw,90px);background:url(carta-papel.webp) 50% 0/100% auto repeat-y;filter:drop-shadow(0 0 22px #0009)}.polit .ctexto h1+p{margin-top:12px}
 .polit .ctexto a{color:#7E1F1A;text-underline-offset:3px;overflow-wrap:anywhere}
-.ckfila{margin-top:18px;padding:18px 20px;background:#FFFAEE;border-radius:14px}
+.ckfila{margin-top:18px;padding:18px 20px;background:#fff6df8c;border:1px solid #7a512f73;border-radius:3px}
 .ckfila h3{font-size:21px;overflow-wrap:anywhere}
 .ckfila dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:10px 0 0;font-size:15.5px;line-height:1.55}
 .ckfila dt{font-weight:700}.ckfila dd{margin:0}
@@ -1009,6 +1015,8 @@ details p{color:var(--soft);margin-top:10px;max-width:70ch}
 </footer>
 
 <section class="cookies" id="cookiesb" role="dialog" aria-labelledby="cktit" aria-describedby="cktxt" hidden>
+<img class="cksello" src="cookies-sello.webp" alt="" width="172" height="172">
+<div class="ckin">
 <h2 id="cktit" tabindex="-1">Tú decides sobre las cookies</h2>
 <p id="cktxt">El Minbar usa cookies propias necesarias. Si aceptas, también cargará el reproductor de Spotify, un tercero que las usa para medir el uso y mostrar publicidad según tus hábitos de navegación. Puedes cambiar de idea al final de la página. <a href="#cookies">Política de cookies</a></p>
 <div class="ckpan" id="ckpan" hidden>
@@ -1016,6 +1024,7 @@ details p{color:var(--soft);margin-top:10px;max-width:70ch}
 <label class="ckop"><b>Reproductor de Spotify</b><input type="checkbox" role="switch" id="cksp"><small>Para escuchar el podcast sin salir de la web. Spotify mide el uso y puede personalizar publicidad.</small></label>
 </div>
 <div class="ckbts"><button type="button" class="btn" id="ckno">Rechazar</button><button type="button" class="btn" id="cksi">Aceptar</button><button type="button" class="btn cklin" id="ckconf" aria-expanded="false" aria-controls="ckpan">Configurar</button></div>
+</div>
 </section>
 
 <script>
