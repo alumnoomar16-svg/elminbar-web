@@ -459,7 +459,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--sand)}
 .scom{margin:22px 0 10px;font-weight:700;font-size:17px;color:var(--sand)}
 .slema{font:400 clamp(24px,2.8vw,34px)/1.25 Marcellus,serif;color:var(--sand);margin:10px 0 18px}
 .sadh .lead{max-width:50ch}
-.spre{margin:22px 0 0;color:#D9C5AC}.spre b{font:400 clamp(26px,2.6vw,32px)/1 Marcellus,serif;color:#F6ECDD;margin-right:8px}
+.spre{margin:24px 0 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}.spre b{font:400 clamp(42px,4.4vw,56px)/1 Marcellus,serif;color:#E3BE85}.spre span{font-size:14.5px;color:#9C948C}
 .sadcab{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:24px clamp(28px,5vw,72px);align-items:start}
 .sadhadiz{margin:0}.sadhadiz p{font:400 clamp(19px,2vw,23px)/1.5 Marcellus,serif;margin:0 0 10px}
 .sadhadiz cite{font-style:normal;color:var(--soft);font-size:15px}.sadhadiz a{color:var(--brick)}
@@ -489,7 +489,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--sand)}
 @media(max-width:860px){.sadcab{grid-template-columns:1fr}.sadh .wrap>div{max-width:min(54%,420px)}.sadh .wrap{min-height:680px}}
 @media(min-width:1321px){.sjar{-webkit-mask-image:linear-gradient(90deg,#0000,#000 34%,#000 70%,#0000);mask-image:linear-gradient(90deg,#0000,#000 34%,#000 70%,#0000)}}
 @media(max-width:640px){.sjar::after{content:"";background:linear-gradient(#150d09d9,#150d0900 24%)}.sadh .back{color:#F1E6D6}.sadh .wrap{min-height:0;align-items:start;padding-top:22px;padding-bottom:44px}.sadh .wrap>div{max-width:none}.sadh .scom{margin-top:min(66vw,330px)}.sadh .ctas .btn{flex:1 1 auto;justify-content:center}
-.sjar{bottom:auto;right:0;width:100%;height:min(104vw,520px);-webkit-mask-image:linear-gradient(#000 52%,#0000 90%);mask-image:linear-gradient(#000 52%,#0000 90%)}.sjar>*{object-position:50% 56%}.spre b{display:block;margin:0 0 6px}}
+.sjar{bottom:auto;right:0;width:100%;height:min(104vw,520px);-webkit-mask-image:linear-gradient(#000 52%,#0000 90%);mask-image:linear-gradient(#000 52%,#0000 90%)}.sjar>*{object-position:50% 56%}}
 @media(max-width:640px){.sadlista{grid-template-columns:1fr;gap:24px}}
 @media(max-width:760px){.sadhoja{grid-template-columns:1fr;background-image:url(cookies-papel-movil.webp);padding:48px 30px 52px}}
 .once{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
@@ -906,7 +906,7 @@ details p{color:var(--soft);margin-top:10px;max-width:70ch}
 <h1>LA SADAQAH</h1>
 <p class="slema">Siembra para el paraíso</p>
 <p class="lead">Toda palmera empieza con una semilla. LA SADAQAH es el punto de encuentro de quienes escuchamos El Minbar: una comunidad para aprender, viajar, compartir y contribuir. Cada paso cuenta. Cada bien deja huella.</p>
-<p class="spre"><b>Muy pronto</b> suscripción mensual, sin permanencia</p>
+<p class="spre"><b>11,99 €</b> <span>al mes, IVA incluido · sin permanencia</span></p>
 <div class="ctas"><a class="btn b-sand" href="#avisame">Entrar en LA SADAQAH</a><a class="btn b-line" href="#planes">Qué tendrás dentro</a></div>
 </div>
 </div></section>
@@ -927,7 +927,7 @@ details p{color:var(--soft);margin-top:10px;max-width:70ch}
 <div class="sadhoja" id="avisame">
 <div class="carne" id="carne" aria-hidden="true"><img src="club-carne.webp" width="1038" height="666" alt="" loading="lazy"><span class="cartit">LA SADAQAH</span><span class="carnom" id="carnom">Tu nombre</span><img class="carsello" src="cookies-sello.webp" alt="" loading="lazy"></div>
 <div><div id="sadpide"><h2>Tu carné te espera</h2>
-<p>LA SADAQAH todavía no está abierta. Escribe tu nombre en el carné y déjanos tu correo: te avisaremos el día que puedas entrar, con el precio y todos los detalles.</p>
+<p>LA SADAQAH todavía no está abierta. Escribe tu nombre en el carné y déjanos tu correo: te avisaremos el día que puedas entrar.</p>
 <form id="sadform" novalidate><label>Tu nombre<input id="sadn" autocomplete="given-name" maxlength="32"></label><label>Tu correo<input id="sade" type="email" autocomplete="email" inputmode="email" maxlength="120"></label><button class="btn b-dark" type="submit">Avísame cuando abra</button></form>
 <p class="sadmsg" id="sadmsg" role="status"></p>
 <p class="small">Sin pagar nada ahora. Solo usaremos tu correo para avisarte de LA SADAQAH.</p></div>
@@ -1186,7 +1186,7 @@ else{m.textContent='Uy, no se ha podido enviar ahora mismo. Inténtalo de nuevo 
 catch(err){m.textContent='Uy, no se ha podido enviar. Revisa tu conexión e inténtalo de nuevo.'}
 finally{btn.disabled=false;btn.textContent=prev}});
 const faqs=[['¿Qué es LA SADAQAH?','Es la comunidad de El Minbar. Se entra con una suscripción mensual y tiene ventajas para quienes quieren aprender, viajar, compartir y contribuir. Un 15 % de cada suscripción irá a las donaciones de Arahma Tours.'],
-['¿Cuándo abre y cuánto costará?','Todavía no está abierta. Déjanos tu correo en esta página y te avisaremos con la fecha y el precio.'],
+['¿Cuándo abre y cuánto costará?','Costará 11,99 € al mes, IVA incluido. Todavía no está abierta: déjanos tu correo en esta página y te avisaremos el día que puedas entrar.'],
 ['¿Podré cancelar cuando quiera?','Sí. LA SADAQAH no tendrá permanencia.'],
 ['¿Y si solo quiero ayudar una vez?','Puedes hacer una aportación única, sin suscribirte.'],
 ['¿El podcast seguirá siendo gratis?','Sí. Todos los episodios seguirán siendo gratuitos en YouTube y Spotify. El apoyo sirve para mantenerlo así.'],
