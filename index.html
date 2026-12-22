@@ -1447,22 +1447,40 @@ return{decidido:f=>el?f():espera.push(f)}})();
 document.addEventListener('DOMContentLoaded',function(){var KEY='mnb_news';var force=/libro/i.test(location.hash)||/[?&]libro/i.test(location.search);try{if(!force&&(localStorage.getItem(KEY)==='done'||localStorage.getItem(KEY)==='seen'))return}catch(e){}
 var ov=document.getElementById('newsov');if(!ov)return;var book=document.getElementById('nbook');
 var mark=function(v){try{localStorage.setItem(KEY,v)}catch(e){}};var opened=false,spoke=false;
-var voz=new Audio('voz-libro.mp3');voz.preload='auto';
-// La voz suena al aparecer el libro. Si el navegador aún no deja, suena al abrirlo.
-var habla=function(){if(spoke)return;spoke=true;voz.muted=false;try{voz.currentTime=0}catch(e){}var p=voz.play();if(p&&p.catch)p.catch(function(){spoke=false})};
-// El primer toque en la página, antes de que salga el libro, da permiso al audio.
-var gestos=['touchend','click','keydown'];
-var permiso=function(){gestos.forEach(function(g){window.removeEventListener(g,permiso)});if(spoke||ov.classList.contains('on'))return;voz.muted=true;var p=voz.play();if(p&&p.then)p.then(function(){if(!spoke){voz.pause();voz.currentTime=0}voz.muted=false}).catch(function(){voz.muted=false})};
-gestos.forEach(function(g){window.addEventListener(g,permiso,{passive:true})});
+// El libro y su voz salen siempre a la vez. Ningún navegador deja sonar nada hasta que la persona toca la página,
+// así que el primer toque da el permiso y el libro no sale hasta tenerlo, con la voz ya cargada.
+var AC=window.AudioContext||window.webkitAudioContext,ctx=null,buf=null,fuente=null,conVoz=false,pendiente=false,suelto=null;
+var datos=fetch('voz-libro.mp3').then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()}).catch(function(){return null});
+var cargada=null;
+var carga=function(){if(!cargada)cargada=datos.then(function(d){if(!d||!ctx)return;return new Promise(function(ok){ctx.decodeAudioData(d,function(b){buf=b;ok()},function(){ok()})})}).catch(function(){});return cargada};
+var tope=function(p,ms){return Promise.race([p,new Promise(function(ok){setTimeout(ok,ms)})])};
+var calla=function(){if(fuente)try{fuente.stop()}catch(e){}if(suelto)suelto.pause()};
+var habla=function(){if(spoke)return;spoke=true;
+if(ctx&&buf&&ctx.state==='running'){fuente=ctx.createBufferSource();fuente.buffer=buf;fuente.connect(ctx.destination);fuente.onended=function(){try{navigator.audioSession.type='auto'}catch(e){}ctx.close()};fuente.start(0);return}
+suelto=suelto||new Audio('voz-libro.mp3');var p=suelto.play();if(p&&p.catch)p.catch(function(){spoke=false})};
+var gestos=['pointerup','touchend','click','keydown'];
+var escucha=function(si){gestos.forEach(function(g){window[si?'addEventListener':'removeEventListener'](g,permiso,{passive:true,capture:true})})};
+var concedido=function(){if(conVoz)return;conVoz=true;escucha(false);if(pendiente){pendiente=false;setTimeout(aparece,600)}};
+var permiso=function(){if(conVoz||salio)return;if(!AC){concedido();return}
+try{if(!ctx){try{navigator.audioSession.type='playback'}catch(e){}ctx=new AC()}
+var n=ctx.createBufferSource();n.buffer=ctx.createBuffer(1,1,22050);n.connect(ctx.destination);n.start(0);carga();
+if(ctx.state==='running')concedido();else ctx.resume().then(function(){if(ctx.state==='running')concedido()}).catch(function(){})}catch(e){AC=null;ctx=null;concedido()}};
+escucha(true);
 var openBook=function(){if(opened)return;opened=true;habla();book.classList.remove('float');book.classList.add('open');setTimeout(function(){var el=document.getElementById('npname');if(el)el.focus()},760)};
 book.addEventListener('click',function(e){if(!opened&&!e.target.closest('form'))openBook()});
 var esc=function(e){if(e.key==='Escape')closeOv(true)};
-var closeOv=function(seen){if(seen)mark('seen');voz.pause();ov.classList.remove('on');document.removeEventListener('keydown',esc)};
+var closeOv=function(seen){if(seen)mark('seen');calla();ov.classList.remove('on');document.removeEventListener('keydown',esc)};
 document.getElementById('newsx').addEventListener('click',function(){closeOv(true)});
 ov.addEventListener('click',function(e){if(e.target===ov)closeOv(true)});
 var salio=false;
-var aparece=function(){if(salio)return;if(document.querySelector('.oye.suena')){setTimeout(aparece,4000);return}if(!document.hidden&&!document.querySelector('.carta.open')){salio=true;ov.classList.add('on');book.classList.add('float');document.addEventListener('keydown',esc);habla()}};
-// Primero se decide sobre las cookies y luego sale el libro. Si nadie decide, sale a los 20 segundos.
+var aparece=function(){if(salio)return;
+if(document.hidden||document.querySelector('.oye.suena,.carta.open,dialog[open]')){setTimeout(aparece,3000);return}
+if(!conVoz){pendiente=true;return}
+tope(ctx?Promise.all([carga(),ctx.state==='running'?0:ctx.resume()]):Promise.resolve(),4000).catch(function(){}).then(function(){if(salio)return;
+if(ctx&&ctx.state!=='running'){conVoz=false;pendiente=true;escucha(true);return}
+if(document.hidden){setTimeout(aparece,1000);return}
+salio=true;ov.classList.add('on');book.classList.add('float');document.addEventListener('keydown',esc);habla()})};
+// Primero se decide sobre las cookies y luego sale el libro. Si nadie decide, a los 20 segundos o con el primer toque que haya después.
 var t0=Date.now();Cookies.decidido(function(){setTimeout(aparece,Math.max(1200,5000-(Date.now()-t0)))});setTimeout(aparece,20000);
 var dust=function(){for(var i=0;i<22;i++){var d=document.createElement('span');d.className='dust';var a=Math.random()*6.283,dist=60+Math.random()*130;d.style.setProperty('--dx',(Math.cos(a)*dist).toFixed(0)+'px');d.style.setProperty('--dy',(Math.sin(a)*dist-40).toFixed(0)+'px');d.style.setProperty('--d',(.8+Math.random()*.7).toFixed(2)+'s');var s=(4+Math.random()*7).toFixed(0);d.style.width=d.style.height=s+'px';ov.appendChild(d);(function(x){setTimeout(function(){x.remove()},1700)})(d)}};
 var toast=function(){var t=document.getElementById('nptoast');if(!t)return;t.classList.add('on');setTimeout(function(){t.classList.remove('on')},3800)};
