@@ -7,7 +7,7 @@
 <meta name="claude:search" content="Versión de la web del podcast El Minbar, para la comunidad musulmana en España. Página de inicio con portada ilustrada, página para apoyar el podcast con membresías y aportaciones, pantalla de carga con el logo de un arco andalusí, último episodio, listado de episodios con enlaces a YouTube y Spotify, sobre nosotros, newsletter y contacto. Estilo cálido en marrón oscuro y arena con tipografía serif elegante.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Mulish:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Marcellus&family=Mulish:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
 --brown:#3E2522;--deep:#2B1917;--sand:#C9A887;--brick:#9A4E36;
@@ -279,6 +279,26 @@ footer a{text-decoration:none}footer a:hover{color:var(--sand)}
 .ctexto .cfirma{margin-top:42px;font:400 28px/1.3 Marcellus,serif}.cfirma small{display:block;font:400 15px/1.6 Mulish,sans-serif;color:#6B4B3C}
 .ctexto .cfuente{font-size:14.5px;line-height:1.6;color:#6B4B3C}
 .ctexto .btn{margin-top:28px}
+.ctexto .cfuente a{color:#7E1F1A;text-underline-offset:3px}
+.aleya{margin:40px 0;padding:clamp(20px,3.4vw,30px);background:#FFFAEE;box-shadow:0 12px 26px -16px #3e252280}
+.ctexto .aref{margin:0;font-size:15.5px;line-height:1.5;font-weight:700;color:#7E1F1A}
+.apar{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3.4vw,34px);align-items:center;direction:rtl;margin-top:16px}
+.ctexto .aar{margin:0;font:400 27px/2.15 "Amiri Quran","Amiri","Traditional Arabic",serif;color:#2F1C16;text-align:right}
+.ctexto .aes{margin:0;direction:ltr;font-size:17.5px;line-height:1.65}
+@media(max-width:640px){.apar{grid-template-columns:1fr}.ctexto .aar{font-size:26px}}
+.oye{display:flex;align-items:center;gap:18px;margin:0 0 clamp(30px,4.6vw,46px);padding:16px 22px 14px 16px;background:var(--deep);color:#F6E9D0;border-radius:14px}
+.oplay{flex:none;width:62px;height:62px;border:0;border-radius:50%;background:#7E1F1A;color:#FFF3DC;cursor:pointer;display:grid;place-items:center;transition:background .2s,transform .2s}
+.oplay:hover{background:#96281F}.oplay:active{transform:scale(.95)}
+.oplay:focus-visible,.obar:focus-visible{outline:3px solid #C9A887;outline-offset:3px}
+.oplay svg{width:30px;height:30px;fill:currentColor}.os,.suena .op{display:none}.suena .os{display:block}
+.oinfo{flex:1;min-width:0}
+.otit{font:400 21px/1.25 Marcellus,serif}
+.otpo{display:flex;justify-content:space-between;font-size:14px;font-variant-numeric:tabular-nums;color:#E3CDAE}
+.obar{-webkit-appearance:none;appearance:none;display:block;width:100%;height:24px;margin:2px 0 0;padding:0;border:0;background:none;cursor:pointer;--p:0%}
+.obar::-webkit-slider-runnable-track{height:5px;border-radius:3px;background:linear-gradient(90deg,#C9A887 var(--p),#ffffff33 var(--p))}
+.obar::-moz-range-track{height:5px;border-radius:3px;background:linear-gradient(90deg,#C9A887 var(--p),#ffffff33 var(--p))}
+.obar::-webkit-slider-thumb{-webkit-appearance:none;width:17px;height:17px;margin-top:-6px;border-radius:50%;background:#F6E9D0}
+.obar::-moz-range-thumb{width:17px;height:17px;border:0;border-radius:50%;background:#F6E9D0}
 .mascartas{background:linear-gradient(#E6D3B8,#D3B794);color:var(--deep)}
 .mascartas .sobres{max-width:900px}
 #abrecarta{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:radial-gradient(circle at 50% 55%,#5E3A33,#2B1917 75%);opacity:0;visibility:hidden;transition:opacity .22s,visibility 0s .22s;overflow:hidden;perspective:1500px}
@@ -1049,8 +1069,77 @@ document.getElementById('tiers').addEventListener('click',e=>{const b=e.target.c
 const m2=document.getElementById('meteor2');if(m2&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const s2=()=>{m2.classList.remove('go');m2.style.setProperty('--x',(300+Math.random()*1000)+'px');m2.style.setProperty('--y',(40+Math.random()*200)+'px');void m2.getBoundingClientRect();m2.classList.add('go')};setTimeout(s2,2500);setInterval(s2,3000)}}
 const met=document.getElementById('meteor');
 if(met&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const shoot=()=>{met.classList.remove('go');met.style.setProperty('--x',(260+Math.random()*120)+'px');met.style.setProperty('--y',(70+Math.random()*110)+'px');void met.getBoundingClientRect();met.classList.add('go')};setTimeout(shoot,1200);setInterval(shoot,3000)}
+const aleya=(n,nombre,sig,v,ar,es)=>`<div class="aleya"><p class="aref">Corán, sura ${n}, ${nombre} (${sig}), aleya ${v}</p><div class="apar"><p class="aar" lang="ar" dir="rtl">${ar}</p><p class="aes">${es}</p></div></div>`;
 const cartas=[
-{s:'por-que-un-minbar',t:'Por qué este podcast se llama El Minbar',i:'cartas-minbar.webp',a:'Minbar de madera tallada junto a un arco de herradura',tema:'Historia',f:'22 dic 2026',m:'3 min',
+{s:'el-perro-sediento',o:['audio-el-perro-sediento.mp3',176],t:'El zapato lleno de agua',i:'cartas-perro.webp',a:'Zapato viejo de cuero lleno de agua sobre el borde de un pozo, con un perro esperando al fondo',tema:'Historias que contó el Profeta ﷺ‎',f:'22 dic 2026',m:'3 min',
+r:'Un hombre, un pozo y un perro que se moría de sed. Nadie lo veía. Allah sí.',
+c:`<p>Hace calor. Un hombre camina solo y la sed le puede. No lleva agua, no hay nadie a quien pedírsela y el camino todavía es largo. Entonces encuentra un pozo.</p>
+<p>Esta historia la contó el Profeta Muhammad ﷺ a sus compañeros. Nos ha llegado por Abu Huraira, que Allah esté complacido con él, y la recoge Al-Bujari en su Sahih.</p>
+<h2>Abajo, en el pozo</h2>
+<p>El hombre bajó, bebió hasta saciarse y volvió a subir. Ya podía seguir su camino. Pero al salir vio un perro que jadeaba y comía tierra húmeda de pura sed.</p>
+<p>Podría haber pasado de largo. En lugar de eso pensó: este animal está sufriendo lo mismo que sufría yo hace un momento.</p>
+<p>Y volvió a bajar. Llenó su zapato de agua y, como necesitaba las dos manos para trepar, lo sujetó con los dientes. Subió así, con el zapato en la boca, y le dio de beber al perro.</p>
+<blockquote>Allah le agradeció aquel gesto y le perdonó.</blockquote>
+<h2>La pregunta de los compañeros</h2>
+<p>A quienes escuchaban les sorprendió. Preguntaron al Mensajero de Allah ﷺ si también había recompensa por tratar bien a los animales. Él ﷺ respondió que hay recompensa por el bien que se hace a cualquier ser vivo.</p>
+<h2>Lo que nadie vio</h2>
+<p>En la historia no sabemos cómo se llamaba aquel hombre. Tampoco sabemos de dónde venía ni qué carga llevaba encima. Solo sabemos que bajó dos veces al pozo: la primera por él y la segunda por otro.</p>
+<p>No había público. No había nadie que fuera a contarlo. Y aun así, ese rato es lo que ha quedado de él.</p>
+${aleya(99,'Az-Zalzala','El temblor',7,'فَمَن يَعۡمَلۡ مِثۡقَالَ ذَرَّةٍ خَيۡرٗا يَرَهُۥ','Quien haya realizado una obra de bien, tan pequeña como un átomo, la encontrará registrada.')}
+<h2>Tu zapato de esta semana</h2>
+<p>Quizá no te cruces con un pozo. Pero seguro que te cruzas con alguien que está pasando por lo mismo que tú pasaste. El que acaba de llegar y no conoce a nadie. El que busca trabajo. El que reza solo.</p>
+<p>Tú ya bebiste. Baja otra vez, aunque sea con un zapato.</p>`,
+z:'Fuentes: <a href="https://sunnah.com/bukhari:2363">Sahih al-Bujari, 2363</a>, transmitido por Abu Huraira. <a href="https://quran.com/99/7">Corán, 99:7</a>, traducción de Muhammad Isa García. El hadiz está contado con nuestras palabras a partir del texto de Al-Bujari.',
+k:['Leer más cartas','#cartas']},
+{s:'el-hombre-que-mato-a-cien',o:['audio-el-hombre-que-mato-a-cien.mp3',247],t:'Cien muertes y un camino de vuelta',i:'cartas-camino.webp',a:'Camino de tierra con huellas que se detienen antes de llegar a un pueblo iluminado por el sol',tema:'Historias que contó el Profeta ﷺ‎',f:'22 dic 2026',m:'4 min',
+r:'Había matado a noventa y nueve personas y quería saber si todavía tenía perdón. La respuesta que le dieron lo cambió todo.',
+c:`<p>Hay personas que no vuelven a Allah porque no creen en Él. Y hay otras que no vuelven porque creen que ya es tarde. Esta carta es para las segundas.</p>
+<p>La historia la contó el Profeta Muhammad ﷺ. La transmitió Abu Said al-Judri, que Allah esté complacido con él, y la recogen Al-Bujari y Muslim, las dos colecciones de hadices más rigurosas que tenemos.</p>
+<h2>Noventa y nueve</h2>
+<p>Hubo un hombre, en un pueblo anterior al nuestro, que había matado a noventa y nueve personas. Un día quiso arrepentirse. Preguntó quién era el que más sabía en la tierra y le mandaron a un monje.</p>
+<p>Le contó lo que había hecho y le preguntó si había perdón para él. El monje le dijo que no. Y el hombre lo mató también. Ya eran cien.</p>
+<h2>La segunda respuesta</h2>
+<p>Pero no dejó de buscar. Volvió a preguntar quién era el que más sabía, y esta vez le mandaron a un sabio. Le dijo que había matado a cien personas. ¿Podía arrepentirse?</p>
+<blockquote>Sí. ¿Quién podría interponerse entre tú y el arrepentimiento?</blockquote>
+<p>El sabio no se quedó ahí. Le dijo que fuera a cierta tierra, donde había gente que adoraba a Allah, y que adorara a Allah con ellos. Y que no volviera a la suya, porque era una tierra de mal.</p>
+<h2>A mitad de camino</h2>
+<p>El hombre se puso en marcha. Y a mitad de camino le llegó la muerte.</p>
+<p>Los ángeles de la misericordia y los ángeles del castigo discutieron por él. Los primeros decían que venía arrepentido, con el corazón vuelto hacia Allah. Los segundos, que nunca había hecho nada bueno.</p>
+<p>Entonces llegó otro ángel, con forma humana, y lo pusieron como juez. Les dijo que midieran la distancia entre las dos tierras: aquella de la que estuviera más cerca, a esa pertenecía. Midieron, y estaba más cerca de la tierra a la que iba. Se lo llevaron los ángeles de la misericordia.</p>
+<p>En la versión de Al-Bujari, la diferencia fue de un solo palmo. Y se cuenta que, al morir, todavía inclinó el pecho hacia adelante, hacia la tierra a la que quería llegar.</p>
+${aleya(39,'Az-Zumar','Los grupos',53,'قُلۡ يَٰعِبَادِيَ ٱلَّذِينَ أَسۡرَفُواْ عَلَىٰٓ أَنفُسِهِمۡ لَا تَقۡنَطُواْ مِن رَّحۡمَةِ ٱللَّهِۚ إِنَّ ٱللَّهَ يَغۡفِرُ ٱلذُّنُوبَ جَمِيعًاۚ إِنَّهُۥ هُوَ ٱلۡغَفُورُ ٱلرَّحِيمُ','Di: «¡Oh, siervos míos que están sumidos en el pecado [perjudicándose a sí mismos]! No desesperen de la misericordia de Dios. Dios tiene poder para perdonar todos los pecados. Él es el Perdonador, el Misericordioso».')}
+<h2>Lo que hizo bien</h2>
+<p>No llegó. No le dio tiempo a hacer grandes obras. Pero hizo tres cosas: preguntó, no se rindió con la primera puerta cerrada y se puso a andar.</p>
+<p>También hay algo en el consejo del sabio que se nos olvida. No le dijo solo que se arrepintiera. Le dijo que cambiara de sitio y de compañía. A veces el arrepentimiento empieza por ahí: por dejar de estar donde siempre caes.</p>
+<h2>Si crees que ya es tarde</h2>
+<p>No te pedimos que llegues hoy. Da un paso. Una oración, una llamada, una disculpa, una puerta que cierras. Que si algo te encuentra a mitad de camino, te encuentre mirando hacia allí.</p>`,
+z:'Fuentes: <a href="https://sunnah.com/muslim:2766a">Sahih Muslim, 2766</a>, y <a href="https://sunnah.com/bukhari:3470">Sahih al-Bujari, 3470</a>, transmitido por Abu Said al-Judri. <a href="https://quran.com/39/53">Corán, 39:53</a>, traducción de Muhammad Isa García. El hadiz está contado con nuestras palabras a partir de esas dos versiones.',
+k:['Escuchar el último episodio','#ultimo']},
+{s:'los-tres-de-la-cueva',o:['audio-los-tres-de-la-cueva.mp3',262],t:'Tres hombres, una cueva y una roca',i:'cartas-cueva.webp',a:'Interior de una cueva cerrada por una gran roca, con un rayo de luz sobre un cuenco de leche',tema:'Historias que contó el Profeta ﷺ‎',f:'22 dic 2026',m:'4 min',
+r:'Atrapados y sin nadie a quien llamar. Solo les quedaba pedir a Allah por lo más sincero que habían hecho en su vida.',
+c:`<p>Tres hombres viajaban juntos. Se les hizo de noche y entraron en una cueva para dormir. Entonces una roca cayó de la montaña y cerró la salida.</p>
+<p>Lo contó el Profeta Muhammad ﷺ. Lo transmitió Abdullah ibn Umar, que Allah esté complacido con él y con su padre, y lo recoge Al-Bujari.</p>
+<p>Dentro no había forma de mover aquella piedra. Así que se dijeron que solo les salvaría una cosa: pedir a Allah por las obras más sinceras que hubieran hecho.</p>
+<h2>El primero: un cuenco de leche</h2>
+<p>El primero tenía unos padres muy mayores. Cada noche les daba la leche a ellos antes que a nadie de la casa. Un día se retrasó y, cuando llegó con la leche, ya se habían dormido.</p>
+<p>No quiso despertarlos. Tampoco quiso dar de beber a nadie antes que a ellos. Se quedó de pie, con el cuenco en la mano, esperando. Así hasta que amaneció, se despertaron y bebieron.</p>
+<p>Pidió a Allah que, si lo había hecho solo por Él, les aliviara. La roca se movió un poco. No lo bastante para salir.</p>
+<h2>El segundo: levantarse a tiempo</h2>
+<p>El segundo había querido a una prima suya más que a nadie. La deseaba, y ella siempre le había rechazado. Llegó un año de hambre y ella, sin otra salida, acudió a él. Le dio ciento veinte monedas de oro a cambio de que se le entregara.</p>
+<p>Cuando ya nada se lo impedía, ella le recordó que aquello no le era lícito sin matrimonio. Y él se levantó y se fue, aunque seguía queriéndola más que a nadie. Le dejó el oro.</p>
+<p>Pidió a Allah que, si lo había hecho solo por Él, les aliviara. La roca se movió otro poco. Todavía no podían salir.</p>
+<h2>El tercero: un jornal olvidado</h2>
+<p>El tercero había contratado a unos trabajadores y les pagó a todos, menos a uno, que se marchó sin su jornal. En vez de quedárselo, lo invirtió. Pasó el tiempo y aquel jornal creció hasta convertirse en una fortuna.</p>
+<p>Un día el trabajador volvió a pedir lo suyo. El hombre le señaló los camellos, las vacas, las ovejas y los siervos que había reunido con ese dinero y le dijo que todo aquello era su jornal. El trabajador creyó que se burlaba de él. No se burlaba. Se lo llevó todo, sin dejar nada.</p>
+<p>Pidió a Allah que, si lo había hecho solo por Él, les aliviara. Y la roca se apartó del todo. Los tres salieron andando.</p>
+<blockquote>Ninguno contó lo que había conseguido. Contaron lo que habían hecho solo por Allah.</blockquote>
+${aleya(2,'Al-Báqara','La vaca',186,'وَإِذَا سَأَلَكَ عِبَادِي عَنِّي فَإِنِّي قَرِيبٌۖ أُجِيبُ دَعۡوَةَ ٱلدَّاعِ إِذَا دَعَانِۖ فَلۡيَسۡتَجِيبُواْ لِي وَلۡيُؤۡمِنُواْ بِي لَعَلَّهُمۡ يَرۡشُدُونَ','Y si Mis siervos te preguntan por Mí [¡oh, Mujámmad!, diles] que estoy cerca de ellos. Respondo la súplica de quien Me invoca. [Entonces] que me obedezcan y crean en Mí, que así se encaminarán.')}
+<h2>Unos padres, un deseo y un sueldo</h2>
+<p>Fíjate en lo que salvó a aquellos tres hombres. Una noche sin dormir por sus padres. Un paso atrás a tiempo. Un dinero devuelto cuando nadie lo habría reclamado. Son cosas de casa, de trabajo, de estar a solas.</p>
+<p>Todos tendremos alguna vez una roca delante. La pregunta es qué guardas hoy, en silencio, para ese día.</p>`,
+z:'Fuentes: <a href="https://sunnah.com/bukhari:2272">Sahih al-Bujari, 2272</a>, transmitido por Abdullah ibn Umar. <a href="https://quran.com/2/186">Corán, 2:186</a>, traducción de Muhammad Isa García. El hadiz está contado con nuestras palabras a partir del texto de Al-Bujari.',
+k:['Recibir La carta del Minbar','#newsletter']},
+{s:'por-que-un-minbar',o:['audio-por-que-un-minbar.mp3',157],t:'Por qué este podcast se llama El Minbar',i:'cartas-minbar.webp',a:'Minbar de madera tallada junto a un arco de herradura',tema:'Historia',f:'22 dic 2026',m:'3 min',
 r:'Unos peldaños de madera, un tronco de palmera que lloró y un taller de Córdoba. La historia que hay detrás de nuestro nombre.',
 c:`<p>Hay palabras que uno oye toda la vida sin pararse a mirarlas. Minbar es una de ellas. La vemos cada viernes: unos peldaños, alguien que sube, una sala que se queda en silencio. Pero esos peldaños tienen una historia, y buena parte de ella pasa por aquí.</p>
 <h2>Antes de la madera, un tronco</h2>
@@ -1059,13 +1148,13 @@ c:`<p>Hay palabras que uno oye toda la vida sin pararse a mirarlas. Minbar es un
 <blockquote>Un minbar sirve para algo muy sencillo: que la voz llegue también a los del fondo.</blockquote>
 <h2>Córdoba, capital de los minbares</h2>
 <p>Siglos después, al ampliar la mezquita de Córdoba, el califa Al-Hakam II encargó para ella un minbar de maderas nobles con incrustaciones de marfil. No ha llegado hasta nosotros. Sí se conserva uno de sus herederos: el de la mezquita Kutubiyya de Marrakech.</p>
-<p>Lo encargó el emir almorávide Ali ibn Yusuf y se empezó en un taller cordobés en 1137. Se calcula que hicieron falta unos siete años de trabajo. Viajó desmontado hasta Marrakech y hoy puede verse en el palacio El Badi. Uno de los minbares más admirados del mundo salió de manos andalusíes.</p>
+<p>Lo encargó el emir almorávide Ali ibn Yusuf y se empezó en un taller cordobés en 1137. Se calcula que hicieron falta al menos siete años de trabajo. Viajó desmontado hasta Marrakech y hoy puede verse en el palacio El Badi. Uno de los minbares más admirados del mundo salió de manos andalusíes.</p>
 <h2>Y ahora, un micrófono</h2>
 <p>Un podcast no es una jutba, ni pretende serlo. Aquí no damos sermones: conversamos. Pero la idea de fondo es la misma, subir un peldaño para que se oiga mejor. Que se oiga a quien trabaja, a quien estudia, a quien acaba de llegar al islam y a quien lleva aquí toda la vida.</p>
 <p>Por eso nos llamamos así. Y por eso, si estás leyendo esto desde el fondo de la sala, esta carta también es para ti.</p>`,
-z:'Fuentes: Sahih al-Bujari, 918. Sobre los minbares de la Kutubiyya y de Córdoba, el artículo «Minbar of the Kutubiyya Mosque» de Wikipedia. Para saber más: «The Minbar from the Kutubiyya Mosque», del Metropolitan Museum of Art.',
+z:'Fuentes: <a href="https://sunnah.com/bukhari:918">Sahih al-Bujari, 918</a>. Jonathan M. Bloom y otros, <a href="https://www.metmuseum.org/met-publications/the-minbar-from-the-kutubiyya-mosque">«The Minbar from the Kutubiyya Mosque»</a>, Metropolitan Museum of Art, 1998. Jonathan M. Bloom, <a href="https://archive.aramcoworld.com/issue/199803/the.masterpiece.minbar.htm">«The Masterpiece Minbar»</a>, Aramco World, 1998.',
 k:['Escuchar el último episodio','#ultimo']},
-{s:'sadaqa-yaria',t:'Lo que sigue dando cuando tú ya no estás',i:'cartas-fuente.webp',a:'Fuente de piedra con un vaso de barro en un patio andaluz',tema:'Fe',f:'22 dic 2026',m:'3 min',
+{s:'sadaqa-yaria',o:['audio-sadaqa-yaria.mp3',156],t:'Lo que sigue dando cuando tú ya no estás',i:'cartas-fuente.webp',a:'Fuente de piedra con un vaso de barro en un patio andaluz',tema:'Fe',f:'22 dic 2026',m:'3 min',
 r:'Un pozo, un libro, una fuente en un camino. Qué es la sadaqa yaria y por qué lo pequeño también cuenta.',
 c:`<p>Piensa en una fuente de pueblo. Alguien la construyó hace mucho. Nadie recuerda su nombre, pero cada verano hay quien se acerca, bebe y sigue su camino. Esa persona se fue. El agua no.</p>
 <p>En el islam eso tiene nombre: sadaqa yaria, la caridad que sigue corriendo.</p>
@@ -1077,9 +1166,10 @@ c:`<p>Piensa en una fuente de pueblo. Alguien la construyó hace mucho. Nadie re
 <p>Cuando oímos hablar de sadaqa yaria pensamos en grandes obras: mezquitas, escuelas, pozos en otro continente. Lo son. Pero también puede empezar mucho más cerca:</p>
 <ul><li>Enseñar a alguien a recitar una sura corta.</li><li>Regalar un libro que después pasará de mano en mano.</li><li>Plantar un árbol que dará sombra a quien no conoces.</li><li>Colaborar entre varios en algo que solo no podrías sostener.</li></ul>
 <p>Lo pequeño, repetido por otros, deja de ser pequeño.</p>
+${aleya(2,'Al-Báqara','La vaca',261,'مَّثَلُ ٱلَّذِينَ يُنفِقُونَ أَمۡوَٰلَهُمۡ فِي سَبِيلِ ٱللَّهِ كَمَثَلِ حَبَّةٍ أَنۢبَتَتۡ سَبۡعَ سَنَابِلَ فِي كُلِّ سُنۢبُلَةٖ مِّاْئَةُ حَبَّةٖۗ وَٱللَّهُ يُضَٰعِفُ لِمَن يَشَآءُۚ وَٱللَّهُ وَٰسِعٌ عَلِيمٌ','El ejemplo de quienes contribuyen con su dinero por la causa de Dios es como el de un grano que produce siete espigas, cada espiga contiene cien granos. Así Dios multiplica [la recompensa] de quien Él quiere. Dios es el Más Generoso, todo lo sabe.')}
 <h2>Una pregunta para esta semana</h2>
 <p>Si hoy se detuviera todo, ¿qué seguiría corriendo de lo que has hecho? No es una pregunta para sentirse mal. Es para elegir una sola cosa y empezarla esta semana, con la intención puesta donde tiene que estar.</p>`,
-z:'Fuente: Sahih Muslim, 1631.',
+z:'Fuentes: <a href="https://sunnah.com/muslim:1631">Sahih Muslim, 1631</a>, transmitido por Abu Huraira. <a href="https://quran.com/2/261">Corán, 2:261</a>, traducción de Muhammad Isa García.',
 k:['Cómo apoyar El Minbar','#apoyar']},
 {s:'rezar-en-el-trabajo',t:'Rezar en el trabajo: lo que dice la ley y cómo pedirlo',i:'cartas-rezo.webp',a:'Alfombra de oración extendida en un cuarto de oficina con luz de mediodía',tema:'Vida en España',f:'22 dic 2026',m:'4 min',
 r:'Una alfombra doblada en la taquilla y una conversación pendiente con tu jefe. Qué reconoce el acuerdo de 1992 y qué no.',
@@ -1098,10 +1188,27 @@ c:`<p>Muchos llevamos la alfombra doblada en la mochila y la duda doblada con el
 z:'Fuente: Ley 26/1992, de 10 de noviembre, Acuerdo de Cooperación del Estado con la Comisión Islámica de España, artículo 12 (BOE-A-1992-24855).',
 k:['Escuchar el episodio 1','#ultimo']}];
 const cartaDe=h=>h.startsWith('carta-')?cartas.find(c=>c.s===h.slice(6)):null;
-const sobre=c=>`<a class="sobre" href="#carta-${c.s}"><span class="sb"><img class="sabre" src="sobre-abierto.webp" alt="" width="720" height="719"><span class="hoja"><img src="${c.i}" alt="${esc(c.a)}" loading="lazy" width="1200" height="800"></span><img class="sbols" src="sobre-bolsillo.webp" alt="" width="720" height="719"></span><span class="stema">${c.tema} · ${c.m}</span><h3>${c.t}</h3><p>${c.r}</p><span class="sleer">Leer la carta</span></a>`;
+const sobre=c=>`<a class="sobre" href="#carta-${c.s}"><span class="sb"><img class="sabre" src="sobre-abierto.webp" alt="" width="720" height="719"><span class="hoja"><img src="${c.i}" alt="${esc(c.a)}" loading="lazy" width="1200" height="800"></span><img class="sbols" src="sobre-bolsillo.webp" alt="" width="720" height="719"></span><span class="stema">${c.tema} · ${c.m}</span><h3>${c.t}</h3><p>${c.r}</p><span class="sleer">${c.o?'Leer o escuchar la carta':'Leer la carta'}</span></a>`;
 document.getElementById('sobres').innerHTML=cartas.map(sobre).join('');
-const pintaCarta=c=>{document.getElementById('cartart').innerHTML=`<div class="ccab"><p class="stema">${c.tema} · ${c.m} de lectura</p><h1>${c.t}</h1></div><figure><img src="${c.i}" alt="${esc(c.a)}" width="1200" height="800"></figure><div class="ctexto"><p class="csaludo">Assalamu alaikum,</p>${c.c}<p class="cfirma">El Minbar<small>${c.f}</small></p><p class="cfuente">${c.z}</p><a class="btn b-brick" href="${c.k[1]}">${c.k[0]}</a></div>`;
-document.getElementById('masobres').innerHTML=cartas.filter(x=>x!==c).slice(0,2).map(sobre).join('')};
+const mmss=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+const oye=c=>c.o?`<div class="oye"><button class="oplay" type="button" aria-label="Escuchar la carta"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="op" d="M8 5.2v13.6L19 12z"/><path class="os" d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg></button><div class="oinfo"><p class="otit">Escucha esta carta</p><input class="obar" type="range" min="0" max="${c.o[1]}" value="0" step="1" aria-label="Avance del audio"><p class="otpo"><span>0:00</span><span>${mmss(c.o[1])}</span></p></div></div>`:'';
+let voz=null;
+const calla=()=>{if(voz)voz.pause()};
+const montaVoz=c=>{calla();voz=null;const box=document.querySelector('#cartart .oye');if(!box)return;
+const b=box.querySelector('.oplay'),bar=box.querySelector('.obar'),t=box.querySelector('.otpo span'),tit=box.querySelector('.otit'),a=new Audio();a.preload='none';a.src=c.o[0];voz=a;
+const pinta=s=>{t.textContent=mmss(s);bar.style.setProperty('--p',(s/bar.max*100)+'%');bar.setAttribute('aria-valuetext',mmss(s))};
+let mueve=false;
+a.addEventListener('loadedmetadata',()=>{if(isFinite(a.duration))bar.max=Math.floor(a.duration);if(+bar.value)a.currentTime=+bar.value});
+a.addEventListener('timeupdate',()=>{if(!mueve){bar.value=a.currentTime;pinta(a.currentTime)}});
+a.addEventListener('play',()=>{box.classList.add('suena');b.setAttribute('aria-label','Pausar');tit.textContent='Escuchando la carta'});
+a.addEventListener('pause',()=>{box.classList.remove('suena');b.setAttribute('aria-label','Escuchar la carta');tit.textContent=a.ended?'Escucha esta carta':'Seguir escuchando'});
+a.addEventListener('ended',()=>{bar.value=0;pinta(0)});
+a.addEventListener('error',()=>{box.classList.remove('suena');tit.textContent='No se ha podido cargar el audio. Prueba otra vez.'});
+b.addEventListener('click',()=>{if(a.paused){if(a.error)a.load();a.play().catch(()=>{})}else a.pause()});
+bar.addEventListener('input',()=>{mueve=true;pinta(+bar.value)});
+bar.addEventListener('change',()=>{mueve=false;if(a.readyState)a.currentTime=+bar.value})};
+const pintaCarta=c=>{document.getElementById('cartart').innerHTML=`<div class="ccab"><p class="stema">${c.tema} · ${c.m} de lectura</p><h1>${c.t}</h1></div><figure><img src="${c.i}" alt="${esc(c.a)}" width="1200" height="800"></figure>${oye(c)}<div class="ctexto"><p class="csaludo">Assalamu alaikum,</p>${c.c}<p class="cfirma">El Minbar<small>${c.f}</small></p><p class="cfuente">${c.z}</p><a class="btn b-brick" href="${c.k[1]}">${c.k[0]}</a></div>`;
+document.getElementById('masobres').innerHTML=cartas.filter(x=>x!==c).slice(0,2).map(sobre).join('');montaVoz(c)};
 const loader=document.getElementById('loader'),abre=document.getElementById('abrecarta');
 const pages={home:document.getElementById('inicio'),ap:document.getElementById('apoyar-page'),co:document.getElementById('contacto-page'),ca:document.getElementById('cartas-page'),le:document.getElementById('leer-page')};
 const route={apoyar:'ap',planes:'ap',unica:'ap',faq:'ap',contacto:'co',cartas:'ca'};
@@ -1109,7 +1216,7 @@ const noScroll=['apoyar','contacto','cartas'];
 let shown='home',leida=null;const calma=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const want=()=>{const h=location.hash.slice(1);return cartaDe(h)?'le':h.startsWith('carta-')?'ca':route[h]||'home'};
 let turno=0;
-const show=(first)=>{const v=want(),h=location.hash.slice(1),c=cartaDe(h),n=++turno;
+const show=(first)=>{const v=want(),h=location.hash.slice(1),c=cartaDe(h),n=++turno;if(c!==leida||v!==shown)calla();
 const go=()=>{if(c&&c!==leida)pintaCarta(c);leida=c;for(const k in pages)pages[k].hidden=(k!==v);shown=v;document.title=c?c.t+' · El Minbar':v==='ca'?'Cartas abiertas · El Minbar':'El Minbar · Podcast';const t=h&&!c&&!noScroll.includes(h)&&document.getElementById(h);if(t)t.scrollIntoView();else window.scrollTo({top:0,behavior:'instant'})};
 loader.classList.remove('on');abre.classList.remove('on','va');
 if(first||(v===shown&&c===leida)){go();return}
