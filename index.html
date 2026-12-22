@@ -209,6 +209,54 @@ footer a{text-decoration:none}footer a:hover{color:var(--sand)}
 .band .scale{width:100%;height:auto;display:block}
 @media(max-width:760px){.band .balanza{margin:4px auto 0;width:min(260px,70vw)}}
 /* Pop-up libro / La carta del Minbar */
+/* carta enrollada */
+.chead{text-align:center}
+.carta{--rh:92px;position:relative;width:min(640px,100%);margin:62px auto 0}
+.carta:not(.open){animation:cfloat 4.6s ease-in-out infinite}
+@keyframes cfloat{50%{transform:translateY(-10px)}}
+.croll{position:relative;z-index:2;display:block;width:100%;height:var(--rh);padding:0;border:0;background:none;color:inherit;transition:height .7s ease}
+button.croll{cursor:pointer;z-index:3}
+button.croll:focus-visible{outline:3px solid var(--brown);outline-offset:46px;border-radius:8px}
+.carta.open button.croll{cursor:default}
+.cyl{position:absolute;inset:0 0 0 13px;border-radius:0 13px 13px 0/0 50% 50% 0;background:linear-gradient(#0000 71%,#7b532b66 72%,#0000 77%),linear-gradient(#B98F5B,#F3DFB6 22%,#FBEFD2 38%,#E9CF9F 66%,#A87C48);box-shadow:0 20px 26px -14px #2b191799}
+.cend{position:absolute;left:0;top:0;width:27px;height:100%}
+.cbow{position:absolute;left:50%;top:50%;width:240px;height:200px;margin:-100px 0 0 -120px;filter:drop-shadow(0 6px 6px #2b191755);transition:transform .75s cubic-bezier(.5,0,.9,.5),opacity .7s ease .1s}
+.cseal{position:absolute;left:50%;top:50%;width:112px;height:112px;margin:-56px 0 0 -56px;filter:drop-shadow(0 5px 6px #2b191788)}
+.cseal svg{position:absolute;inset:0;width:100%;height:100%}
+.cseal .mark{position:absolute;left:50%;top:50%;width:46px;transform:translate(-50%,-50%);color:#E9A48F;filter:drop-shadow(0 -1.5px 0 #45100B)}
+.cseal.whole{transition:transform .25s ease}
+button.croll:hover .cseal.whole{transform:scale(1.05)}
+.cseal.half{visibility:hidden;transition:transform .7s cubic-bezier(.3,.1,.7,1),opacity .55s ease .2s}
+.cseal.l{clip-path:polygon(0 0,54% 0,46% 22%,57% 41%,44% 62%,55% 80%,48% 100%,0 100%)}
+.cseal.r{clip-path:polygon(54% 0,100% 0,100% 100%,48% 100%,55% 80%,44% 62%,57% 41%,46% 22%)}
+.carta.open .whole{visibility:hidden}
+.carta.open .half{visibility:visible;opacity:0}
+.carta.open .half.l{transform:translate(-60px,64px) rotate(-38deg)}
+.carta.open .half.r{transform:translate(60px,70px) rotate(34deg)}
+.carta.open .cbow{transform:translateY(110px) scale(.94);opacity:0}
+.carta.open .croll{height:54px;transition-delay:.45s}
+.cbot{margin-top:calc(var(--rh)*-1);transition:height .7s ease,margin .5s ease}
+.carta.open .cbot{margin-top:-16px;transition-delay:.45s}
+.cpaper{height:0;overflow:hidden;margin:0 22px 0 26px;position:relative;z-index:1;transition:height 1.35s cubic-bezier(.3,.05,.2,1) .5s,margin-top .4s ease .45s}
+.carta.open .cpaper{margin-top:-16px}
+.cclip{visibility:hidden;background:linear-gradient(90deg,#CDAA7599,#0000 7%,#0000 93%,#CDAA7599),#F8EACB}
+.carta.open .cclip{visibility:visible}
+.csheet{padding:58px clamp(22px,7vw,62px) 56px;color:#3E2522}
+.cgreet{margin:0;text-align:center;font:400 clamp(28px,5vw,36px)/1.15 Marcellus,serif}
+.cintro{margin:12px auto 0;max-width:40ch;text-align:center}
+.news .csheet ul{margin:24px 0 28px;font-weight:600}
+.news .csheet li{position:relative;padding-left:22px}.news .csheet li::before{position:absolute;left:0;top:.55em;margin:0}
+.csheet .row label{display:block;margin-bottom:6px;font-size:14px;font-weight:700}
+.news .csheet input:not([type=checkbox]){width:100%;background:#FFFAEE;border-color:#A8835A}
+.csheet .btn{justify-self:center}
+.cmsg{margin:0;text-align:center;font-weight:700;color:#7E2F1B}
+.cmsg:empty{display:none}
+.cfine{margin:0;text-align:center;font-size:14px;color:#6B5148}
+.cdone{margin-top:18px;text-align:center;outline:none}.cdone h3{font-size:26px;margin:0 0 8px}.cdone p{margin:0}
+.chint{display:block;margin:74px auto 0;padding:10px 14px;border:0;background:none;color:var(--deep);font:700 18px/1.4 Mulish,sans-serif;cursor:pointer;text-decoration:underline;text-decoration-color:var(--brick);text-decoration-thickness:2px;text-underline-offset:7px}
+.chint{max-height:90px;overflow:hidden;transition:opacity .3s,max-height .9s ease .6s,margin .9s ease .6s,padding .9s ease .6s}.chint.fuera{opacity:0;max-height:0;margin-top:0;padding-block:0}
+@media(max-width:560px){.carta{--rh:76px}.cbow{transform:scale(.88)}.cseal{width:98px;height:98px;margin:-49px 0 0 -49px}.cseal .mark{width:40px}.cpaper{margin:0 12px 0 17px}.csheet .row{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.carta:not(.open){animation:none}.carta *,.carta.open *{transition:none}}
 .newsov{position:fixed;inset:0;z-index:140;display:none;align-items:center;justify-content:center;padding:20px;background:radial-gradient(130% 120% at 50% 15%,#2a1815ee,#120a09f7);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
 .newsov.on{display:flex;animation:ovin .55s ease}
 @keyframes ovin{from{opacity:0}to{opacity:1}}
@@ -637,18 +685,38 @@ details p{color:var(--soft);margin-top:10px;max-width:70ch}
 </div></div></section>
 
 <section class="sec news" id="newsletter">
-<div class="wrap ngrid">
-<div>
-<h2>La carta del Minbar</h2>
-<p class="lead">Un correo a la semana con el nuevo episodio, una reflexión corta y lo que se mueve en la comunidad musulmana de España.</p>
-<ul><li>El episodio antes que nadie</li><li>Recursos y lecturas de cada tema</li><li>Sin spam, te das de baja con un clic</li></ul>
-</div>
+<div class="wrap">
+<div class="chead"><h2>La carta del Minbar</h2></div>
+<div class="carta" id="carta">
+<button class="croll" id="cartabtn" type="button" aria-expanded="false" aria-controls="cartapaper" aria-label="Abre la carta del Minbar">
+<span class="cyl"></span>
+<svg class="cend" viewBox="0 0 30 100" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="15" cy="50" rx="14" ry="49" fill="#D9BC8C"/><path d="M15 6C24 6 26 30 26 50C26 72 22 90 15 90C8 90 6 70 6 50C6 32 9 16 15 16C21 16 22 34 22 50C22 66 19 80 15 80C11 80 10 64 10 50C10 38 12 28 15 28C18 28 18 40 18 50C18 60 17 68 15 68" fill="none" stroke="#8A6238" stroke-width="1.6"/></svg>
+<svg class="cbow" viewBox="0 0 240 200" aria-hidden="true"><path d="M112 104L74 184L92 178L100 196L126 110Z" fill="#7E3B27"/><path d="M128 104L166 184L148 178L140 196L114 110Z" fill="#8F4630"/><rect x="107" y="37" width="26" height="126" rx="4" fill="url(#crib)"/><path d="M118 98C84 52 40 52 36 78C32 104 78 116 118 104Z" fill="#A9583E"/><path d="M112 98C86 76 58 72 56 82C54 94 84 102 112 101Z" fill="#6B2F1F"/><path d="M122 98C156 52 200 52 204 78C208 104 162 116 122 104Z" fill="#A9583E"/><path d="M128 98C154 76 182 72 184 82C186 94 156 102 128 101Z" fill="#6B2F1F"/></svg>
+<span class="cseal whole"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M60 5C72 3 80 11 91 14C103 18 108 28 110 40C113 51 118 59 114 71C111 82 107 92 97 99C88 106 80 114 67 114C55 116 45 112 34 107C23 102 15 94 11 83C7 72 3 62 7 50C10 38 15 27 25 20C35 13 47 8 60 5Z" fill="url(#cwax)"/><path d="M28 24C39 14 50 12 60 11" fill="none" stroke="#E08A74" stroke-width="4" stroke-linecap="round" opacity=".55"/><circle cx="60" cy="60" r="40" fill="#7A2219"/><circle cx="60" cy="60" r="40" fill="none" stroke="#4E120D" stroke-width="2.5"/><path d="M24 78A40 40 0 0 0 96 78" fill="none" stroke="#C4604D" stroke-width="2" opacity=".7"/></svg><span class="mark"></span></span>
+<span class="cseal half l"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M60 5C72 3 80 11 91 14C103 18 108 28 110 40C113 51 118 59 114 71C111 82 107 92 97 99C88 106 80 114 67 114C55 116 45 112 34 107C23 102 15 94 11 83C7 72 3 62 7 50C10 38 15 27 25 20C35 13 47 8 60 5Z" fill="url(#cwax)"/><path d="M28 24C39 14 50 12 60 11" fill="none" stroke="#E08A74" stroke-width="4" stroke-linecap="round" opacity=".55"/><circle cx="60" cy="60" r="40" fill="#7A2219"/><circle cx="60" cy="60" r="40" fill="none" stroke="#4E120D" stroke-width="2.5"/><path d="M24 78A40 40 0 0 0 96 78" fill="none" stroke="#C4604D" stroke-width="2" opacity=".7"/></svg><span class="mark"></span></span><span class="cseal half r"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M60 5C72 3 80 11 91 14C103 18 108 28 110 40C113 51 118 59 114 71C111 82 107 92 97 99C88 106 80 114 67 114C55 116 45 112 34 107C23 102 15 94 11 83C7 72 3 62 7 50C10 38 15 27 25 20C35 13 47 8 60 5Z" fill="url(#cwax)"/><path d="M28 24C39 14 50 12 60 11" fill="none" stroke="#E08A74" stroke-width="4" stroke-linecap="round" opacity=".55"/><circle cx="60" cy="60" r="40" fill="#7A2219"/><circle cx="60" cy="60" r="40" fill="none" stroke="#4E120D" stroke-width="2.5"/><path d="M24 78A40 40 0 0 0 96 78" fill="none" stroke="#C4604D" stroke-width="2" opacity=".7"/></svg><span class="mark"></span></span>
+</button>
+<div class="cpaper" id="cartapaper" inert><div class="cclip"><div class="csheet">
+<p class="cgreet">Assalamu alaikum</p>
+<p class="cintro">Déjanos tu nombre y tu correo, y te escribiremos cada semana. Es gratis.</p>
+<ul>
+<li>Cada episodio, antes que nadie</li>
+<li>Recursos y lecturas para seguir aprendiendo</li>
+<li>Un hadiz para reflexionar durante la semana</li>
+<li>Alguna sorpresa que solo llega por carta</li>
+</ul>
 <form id="nform" novalidate>
-<div class="row"><input id="nname" name="nombre" placeholder="Tu nombre" autocomplete="given-name" aria-label="Tu nombre"><input id="nmail" name="email" type="email" placeholder="Tu email" autocomplete="email" aria-label="Tu email" required></div>
-<label class="check"><input type="checkbox" id="nok" required>Acepto recibir la newsletter y la política de privacidad.</label>
-<button class="btn b-dark" type="submit" style="justify-self:start">Suscribirme gratis</button>
-<p class="ok" id="nmsg" role="status"></p>
+<div class="row"><div><label for="nname">Tu nombre</label><input id="nname" name="nombre" autocomplete="given-name"></div><div><label for="nmail">Tu correo</label><input id="nmail" name="email" type="email" autocomplete="email" required></div></div>
+<label class="check"><input type="checkbox" id="nok" required>Acepto recibir la carta y la política de privacidad.</label>
+<button class="btn b-brick" type="submit">Suscribirme gratis</button>
+<p class="cmsg" id="nmsg" role="status"></p>
+<p class="cfine">Sin spam. Te das de baja con un clic.</p>
 </form>
+<div class="cdone" id="cdone" tabindex="-1" hidden><h3>Ya eres parte de la carta</h3><p>Gracias por suscribirte. La próxima te llegará al correo, in sha Allah.</p></div>
+</div></div></div>
+<div class="croll cbot" aria-hidden="true"><span class="cyl"></span><svg class="cend" viewBox="0 0 30 100" preserveAspectRatio="none"><ellipse cx="15" cy="50" rx="14" ry="49" fill="#D9BC8C"/><path d="M15 6C24 6 26 30 26 50C26 72 22 90 15 90C8 90 6 70 6 50C6 32 9 16 15 16C21 16 22 34 22 50C22 66 19 80 15 80C11 80 10 64 10 50" fill="none" stroke="#8A6238" stroke-width="1.6"/></svg></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="cwax" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#B8432F"/><stop offset=".55" stop-color="#8A2A1E"/><stop offset="1" stop-color="#5A1610"/></radialGradient><linearGradient id="crib" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6B2F1F"/><stop offset=".35" stop-color="#B4634A"/><stop offset="1" stop-color="#5E2819"/></linearGradient></defs></svg>
+</div>
+<button class="chint" id="cartahint" type="button">Abre la carta del Minbar</button>
 </div>
 </section>
 </main>
@@ -826,10 +894,20 @@ const menu=document.getElementById('menu'),links=document.getElementById('links'
 menu.addEventListener('click',()=>{const o=links.classList.toggle('open');menu.setAttribute('aria-expanded',o)});
 links.addEventListener('click',e=>{if(e.target.closest('a')){links.classList.remove('open');menu.setAttribute('aria-expanded',false)}});
 const okMail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
-document.getElementById('nform').addEventListener('submit',e=>{e.preventDefault();const m=document.getElementById('nmsg'),v=document.getElementById('nmail').value.trim();m.classList.add('show');
-if(!okMail(v)){m.textContent='Revisa el email, parece que falta algo.';return}
-if(!document.getElementById('nok').checked){m.textContent='Marca la casilla de aceptación para continuar.';return}
-m.textContent='Perfecto. En la web real aquí quedarías suscrito; en esta maqueta el formulario aún no está conectado.'});
+(function(){const c=document.getElementById('carta'),b=document.getElementById('cartabtn'),h=document.getElementById('cartahint'),p=document.getElementById('cartapaper');
+const abrir=()=>{if(c.classList.contains('open'))return;c.classList.add('open');b.setAttribute('aria-expanded','true');b.tabIndex=-1;h.classList.add('fuera');h.inert=true;p.inert=false;p.style.height=p.scrollHeight+'px';setTimeout(()=>{p.style.height='auto';if(matchMedia('(hover:hover)').matches)document.getElementById('nname').focus({preventScroll:true})},1950)};
+b.addEventListener('click',abrir);h.addEventListener('click',abrir);
+const f=document.getElementById('nform'),m=document.getElementById('nmsg');
+const listo=()=>{try{localStorage.setItem('mnb_news','done')}catch(e){}f.hidden=true;p.querySelector('.cintro').hidden=true;p.querySelector('ul').hidden=true;const d=document.getElementById('cdone');d.hidden=false;d.focus({preventScroll:true});c.scrollIntoView({block:'center',behavior:'smooth'})};
+f.addEventListener('submit',async e=>{e.preventDefault();const n=document.getElementById('nname').value.trim(),v=document.getElementById('nmail').value.trim();
+if(!n){m.textContent='Solo te falta tu nombre.';return}
+if(!okMail(v)){m.textContent=v?'Revisa tu correo, parece que falta algo.':'Solo te falta tu correo.';return}
+if(!document.getElementById('nok').checked){m.textContent='Marca la casilla para poder escribirte.';return}
+const t=f.querySelector('button[type=submit]'),prev=t.textContent;t.disabled=true;t.textContent='Enviando…';m.textContent='';
+const mal=x=>{m.textContent=x;t.disabled=false;t.textContent=prev};
+if(IS_PREVIEW){setTimeout(listo,450);return}
+try{const r=await fetch('https://formsubmit.co/ajax/'+DEST_MAIL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'Nueva suscripción — La carta del Minbar',_template:'table',_captcha:'false',Nombre:n,Email:v,Origen:'Carta de la portada'})});const d=await r.json();
+if(d.success===true||d.success==='true')listo();else mal('No se ha podido enviar ahora mismo. Inténtalo otra vez.')}catch(err){mal('Revisa tu conexión e inténtalo otra vez.')}})})();
 const DEST_MAIL='elminbarpodcast@gmail.com';
 const _h=(location.hostname||'').toLowerCase();
 const IS_PREVIEW=_h===''||/(claude|usercontent|anthropic|localhost|127\.0\.0\.1)/.test(_h);
@@ -903,7 +981,7 @@ var esc=function(e){if(e.key==='Escape')closeOv(true)};
 var closeOv=function(seen){if(seen)mark('seen');ov.classList.remove('on');document.removeEventListener('keydown',esc)};
 document.getElementById('newsx').addEventListener('click',function(){closeOv(true)});
 ov.addEventListener('click',function(e){if(e.target===ov)closeOv(true)});
-setTimeout(function(){if(!document.hidden){ov.classList.add('on');book.classList.add('float');document.addEventListener('keydown',esc)}},5000);
+setTimeout(function(){if(!document.hidden&&!document.querySelector('.carta.open')){ov.classList.add('on');book.classList.add('float');document.addEventListener('keydown',esc)}},5000);
 var dust=function(){for(var i=0;i<22;i++){var d=document.createElement('span');d.className='dust';var a=Math.random()*6.283,dist=60+Math.random()*130;d.style.setProperty('--dx',(Math.cos(a)*dist).toFixed(0)+'px');d.style.setProperty('--dy',(Math.sin(a)*dist-40).toFixed(0)+'px');d.style.setProperty('--d',(.8+Math.random()*.7).toFixed(2)+'s');var s=(4+Math.random()*7).toFixed(0);d.style.width=d.style.height=s+'px';ov.appendChild(d);(function(x){setTimeout(function(){x.remove()},1700)})(d)}};
 var toast=function(){var t=document.getElementById('nptoast');if(!t)return;t.classList.add('on');setTimeout(function(){t.classList.remove('on')},3800)};
 var slamClose=function(){mark('done');book.classList.add('slam');dust();setTimeout(function(){closeOv(false);toast()},640)};
