@@ -897,18 +897,13 @@ show(true);
 document.addEventListener('DOMContentLoaded',function(){var KEY='mnb_news';var force=/libro/i.test(location.hash)||/[?&]libro/i.test(location.search);try{if(!force&&(localStorage.getItem(KEY)==='done'||localStorage.getItem(KEY)==='seen'))return}catch(e){}
 var ov=document.getElementById('newsov');if(!ov)return;var book=document.getElementById('nbook');
 var mark=function(v){try{localStorage.setItem(KEY,v)}catch(e){}};var opened=false,spoke=false;
-var voz=document.getElementById('nvoz');
-var ttsSpeak=function(){var S=window.speechSynthesis;if(!S)return;try{S.cancel();if(S.resume)S.resume();var u=new SpeechSynthesisUtterance('Abre el libro y súbete al minbar');u.lang='es-ES';u.rate=.82;u.pitch=.6;u.volume=1;var vs=S.getVoices()||[];var pick=vs.filter(function(x){return /es(-|_)/i.test(x.lang)||/spanish|español/i.test(x.name)});var male=pick.filter(function(x){return /(jorge|diego|pablo|carlos|enrique|miguel|male|hombre)/i.test(x.name)});var vv=male[0]||pick[0];if(vv)u.voice=vv;u.onstart=function(){spoke=true};S.speak(u)}catch(e){}};
-var speak=function(){if(spoke)return;if(voz){try{voz.currentTime=0;voz.volume=1;var p=voz.play();if(p&&p.then){p.then(function(){spoke=true}).catch(function(){ttsSpeak()});return}spoke=true;return}catch(e){}}ttsSpeak()};
-try{if(window.speechSynthesis)window.speechSynthesis.onvoiceschanged=function(){if(!spoke&&ov.classList.contains('on'))speak()}}catch(e){}
-var armSpeak=function(){var g=function(){speak();window.removeEventListener('pointerdown',g);window.removeEventListener('touchstart',g);window.removeEventListener('keydown',g)};window.addEventListener('pointerdown',g,{passive:true});window.addEventListener('touchstart',g,{passive:true});window.addEventListener('keydown',g)};
-var openBook=function(){if(opened)return;opened=true;speak();book.classList.remove('float');book.classList.add('open');setTimeout(function(){var el=document.getElementById('npname');if(el)el.focus()},760)};
+var openBook=function(){if(opened)return;opened=true;book.classList.remove('float');book.classList.add('open');setTimeout(function(){var el=document.getElementById('npname');if(el)el.focus()},760)};
 book.addEventListener('click',function(e){if(!opened&&!e.target.closest('form'))openBook()});
 var esc=function(e){if(e.key==='Escape')closeOv(true)};
 var closeOv=function(seen){if(seen)mark('seen');ov.classList.remove('on');document.removeEventListener('keydown',esc)};
 document.getElementById('newsx').addEventListener('click',function(){closeOv(true)});
 ov.addEventListener('click',function(e){if(e.target===ov)closeOv(true)});
-setTimeout(function(){if(!document.hidden){ov.classList.add('on');book.classList.add('float');document.addEventListener('keydown',esc);speak();setTimeout(speak,250);setTimeout(speak,700);setTimeout(speak,1400);armSpeak()}},5000);
+setTimeout(function(){if(!document.hidden){ov.classList.add('on');book.classList.add('float');document.addEventListener('keydown',esc)}},5000);
 var dust=function(){for(var i=0;i<22;i++){var d=document.createElement('span');d.className='dust';var a=Math.random()*6.283,dist=60+Math.random()*130;d.style.setProperty('--dx',(Math.cos(a)*dist).toFixed(0)+'px');d.style.setProperty('--dy',(Math.sin(a)*dist-40).toFixed(0)+'px');d.style.setProperty('--d',(.8+Math.random()*.7).toFixed(2)+'s');var s=(4+Math.random()*7).toFixed(0);d.style.width=d.style.height=s+'px';ov.appendChild(d);(function(x){setTimeout(function(){x.remove()},1700)})(d)}};
 var toast=function(){var t=document.getElementById('nptoast');if(!t)return;t.classList.add('on');setTimeout(function(){t.classList.remove('on')},3800)};
 var slamClose=function(){mark('done');book.classList.add('slam');dust();setTimeout(function(){closeOv(false);toast()},640)};
@@ -926,9 +921,7 @@ catch(err){msg.textContent='Uy, revisa tu conexión e inténtalo otra vez.';btn.
 }
 </script>
 <div class="newsov" id="newsov" role="dialog" aria-modal="true" aria-label="Suscríbete a La carta del Minbar">
-<button class="newsx" id="newsx" type="button" aria-label="Cerrar">✕</button>
-<audio id="nvoz" src="elminbar-voz.mp3?v=5" preload="auto" playsinline></audio>
-<div class="book" id="nbook">
+<button class="newsx" id="newsx" type="button" aria-label="Cerrar">✕</button><div class="book" id="nbook">
 <div class="openbook">
 <div class="pg pg-l">
 <span class="nk">La carta del Minbar</span>
