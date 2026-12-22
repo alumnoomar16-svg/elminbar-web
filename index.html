@@ -210,53 +210,59 @@ footer a{text-decoration:none}footer a:hover{color:var(--sand)}
 @media(max-width:760px){.band .balanza{margin:4px auto 0;width:min(260px,70vw)}}
 /* Pop-up libro / La carta del Minbar */
 /* carta enrollada */
+#newsletter{background:radial-gradient(75% 90% at 50% 45%,#DCC4A6,#C9A887 62%,#B8946F)}
 .chead{text-align:center}
-.carta{--rh:92px;position:relative;width:min(640px,100%);margin:62px auto 0}
-.carta:not(.open){animation:cfloat 4.6s ease-in-out infinite}
-@keyframes cfloat{50%{transform:translateY(-10px)}}
-.croll{position:relative;z-index:2;display:block;width:100%;height:var(--rh);padding:0;border:0;background:none;color:inherit;transition:height .7s ease}
-button.croll{cursor:pointer;z-index:3}
-button.croll:focus-visible{outline:3px solid var(--brown);outline-offset:46px;border-radius:8px}
-.carta.open button.croll{cursor:default}
-.cyl{position:absolute;inset:0 0 0 13px;border-radius:0 13px 13px 0/0 50% 50% 0;background:linear-gradient(#0000 71%,#7b532b66 72%,#0000 77%),linear-gradient(#B98F5B,#F3DFB6 22%,#FBEFD2 38%,#E9CF9F 66%,#A87C48);box-shadow:0 20px 26px -14px #2b191799}
-.cend{position:absolute;left:0;top:0;width:27px;height:100%}
-.cbow{position:absolute;left:50%;top:50%;width:240px;height:200px;margin:-100px 0 0 -120px;filter:drop-shadow(0 6px 6px #2b191755);transition:transform .75s cubic-bezier(.5,0,.9,.5),opacity .7s ease .1s}
-.cseal{position:absolute;left:50%;top:50%;width:112px;height:112px;margin:-56px 0 0 -56px;filter:drop-shadow(0 5px 6px #2b191788)}
-.cseal svg{position:absolute;inset:0;width:100%;height:100%}
-.cseal .mark{position:absolute;left:50%;top:50%;width:46px;transform:translate(-50%,-50%);color:#E9A48F;filter:drop-shadow(0 -1.5px 0 #45100B)}
-.cseal.whole{transition:transform .25s ease}
-button.croll:hover .cseal.whole{transform:scale(1.05)}
-.cseal.half{visibility:hidden;transition:transform .7s cubic-bezier(.3,.1,.7,1),opacity .55s ease .2s}
-.cseal.l{clip-path:polygon(0 0,54% 0,46% 22%,57% 41%,44% 62%,55% 80%,48% 100%,0 100%)}
-.cseal.r{clip-path:polygon(54% 0,100% 0,100% 100%,48% 100%,55% 80%,44% 62%,57% 41%,46% 22%)}
-.carta.open .whole{visibility:hidden}
-.carta.open .half{visibility:visible;opacity:0}
-.carta.open .half.l{transform:translate(-60px,64px) rotate(-38deg)}
-.carta.open .half.r{transform:translate(60px,70px) rotate(34deg)}
-.carta.open .cbow{transform:translateY(110px) scale(.94);opacity:0}
-.carta.open .croll{height:54px;transition-delay:.45s}
-.cbot{margin-top:calc(var(--rh)*-1);transition:height .7s ease,margin .5s ease}
-.carta.open .cbot{margin-top:-16px;transition-delay:.45s}
-.cpaper{height:0;overflow:hidden;margin:0 22px 0 26px;position:relative;z-index:1;transition:height 1.35s cubic-bezier(.3,.05,.2,1) .5s,margin-top .4s ease .45s}
-.carta.open .cpaper{margin-top:-16px}
-.cclip{visibility:hidden;background:linear-gradient(90deg,#CDAA7599,#0000 7%,#0000 93%,#CDAA7599),#F8EACB}
+.carta{position:relative;width:min(720px,100%);margin:56px auto 0;container-type:inline-size}
+.carta img{display:block;max-width:none}
+.carta:not(.open) .croll{animation:cfloat 5s ease-in-out infinite}
+@keyframes cfloat{50%{transform:translateY(-9px)}}
+.carta::before{content:"";position:absolute;left:6%;right:6%;top:27cqw;height:5cqw;border-radius:50%;background:#3e252288;filter:blur(16px);transition:opacity .5s}
+.carta.open::before{opacity:0}
+.croll{position:relative;z-index:3;display:block;width:100%;height:25.95cqw;padding:0;border:0;background:none;transition:height .8s ease .55s}
+.croll:not([tabindex]){cursor:pointer}
+.croll:focus-visible{outline:3px solid var(--brown);outline-offset:34px;border-radius:8px}
+.carta.open .croll{height:17.75cqw}
+.croll img{position:absolute;left:0;width:100%}
+.croll0,.carr{top:0;height:100%}
+.croll0{transition:opacity .55s ease .7s}
+.carta.open .croll0{opacity:0}
+.carr{opacity:0;filter:drop-shadow(0 8px 9px #3e252266);transition:opacity .3s ease .6s}
+.carta.open .carr{opacity:1}
+.csell{top:-2.34cqw;height:38.9cqw;transition:filter .3s}
+.croll:hover .csell{filter:brightness(1.07)}
+.carta.open .csell{opacity:0;transition:opacity .16s ease .06s}
+.cmit{position:absolute;left:36.17%;top:-2.34cqw;width:28.29%;height:38.9cqw;background:url(carta-lazo.webp) 0 0/100% 100% no-repeat;opacity:0;filter:drop-shadow(0 7px 6px #2b191766)}
+.cmit.l{clip-path:polygon(-20% -10%,53% -10%,49% 14%,56% 24%,46% 35%,55% 46%,47% 56%,53% 70%,49% 110%,-20% 110%)}
+.cmit.r{clip-path:polygon(53% -10%,120% -10%,120% 110%,49% 110%,53% 70%,47% 56%,55% 46%,46% 35%,56% 24%,49% 14%)}
+.carta.open .cmit.l{animation:cromp 1.15s cubic-bezier(.45,.05,.75,.6) both;--x:-17cqw;--r:-24deg}
+.carta.open .cmit.r{animation:cromp 1.15s cubic-bezier(.45,.05,.75,.6) both;--x:17cqw;--r:21deg}
+@keyframes cromp{0%{opacity:1;transform:none}14%{transform:translateX(calc(var(--x)*.05)) rotate(calc(var(--r)*.06))}30%{transform:translateX(calc(var(--x)*.12)) rotate(calc(var(--r)*.12))}70%{opacity:1}100%{opacity:0;transform:translate(var(--x),34cqw) rotate(var(--r))}}
+.cbot{position:relative;z-index:2;width:100%;height:15.47cqw;margin-top:-20cqw;opacity:0;filter:drop-shadow(0 16px 14px #3e252277);transition:opacity .25s ease .75s,margin-top .7s ease .6s}
+.carta.open .cbot{opacity:1;margin-top:-1px}
+.cpaper{height:0;overflow:hidden;position:relative;z-index:1;margin-top:-1px;transition:height 1.6s cubic-bezier(.3,.05,.2,1) .75s}
+.cclip{visibility:hidden;background:url(carta-papel.webp) 0 0/100% auto repeat-y}
 .carta.open .cclip{visibility:visible}
-.csheet{padding:58px clamp(22px,7vw,62px) 56px;color:#3E2522}
-.cgreet{margin:0;text-align:center;font:400 clamp(28px,5vw,36px)/1.15 Marcellus,serif}
+.csheet{position:relative;padding:clamp(38px,8cqw,56px) clamp(38px,12cqw,92px);color:#3A2119}
+.csheet::before,.csheet::after{content:"";position:absolute;left:4.2%;right:4%;height:34px;pointer-events:none}
+.csheet::before{top:0;background:linear-gradient(#6b431a88,#6b431a00)}
+.csheet::after{bottom:0;background:linear-gradient(#6b431a00,#6b431a66)}
+.cgreet{margin:0;text-align:center;font:400 clamp(28px,5vw,38px)/1.15 Marcellus,serif}
 .cintro{margin:12px auto 0;max-width:40ch;text-align:center}
 .news .csheet ul{margin:24px 0 28px;font-weight:600}
-.news .csheet li{position:relative;padding-left:22px}.news .csheet li::before{position:absolute;left:0;top:.55em;margin:0}
+.news .csheet li{position:relative;padding-left:22px}.news .csheet li::before{position:absolute;left:0;top:.55em;margin:0;background:#7E1F1A}
 .csheet .row label{display:block;margin-bottom:6px;font-size:14px;font-weight:700}
-.news .csheet input:not([type=checkbox]){width:100%;background:#FFFAEE;border-color:#A8835A}
-.csheet .btn{justify-self:center}
-.cmsg{margin:0;text-align:center;font-weight:700;color:#7E2F1B}
+.news .csheet input:not([type=checkbox]){width:100%;background:#FFF6DF99;border:1px solid #8A623866;border-bottom:2px solid #5E3A22;border-radius:5px 5px 2px 2px}
+.csheet .check input{accent-color:#7E1F1A}
+.csheet .btn{justify-self:center;background:#7E1F1A;color:#FBEFE2;box-shadow:0 8px 16px -8px #2b1917aa}
+.csheet .btn:hover{background:#6A1814}
+.cmsg{margin:0;text-align:center;font-weight:700;color:#7E1F1A}
 .cmsg:empty{display:none}
-.cfine{margin:0;text-align:center;font-size:14px;color:#6B5148}
+.cfine{margin:0;text-align:center;font-size:14px;color:#573C30}
 .cdone{margin-top:18px;text-align:center;outline:none}.cdone h3{font-size:26px;margin:0 0 8px}.cdone p{margin:0}
-.chint{display:block;margin:74px auto 0;padding:10px 14px;border:0;background:none;color:var(--deep);font:700 18px/1.4 Mulish,sans-serif;cursor:pointer;text-decoration:underline;text-decoration-color:var(--brick);text-decoration-thickness:2px;text-underline-offset:7px}
-.chint{max-height:90px;overflow:hidden;transition:opacity .3s,max-height .9s ease .6s,margin .9s ease .6s,padding .9s ease .6s}.chint.fuera{opacity:0;max-height:0;margin-top:0;padding-block:0}
-@media(max-width:560px){.carta{--rh:76px}.cbow{transform:scale(.88)}.cseal{width:98px;height:98px;margin:-49px 0 0 -49px}.cseal .mark{width:40px}.cpaper{margin:0 12px 0 17px}.csheet .row{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){.carta:not(.open){animation:none}.carta *,.carta.open *{transition:none}}
+.chint{display:block;margin:clamp(66px,14vw,128px) auto 0;padding:10px 14px;border:0;background:none;color:var(--deep);font:700 18px/1.4 Mulish,sans-serif;cursor:pointer;text-decoration:underline;text-decoration-color:#7E1F1A;text-decoration-thickness:2px;text-underline-offset:7px;max-height:90px;overflow:hidden;transition:opacity .3s,max-height .9s ease .6s,margin .9s ease .6s,padding .9s ease .6s}
+.chint.fuera{opacity:0;max-height:0;margin-top:0;padding-block:0}
+@media(max-width:560px){.carta{width:calc(100% + 16px);margin-left:-8px}.csheet .row{flex-direction:column}.csheet .row>*{flex:none}}
+@media(prefers-reduced-motion:reduce){.carta .croll,.carta.open .cmit{animation:none!important}.carta *,.carta.open *{transition:none!important}}
 .newsov{position:fixed;inset:0;z-index:140;display:none;align-items:center;justify-content:center;padding:20px;background:radial-gradient(130% 120% at 50% 15%,#2a1815ee,#120a09f7);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
 .newsov.on{display:flex;animation:ovin .55s ease}
 @keyframes ovin{from{opacity:0}to{opacity:1}}
@@ -689,11 +695,7 @@ details p{color:var(--soft);margin-top:10px;max-width:70ch}
 <div class="chead"><h2>La carta del Minbar</h2></div>
 <div class="carta" id="carta">
 <button class="croll" id="cartabtn" type="button" aria-expanded="false" aria-controls="cartapaper" aria-label="Abre la carta del Minbar">
-<span class="cyl"></span>
-<svg class="cend" viewBox="0 0 30 100" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="15" cy="50" rx="14" ry="49" fill="#D9BC8C"/><path d="M15 6C24 6 26 30 26 50C26 72 22 90 15 90C8 90 6 70 6 50C6 32 9 16 15 16C21 16 22 34 22 50C22 66 19 80 15 80C11 80 10 64 10 50C10 38 12 28 15 28C18 28 18 40 18 50C18 60 17 68 15 68" fill="none" stroke="#8A6238" stroke-width="1.6"/></svg>
-<svg class="cbow" viewBox="0 0 240 200" aria-hidden="true"><path d="M112 104L74 184L92 178L100 196L126 110Z" fill="#7E3B27"/><path d="M128 104L166 184L148 178L140 196L114 110Z" fill="#8F4630"/><rect x="107" y="37" width="26" height="126" rx="4" fill="url(#crib)"/><path d="M118 98C84 52 40 52 36 78C32 104 78 116 118 104Z" fill="#A9583E"/><path d="M112 98C86 76 58 72 56 82C54 94 84 102 112 101Z" fill="#6B2F1F"/><path d="M122 98C156 52 200 52 204 78C208 104 162 116 122 104Z" fill="#A9583E"/><path d="M128 98C154 76 182 72 184 82C186 94 156 102 128 101Z" fill="#6B2F1F"/></svg>
-<span class="cseal whole"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M60 5C72 3 80 11 91 14C103 18 108 28 110 40C113 51 118 59 114 71C111 82 107 92 97 99C88 106 80 114 67 114C55 116 45 112 34 107C23 102 15 94 11 83C7 72 3 62 7 50C10 38 15 27 25 20C35 13 47 8 60 5Z" fill="url(#cwax)"/><path d="M28 24C39 14 50 12 60 11" fill="none" stroke="#E08A74" stroke-width="4" stroke-linecap="round" opacity=".55"/><circle cx="60" cy="60" r="40" fill="#7A2219"/><circle cx="60" cy="60" r="40" fill="none" stroke="#4E120D" stroke-width="2.5"/><path d="M24 78A40 40 0 0 0 96 78" fill="none" stroke="#C4604D" stroke-width="2" opacity=".7"/></svg><span class="mark"></span></span>
-<span class="cseal half l"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M60 5C72 3 80 11 91 14C103 18 108 28 110 40C113 51 118 59 114 71C111 82 107 92 97 99C88 106 80 114 67 114C55 116 45 112 34 107C23 102 15 94 11 83C7 72 3 62 7 50C10 38 15 27 25 20C35 13 47 8 60 5Z" fill="url(#cwax)"/><path d="M28 24C39 14 50 12 60 11" fill="none" stroke="#E08A74" stroke-width="4" stroke-linecap="round" opacity=".55"/><circle cx="60" cy="60" r="40" fill="#7A2219"/><circle cx="60" cy="60" r="40" fill="none" stroke="#4E120D" stroke-width="2.5"/><path d="M24 78A40 40 0 0 0 96 78" fill="none" stroke="#C4604D" stroke-width="2" opacity=".7"/></svg><span class="mark"></span></span><span class="cseal half r"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M60 5C72 3 80 11 91 14C103 18 108 28 110 40C113 51 118 59 114 71C111 82 107 92 97 99C88 106 80 114 67 114C55 116 45 112 34 107C23 102 15 94 11 83C7 72 3 62 7 50C10 38 15 27 25 20C35 13 47 8 60 5Z" fill="url(#cwax)"/><path d="M28 24C39 14 50 12 60 11" fill="none" stroke="#E08A74" stroke-width="4" stroke-linecap="round" opacity=".55"/><circle cx="60" cy="60" r="40" fill="#7A2219"/><circle cx="60" cy="60" r="40" fill="none" stroke="#4E120D" stroke-width="2.5"/><path d="M24 78A40 40 0 0 0 96 78" fill="none" stroke="#C4604D" stroke-width="2" opacity=".7"/></svg><span class="mark"></span></span>
+<img class="carr" loading="lazy" src="carta-arriba.webp" alt=""><img class="croll0" loading="lazy" src="carta-rollo.webp" alt=""><img class="csell" loading="lazy" src="carta-sellada.webp" alt=""><span class="cmit l"></span><span class="cmit r"></span>
 </button>
 <div class="cpaper" id="cartapaper" inert><div class="cclip"><div class="csheet">
 <p class="cgreet">Assalamu alaikum</p>
@@ -713,8 +715,7 @@ details p{color:var(--soft);margin-top:10px;max-width:70ch}
 </form>
 <div class="cdone" id="cdone" tabindex="-1" hidden><h3>Ya eres parte de la carta</h3><p>Gracias por suscribirte. La próxima te llegará al correo, in sha Allah.</p></div>
 </div></div></div>
-<div class="croll cbot" aria-hidden="true"><span class="cyl"></span><svg class="cend" viewBox="0 0 30 100" preserveAspectRatio="none"><ellipse cx="15" cy="50" rx="14" ry="49" fill="#D9BC8C"/><path d="M15 6C24 6 26 30 26 50C26 72 22 90 15 90C8 90 6 70 6 50C6 32 9 16 15 16C21 16 22 34 22 50C22 66 19 80 15 80C11 80 10 64 10 50" fill="none" stroke="#8A6238" stroke-width="1.6"/></svg></div>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="cwax" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#B8432F"/><stop offset=".55" stop-color="#8A2A1E"/><stop offset="1" stop-color="#5A1610"/></radialGradient><linearGradient id="crib" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6B2F1F"/><stop offset=".35" stop-color="#B4634A"/><stop offset="1" stop-color="#5E2819"/></linearGradient></defs></svg>
+<img class="cbot" loading="lazy" src="carta-abajo.webp" alt="">
 </div>
 <button class="chint" id="cartahint" type="button">Abre la carta del Minbar</button>
 </div>
@@ -895,7 +896,7 @@ menu.addEventListener('click',()=>{const o=links.classList.toggle('open');menu.s
 links.addEventListener('click',e=>{if(e.target.closest('a')){links.classList.remove('open');menu.setAttribute('aria-expanded',false)}});
 const okMail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
 (function(){const c=document.getElementById('carta'),b=document.getElementById('cartabtn'),h=document.getElementById('cartahint'),p=document.getElementById('cartapaper');
-const abrir=()=>{if(c.classList.contains('open'))return;c.classList.add('open');b.setAttribute('aria-expanded','true');b.tabIndex=-1;h.classList.add('fuera');h.inert=true;p.inert=false;p.style.height=p.scrollHeight+'px';setTimeout(()=>{p.style.height='auto';if(matchMedia('(hover:hover)').matches)document.getElementById('nname').focus({preventScroll:true})},1950)};
+const abrir=()=>{if(c.classList.contains('open'))return;c.classList.add('open');b.setAttribute('aria-expanded','true');b.tabIndex=-1;h.classList.add('fuera');h.inert=true;p.inert=false;p.style.height=p.scrollHeight+'px';setTimeout(()=>{p.style.height='auto';if(matchMedia('(hover:hover)').matches)document.getElementById('nname').focus({preventScroll:true})},2450)};
 b.addEventListener('click',abrir);h.addEventListener('click',abrir);
 const f=document.getElementById('nform'),m=document.getElementById('nmsg');
 const listo=()=>{try{localStorage.setItem('mnb_news','done')}catch(e){}f.hidden=true;p.querySelector('.cintro').hidden=true;p.querySelector('ul').hidden=true;const d=document.getElementById('cdone');d.hidden=false;d.focus({preventScroll:true});c.scrollIntoView({block:'center',behavior:'smooth'})};
