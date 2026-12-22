@@ -460,13 +460,48 @@ footer a{text-decoration:none}footer a:hover{color:var(--sand)}
 .slema{font:400 clamp(24px,2.8vw,34px)/1.25 Marcellus,serif;color:var(--sand);margin:10px 0 18px}
 .sadh .lead{max-width:50ch}
 .spre{margin:24px 0 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}.spre b{font:400 clamp(42px,4.4vw,56px)/1 Marcellus,serif;color:#E3BE85}.spre span{font-size:14.5px;color:#9C948C}
-.sadcab{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:24px clamp(28px,5vw,72px);align-items:start}
-.sadhadiz{margin:0}.sadhadiz p{font:400 clamp(19px,2vw,23px)/1.5 Marcellus,serif;margin:0 0 10px}
-.sadhadiz cite{font-style:normal;color:var(--soft);font-size:15px}.sadhadiz a{color:var(--brick)}
-.sadlista{list-style:none;padding:0;margin:clamp(34px,5vw,56px) 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px 28px}
-.sadlista li{border-top:2px solid var(--sand);padding-top:18px}
-.sadlista h3{font-size:22px;line-height:1.25}.sadlista p{color:var(--soft);font-size:16px;margin-top:8px}
-.sadlista .don{border-color:var(--brick)}.sadlista .don h3{color:var(--brick)}
+/* El hadiz sigue al vídeo y las cartas cuelgan de cuerdas justo debajo */
+.sadsiembra{background:#150d09;color:#F1E6D6;text-align:center;padding-block:clamp(44px,6vw,84px) 0}
+.sadhadiz{margin:0 auto;max-width:820px}.sadhadiz p{font:400 clamp(22px,2.9vw,34px)/1.4 Marcellus,serif;margin:0 0 16px;color:#F6ECDD;text-wrap:balance}
+.sadhadiz cite{font-style:normal;color:#B9A48C;font-size:15px}.sadhadiz a{color:var(--sand)}
+.sadcuelga{background:radial-gradient(75% 48% at 50% 54%,#5a372c 0,#3E2522d9 48%,#3E252200 100%),linear-gradient(#150d09,#2a1712 60%,#2a1712);color:#F1E6D6;overflow:hidden}
+.sadcuelga h2{color:#F6ECDD;text-align:center}.sadcuelga .cpista{text-align:center;color:#D9C5AC;margin:10px 0 0}
+.cuerdas{display:grid;grid-template-columns:1fr 1fr;row-gap:44px;margin-top:clamp(40px,5vw,64px)}
+.cuerda{container-type:inline-size;position:relative;list-style:none;margin:0;padding:0}
+.cuerda>ul{position:relative;list-style:none;margin:0;padding:0 2cqw;display:grid;grid-template-columns:1fr 1fr;align-items:start}
+.cuerda::before{content:"";position:absolute;inset:0 0 auto;aspect-ratio:1400/170;background:url(dentro-cuerda.webp) center/100% 100% no-repeat;filter:drop-shadow(0 7px 6px #0007)}
+.cclavo{position:absolute;z-index:3;top:2.5cqw;width:max(15px,3.9cqw);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle at 34% 28%,#fbe7b4,#c79a4b 38%,#7d5522 78%,#4d3212);box-shadow:0 3px 6px #000a}
+.cclavo.d{left:100%}.cuerda:nth-child(even) .cclavo:not(.d){display:none}
+.cpen{position:relative;display:block;width:86%;margin:0 auto;padding-top:7.4cqw;transform-origin:50% 7cqw;will-change:transform}
+.cpinza{position:absolute;z-index:2;left:50%;top:-3.6cqw;width:3.9cqw;min-width:17px;aspect-ratio:112/420;transform:translateX(-50%);background:url(dentro-pinza.webp) center/contain no-repeat;filter:drop-shadow(0 3px 3px #0008);pointer-events:none}
+.ccarta{position:relative;display:block;width:100%;border:0;margin:0;padding:8.5% 8.5% 10%;background:none;color:#2F1C16;font:inherit;text-align:center;cursor:pointer;transform-origin:50% 0;will-change:transform;-webkit-tap-highlight-color:transparent}
+.ccarta::before,.chojap::before{content:"";position:absolute;inset:0;background:url(cookies-papel-movil.webp) center/100% 100% no-repeat}
+.ccarta::before{filter:drop-shadow(0 12px 14px #0009)}
+.ccarta>*{position:relative}.ccarta img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:2px;box-shadow:0 0 0 1px #3e252233,0 1px 5px #3e252240}
+.ccarta b{display:flex;align-items:center;justify-content:center;min-height:3.75em;margin-top:.55em;font:400 clamp(16px,4.3cqw,23px)/1.2 Marcellus,serif;color:#3E2522;text-wrap:balance}
+.ccarta.don b{color:#8a3d27}
+.ccarta:focus-visible{outline:3px solid var(--sand);outline-offset:5px}.ccarta.fuera{visibility:hidden}
+@media(max-width:860px){.cuerdas{grid-template-columns:1fr;row-gap:38px;max-width:600px;margin-inline:auto}.cuerda:nth-child(even) .cclavo:not(.d){display:block}.cuerda>ul{padding:0}.cpen{width:91%}.ccarta b{font-size:clamp(16px,4.7cqw,24px)}}
+.sadcuelga{padding-top:clamp(48px,6vw,80px)}
+/* La carta, ya descolgada y delante */
+.cabierta{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:none;overflow:hidden;color:#2F1C16}
+.cabierta::backdrop{background:none}.cabierta[open]{display:grid;place-items:center}
+.cfondo{position:absolute;inset:0;background:#120a07d9}
+.chojap{position:relative;width:min(540px,calc(100vw - 28px));height:min(860px,calc(100vh - 48px));height:min(860px,calc(100dvh - 48px));transform-origin:50% 0}
+.chojap::before{filter:drop-shadow(0 24px 34px #000b)}
+.chojas{position:absolute;inset:2.6% 4.5%;overflow-y:auto;overscroll-behavior:contain;padding:4.4% 4.4% 40px;scrollbar-width:thin;scrollbar-color:#9A4E3699 #0000;-webkit-mask:linear-gradient(#0000,#000 14px,#000 calc(100% - 44px),#0000);mask:linear-gradient(#0000,#000 14px,#000 calc(100% - 44px),#0000)}
+.chojas:focus{outline:none}
+.chojas>img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:3px;box-shadow:0 0 0 1px #3e252233,0 2px 9px #3e252240}
+@media(max-height:560px){.chojas>img{aspect-ratio:2.4}}
+.chojas h2{font-size:clamp(27px,6.4vw,36px);line-height:1.15;color:#3E2522;text-align:center;margin:22px 0 14px;text-wrap:balance}
+.chojas p,.chojas li{font-size:17px;line-height:1.6;color:#402820}.chojas p{margin:0 0 14px}
+.chojas .centra{font-size:19px}.chojas h3{font-size:21px;color:#8a3d27;margin:24px 0 8px}
+.chojas ul{margin:0 0 14px;padding-left:20px}.chojas li{margin-bottom:7px}.chojas li::marker{color:#9A4E36}
+.chojas blockquote{margin:26px 0;padding:18px 0;border-block:1px solid #9a4e3659;text-align:center}
+.chojas blockquote p{font:400 20px/1.45 Marcellus,serif;color:#3E2522;margin:0 0 8px}.chojas cite{font-style:normal;font-size:14.5px;color:#5d4035}.chojas a:not(.btn){color:#8a3d27}
+.chojas .btn{display:flex;justify-content:center;margin:26px 0 14px}
+.ccierra{position:absolute;z-index:2;top:-12px;right:-6px;width:46px;height:46px;border-radius:50%;border:1px solid #c9a88780;background:#3E2522;color:#F6ECDD;font-size:18px;line-height:1;cursor:pointer;box-shadow:0 5px 12px #0008}
+.ccierra:focus-visible{outline:3px solid var(--sand);outline-offset:3px}
 .sadhoja{position:relative;margin:clamp(48px,6vw,76px) auto 0;max-width:1040px;padding:clamp(48px,6vw,72px) clamp(34px,7vw,84px);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,4vw,52px);align-items:center;background:url(cookies-papel.webp) center/100% 100% no-repeat;color:#2F1C16;scroll-margin-top:110px;filter:drop-shadow(0 16px 26px #3e25223d)}
 .sadhoja h2{color:#3E2522;font-size:clamp(28px,3.2vw,38px)}.sadhoja p{margin:12px 0 0;color:#4a3026}
 .sadhoja .small{font-size:14px}
@@ -485,12 +520,10 @@ footer a{text-decoration:none}footer a:hover{color:var(--sand)}
 #sadform .btn{min-height:50px;justify-content:center}
 .sadhoja .sadmsg{font-weight:700;color:#7E1F1A}.sadmsg:empty{display:none}#sadok:focus{outline:none}
 @media(prefers-reduced-motion:reduce){.sellado .carsello{animation:none;opacity:1}.carne{transition:none}}
-@media(max-width:1000px){.sadlista{grid-template-columns:1fr 1fr}}
-@media(max-width:860px){.sadcab{grid-template-columns:1fr}.sadh .wrap>div{max-width:min(54%,420px)}.sadh .wrap{min-height:680px}}
+@media(max-width:860px){.sadh .wrap>div{max-width:min(54%,420px)}.sadh .wrap{min-height:680px}}
 @media(min-width:1321px){.sjar{-webkit-mask-image:linear-gradient(90deg,#0000,#000 34%,#000 70%,#0000);mask-image:linear-gradient(90deg,#0000,#000 34%,#000 70%,#0000)}}
 @media(max-width:640px){.sjar::after{content:"";background:linear-gradient(#150d09d9,#150d0900 24%)}.sadh .back{color:#F1E6D6}.sadh .wrap{min-height:0;align-items:start;padding-top:22px;padding-bottom:44px}.sadh .wrap>div{max-width:none}.sadh .scom{margin-top:min(66vw,330px)}.sadh .ctas .btn{flex:1 1 auto;justify-content:center}
 .sjar{bottom:auto;right:0;width:100%;height:min(104vw,520px);-webkit-mask-image:linear-gradient(#000 52%,#0000 90%);mask-image:linear-gradient(#000 52%,#0000 90%)}.sjar>*{object-position:50% 56%}}
-@media(max-width:640px){.sadlista{grid-template-columns:1fr;gap:24px}}
 @media(max-width:760px){.sadhoja{grid-template-columns:1fr;background-image:url(cookies-papel-movil.webp);padding:48px 30px 52px}}
 .once{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 .amt{min-height:48px;min-width:84px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:700 17px Mulish,sans-serif;cursor:pointer}
@@ -911,19 +944,28 @@ details p{color:var(--soft);margin-top:10px;max-width:70ch}
 </div>
 </div></section>
 
-<section class="sec" id="planes"><div class="wrap">
-<div class="sadcab"><h2>Dentro de LA SADAQAH</h2>
-<blockquote class="sadhadiz"><p>«Ningún musulmán planta un árbol o siembra una semilla de la que luego coma un ave, una persona o un animal, sin que eso le cuente como sadaqah».</p><cite>El Profeta Muhammad ﷺ&lrm;, <a href="https://sunnah.com/bukhari:2320" target="_blank" rel="noopener">Sahih al-Bujari 2320</a></cite></blockquote></div>
-<ul class="sadlista">
-<li><h3>Entradas para asistir en persona</h3><p>Vive la grabación detrás de cámaras, en el Minbar, y pregúntale al invitado lo que quieras.</p></li>
-<li><h3>Llamada privada con el invitado</h3><p>Después del episodio, para hacerle las preguntas que te hayan quedado.</p></li>
-<li><h3>Comunidad VIP</h3><p>Un espacio para compartir con otros musulmanes.</p></li>
-<li><h3>Quedadas exclusivas y excursiones</h3><p>Para conocernos en persona y viajar juntos.</p></li>
-<li><h3>Descuentos en las umrahs</h3><p>Y acceso anticipado, para que te dé tiempo a reservar tu plaza.</p></li>
-<li><h3>Profesor y profesora de Corán</h3><p>Para aprender a leer el Corán acompañado.</p></li>
-<li><h3>Libros y guías</h3><p>Para seguir aprendiendo sobre el islam.</p></li>
-<li class="don"><h3>El 15 % va a donaciones</h3><p>De cada suscripción, un 15 % irá destinado a las donaciones de Arahma Tours.</p></li>
-</ul>
+<section class="sadsiembra"><div class="wrap"><blockquote class="sadhadiz"><p>«Ningún musulmán planta un árbol o siembra una semilla de la que luego coma un ave, una persona o un animal, sin que eso le cuente como sadaqah».</p><cite>El Profeta Muhammad ﷺ&lrm;, <a href="https://sunnah.com/bukhari:2320" target="_blank" rel="noopener">Sahih al-Bujari 2320</a></cite></blockquote></div></section>
+<section class="sec sadcuelga" id="planes"><div class="wrap">
+<h2>Dentro de LA SADAQAH</h2><p class="cpista">Toca una carta para descolgarla y leerla.</p>
+<div class="cuerdas">
+<div class="cuerda"><i class="cclavo"></i><i class="cclavo d"></i><ul>
+<li><div class="cpen"><i class="cpinza"></i><button class="ccarta" type="button" aria-haspopup="dialog"><img src="dentro-1.webp" width="640" height="800" alt="" loading="lazy"><b>Entradas para asistir en persona</b></button></div><template><p class="centra">Normalmente ves el episodio cuando ya está montado. Aquí lo vives antes, en la misma sala.</p><h3>Qué vas a vivir</h3><ul><li>La grabación en directo, detrás de las cámaras.</li><li>El momento de preguntarle al invitado lo que quieras.</li><li>El Minbar por dentro: el estudio, los micrófonos y las personas que lo hacen posible.</li></ul><h3>Cómo funciona</h3><p>Te avisaremos de las grabaciones a las que se puede venir para que reserves tu sitio. Las plazas dependen del espacio que haya en el estudio.</p></template></li>
+<li><div class="cpen"><i class="cpinza"></i><button class="ccarta" type="button" aria-haspopup="dialog"><img src="dentro-2.webp" width="640" height="800" alt="" loading="lazy"><b>Llamada privada con el invitado</b></button></div><template><p class="centra">Hay preguntas que se te ocurren justo cuando termina el episodio. Esta llamada es para hacerlas.</p><h3>Para qué te sirve</h3><ul><li>Preguntar lo que se quedó sin decir.</li><li>Pedirle que te explique mejor algo que te tocó.</li><li>Llevarlo a tu situación, no a la de otro.</li></ul><h3>Cómo funciona</h3><p>Se hace después del episodio y es solo para miembros. Escúchalo antes, apunta tus dudas y ven con ellas preparadas.</p></template></li>
+</ul></div>
+<div class="cuerda"><i class="cclavo"></i><i class="cclavo d"></i><ul>
+<li><div class="cpen"><i class="cpinza"></i><button class="ccarta" type="button" aria-haspopup="dialog"><img src="dentro-3.webp" width="640" height="800" alt="" loading="lazy"><b>Comunidad VIP</b></button></div><template><p class="centra">Ser musulmán en España a veces se vive solo: en el trabajo, en clase o en el barrio. Aquí no.</p><h3>Qué vas a encontrar</h3><ul><li>Musulmanes que pasan por lo mismo que tú.</li><li>Un sitio para compartir, preguntar y apoyarse.</li><li>Las novedades de El Minbar y de LA SADAQAH.</li></ul><blockquote><p>«Los creyentes, en el afecto, la misericordia y la compasión que se tienen, son como un solo cuerpo: cuando le duele un miembro, todo el cuerpo responde con desvelo y fiebre».</p><cite>El Profeta Muhammad ﷺ&lrm;, <a href="https://sunnah.com/muslim/45/84" target="_blank" rel="noopener">Sahih Muslim 2586</a></cite></blockquote></template></li>
+<li><div class="cpen"><i class="cpinza"></i><button class="ccarta" type="button" aria-haspopup="dialog"><img src="dentro-4.webp" width="640" height="800" alt="" loading="lazy"><b>Quedadas exclusivas y excursiones</b></button></div><template><p class="centra">Una comunidad no se hace solo desde una pantalla. Se hace alrededor de un té.</p><h3>Qué haremos</h3><ul><li>Quedadas para conocernos en persona.</li><li>Excursiones para viajar juntos.</li><li>Tiempo para hablar con calma y hacer amigos.</li></ul><h3>Cómo funciona</h3><p>Los miembros sabréis de cada plan la fecha, el lugar y lo que incluye antes de apuntaros.</p></template></li>
+</ul></div>
+<div class="cuerda"><i class="cclavo"></i><i class="cclavo d"></i><ul>
+<li><div class="cpen"><i class="cpinza"></i><button class="ccarta" type="button" aria-haspopup="dialog"><img src="dentro-5.webp" width="640" height="800" alt="" loading="lazy"><b>Descuentos en las umrahs</b></button></div><template><p class="centra">Muchos llevamos años diciendo «el año que viene voy». Que este sea el empujón.</p><h3>Qué tienes como miembro</h3><ul><li>Un descuento en las umrahs.</li><li>Acceso anticipado, para que te dé tiempo a reservar tu plaza.</li></ul><blockquote><p>«Una umrah expía los pecados cometidos entre ella y la anterior, y el hach aceptado no tiene otra recompensa que el Paraíso».</p><cite>El Profeta Muhammad ﷺ&lrm;, <a href="https://sunnah.com/bukhari:1773" target="_blank" rel="noopener">Sahih al-Bujari 1773</a></cite></blockquote><p>Las fechas, el precio y el descuento de cada viaje se comunicarán antes de que se abran las plazas.</p></template></li>
+<li><div class="cpen"><i class="cpinza"></i><button class="ccarta" type="button" aria-haspopup="dialog"><img src="dentro-6.webp" width="640" height="800" alt="" loading="lazy"><b>Profesor y profesora de Corán</b></button></div><template><p class="centra">Da igual si empiezas por la primera letra o si hace años que no lo abres. Lo difícil es hacerlo solo.</p><h3>Cómo te ayudará</h3><ul><li>Un profesor y una profesora, para que aprendas con quien te sientas más cómodo.</li><li>Aprender a leer el Corán, acompañado y a tu ritmo.</li><li>Alguien que te corrija y te anime a seguir.</li></ul><blockquote><p>«El mejor de vosotros es quien aprende el Corán y lo enseña».</p><cite>El Profeta Muhammad ﷺ&lrm;, <a href="https://sunnah.com/bukhari:5027" target="_blank" rel="noopener">Sahih al-Bujari 5027</a></cite></blockquote></template></li>
+</ul></div>
+<div class="cuerda"><i class="cclavo"></i><i class="cclavo d"></i><ul>
+<li><div class="cpen"><i class="cpinza"></i><button class="ccarta" type="button" aria-haspopup="dialog"><img src="dentro-7.webp" width="640" height="800" alt="" loading="lazy"><b>Libros y guías</b></button></div><template><p class="centra">Un episodio te despierta la curiosidad. Un buen libro te acompaña cuando se apaga la pantalla.</p><h3>Para qué te sirven</h3><ul><li>Seguir aprendiendo sobre el islam después de cada episodio.</li><li>Tener a mano una lectura clara, en castellano.</li><li>Volver a ella cuando la necesites o leerla en familia.</li></ul><blockquote><p>«A quien recorre un camino en busca de conocimiento, Allah le facilita un camino hacia el Paraíso».</p><cite>El Profeta Muhammad ﷺ&lrm;, <a href="https://sunnah.com/muslim:2699a" target="_blank" rel="noopener">Sahih Muslim 2699</a></cite></blockquote></template></li>
+<li><div class="cpen"><i class="cpinza"></i><button class="ccarta don" type="button" aria-haspopup="dialog"><img src="dentro-8.webp" width="640" height="800" alt="" loading="lazy"><b>El 15 % va a donaciones</b></button></div><template><p class="centra">Tu suscripción no se queda solo en ti. Una parte llega a quien la necesita.</p><h3>A dónde va tu dinero</h3><ul><li>Un 15 % de cada suscripción irá destinado a las donaciones de Arahma Tours.</li><li>El resto sostiene El Minbar: el estudio, la edición y el transporte.</li></ul><p>Por eso se llama LA SADAQAH: mientras tú aprendes, viajas y compartes, también estás dando.</p><p>¿Quieres saber qué es una sadaqah que sigue contando cuando ya no estás? <a href="#carta-sadaqa-yaria">Lee esta carta abierta</a>.</p></template></li>
+</ul></div>
+</div></div></section>
+<section class="sec"><div class="wrap">
 <div class="sadhoja" id="avisame">
 <div class="carne" id="carne" aria-hidden="true"><img src="club-carne.webp" width="1038" height="666" alt="" loading="lazy"><span class="cartit">LA SADAQAH</span><span class="carnom" id="carnom">Tu nombre</span><img class="carsello" src="cookies-sello.webp" alt="" loading="lazy"></div>
 <div><div id="sadpide"><h2>Tu carné te espera</h2>
@@ -1061,6 +1103,7 @@ details p{color:var(--soft);margin-top:10px;max-width:70ch}
 </div>
 </footer>
 
+<dialog class="cabierta" id="cabierta" aria-labelledby="cabt"><div class="cfondo"></div><div class="chojap"><div class="chojas" tabindex="0"></div><button class="ccierra" type="button" aria-label="Cerrar la carta">✕</button></div></dialog>
 <section class="cookies" id="cookiesb" role="dialog" aria-labelledby="cktit" aria-describedby="cktxt" hidden>
 <img class="cksello" src="cookies-sello.webp" alt="" width="172" height="172">
 <div class="ckin">
@@ -1442,6 +1485,45 @@ catch(err){msg.textContent='Uy, revisa tu conexión e inténtalo otra vez.';btn.
 }
 
 {const b=document.getElementById('bal');if('IntersectionObserver' in window){const o=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){b.classList.add('on');o.disconnect()}},{threshold:.5});o.observe(b)}else b.classList.add('on')}
+
+// Cartas colgadas de LA SADAQAH: se balancean con un poco de viento y, al pulsarlas, se descuelgan y se abren delante.
+{const zona=document.getElementById('planes'),dlg=document.getElementById('cabierta'),hoja=dlg.querySelector('.chojap'),dentro=dlg.querySelector('.chojas'),fondo=dlg.querySelector('.cfondo');
+const quieto=matchMedia('(prefers-reduced-motion: reduce)').matches,lim=(x,m)=>Math.max(-m,Math.min(m,x));
+const cartas=[...zona.querySelectorAll('.cpen')].map((pen,i)=>({pen,b:pen.querySelector('button'),t:pen.parentNode.querySelector('template'),i,a:0,v:0,c:0,w:0,cerca:false}));
+let visto=false,raf=0,antes=0,sy=scrollY;
+const paso=t=>{raf=0;if(!visto||document.hidden)return;const dt=Math.min(.033,(t-antes)/1000||.016);antes=t;const s=t/1000;
+for(const k of cartas){const viento=(Math.sin(s*.83+k.i*1.7)+.6*Math.sin(s*2.1+k.i*2.9))*(k.cerca?26:9);
+const ac=viento-13*k.a-1.1*k.v;k.v+=ac*dt;k.a=lim(k.a+k.v*dt,13);
+k.w+=(-38*k.c-3.2*k.w-ac*.55)*dt;k.c=lim(k.c+k.w*dt,7);
+k.pen.style.transform='rotate('+k.a.toFixed(2)+'deg)';k.b.style.transform='rotate('+k.c.toFixed(2)+'deg)'}
+raf=requestAnimationFrame(paso)};
+const anda=()=>{if(!raf&&visto&&!quieto){antes=performance.now();raf=requestAnimationFrame(paso)}};
+if(!quieto){new IntersectionObserver(e=>{visto=e[e.length-1].isIntersecting;anda()}).observe(zona);document.addEventListener('visibilitychange',anda);
+addEventListener('scroll',()=>{const d=scrollY-sy;sy=scrollY;if(visto&&!dlg.open)for(const k of cartas)k.v=lim(k.v+lim(d,40)*(k.i%2?.05:-.05),30)},{passive:true})}
+for(const k of cartas){let x=0;
+k.b.addEventListener('pointerenter',e=>{x=e.clientX;if(e.pointerType==='mouse')k.cerca=true;const r=k.b.getBoundingClientRect();k.v+=e.clientX<r.left+r.width/2?-16:16});
+k.b.addEventListener('pointermove',e=>{k.v=lim(k.v-lim(e.clientX-x,20)*.5,45);x=e.clientX});
+k.b.addEventListener('pointerleave',()=>{k.cerca=false});k.b.addEventListener('click',()=>abre(k))}
+let actual=null,cerrando=false;
+// Punto de partida: la hoja encogida justo encima de la carta que cuelga.
+const desde=(k,cae)=>{const r=k.b.getBoundingClientRect(),h=hoja.offsetWidth,e=k.b.offsetWidth/h,x=r.left+r.width/2-(hoja.offsetLeft+h/2),y=r.top+r.height/2-k.b.offsetHeight/2-hoja.offsetTop;
+return{transform:`translate(${x}px,${y+cae}px) rotate(${k.a+k.c}deg) scale(${e})`,clipPath:`inset(-40px -40px ${Math.max(-40,hoja.offsetHeight-k.b.offsetHeight/e)}px -40px)`}};
+const puesta={transform:'none',clipPath:'inset(-40px -40px -40px -40px)'};
+const suelta=()=>{dlg.close();document.documentElement.style.overflow='';document.documentElement.style.paddingRight='';if(actual){actual.b.classList.remove('fuera');actual=null}cerrando=false};
+const abre=k=>{if(dlg.open)return;actual=k;const im=k.b.querySelector('img').cloneNode();im.loading='eager';const h=document.createElement('h2');h.id='cabt';h.textContent=k.b.textContent;
+const a=document.createElement('a');a.className='btn b-brick';a.href='#avisame';a.textContent='Quiero mi carné';dentro.replaceChildren(im,h,k.t.content.cloneNode(true),a);
+const barra=innerWidth-document.documentElement.clientWidth;document.documentElement.style.overflow='hidden';if(barra)document.documentElement.style.paddingRight=barra+'px';
+dlg.showModal();dentro.scrollTop=0;dentro.focus({preventScroll:true});
+fondo.animate([{opacity:0},{opacity:1}],{duration:quieto?150:420,easing:'ease-out'});
+if(quieto){hoja.animate([{opacity:0},{opacity:1}],150);k.b.classList.add('fuera');return}
+const d=desde(k,0),c=desde(k,20);k.b.classList.add('fuera');
+hoja.animate([{...d,easing:'ease-in'},{...c,offset:.17,easing:'cubic-bezier(.2,.75,.25,1)'},{transform:'rotate(-1.4deg) scale(1.05)',clipPath:puesta.clipPath,offset:.72,easing:'ease-in-out'},puesta],{duration:720});
+k.v+=k.i%2?70:-70};
+const cierra=()=>{if(!dlg.open||cerrando)return;cerrando=true;const k=actual;if(quieto)return suelta();
+fondo.animate([{opacity:1},{opacity:0}],{duration:380,fill:'forwards'}).finished.then(x=>x.cancel());dentro.scrollTo({top:0});
+hoja.animate([puesta,desde(k,0)],{duration:380,easing:'cubic-bezier(.5,0,.3,1)',fill:'forwards'}).finished.then(x=>{suelta();x.cancel();k.v+=k.i%2?-34:34})};
+dlg.addEventListener('cancel',e=>{e.preventDefault();cierra()});fondo.addEventListener('click',cierra);dlg.querySelector('.ccierra').addEventListener('click',cierra);
+dentro.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a)suelta()});addEventListener('hashchange',()=>{if(dlg.open)suelta()})}
 </script>
 <div class="newsov" id="newsov" role="dialog" aria-modal="true" aria-label="Suscríbete a La carta del Minbar">
 <button class="newsx" id="newsx" type="button" aria-label="Cerrar">✕</button><div class="book" id="nbook">
