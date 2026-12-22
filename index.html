@@ -301,29 +301,34 @@ footer a{text-decoration:none}footer a:hover{color:var(--sand)}
 .obar::-moz-range-thumb{width:17px;height:17px;border:0;border-radius:50%;background:#F6E9D0}
 .mascartas{background:linear-gradient(#E6D3B8,#D3B794);color:var(--deep)}
 .mascartas .sobres{max-width:900px}
-#abrecarta{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:radial-gradient(circle at 50% 55%,#5E3A33,#2B1917 75%);opacity:0;visibility:hidden;transition:opacity .22s,visibility 0s .22s;overflow:hidden;perspective:1500px}
+#abrecarta{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:radial-gradient(circle at 50% 55%,#5E3A33,#2B1917 75%);opacity:0;visibility:hidden;transition:opacity .22s,visibility 0s .22s;overflow:hidden}
 #abrecarta.on{opacity:1;visibility:visible;transition:opacity .22s}
-.asobre{position:relative;width:min(580px,88vw,76vh);aspect-ratio:1;margin-top:-6vh;transform-style:preserve-3d}
+.asobre{position:relative;width:min(580px,88vw,76vh);aspect-ratio:1;margin-top:-6vh}
 .asobre img{position:absolute;inset:0;width:100%;height:100%;display:block}
 .asobre .aluz{position:absolute;left:0;right:0;top:20%;height:80%;border-radius:50%;background:radial-gradient(closest-side,#ffe3a8e6,#ffd98a00);opacity:0}
 .asobre .ahoja img{position:static;object-fit:cover}
 .ahoja{padding:2.2% 2.2% 0;position:absolute;left:8%;right:8%;top:53.5%;height:44%;background:linear-gradient(#FFF8E8,#F6E9D0);box-shadow:0 0 16px #2b191766;transform:translateY(0)}
 .asobre .afondo{clip-path:inset(52.3% 0 0 0)}
-.asobre .asolapa-a{clip-path:inset(0 0 47.4% 0);transform-origin:50% 52.6%;transform:rotateX(90deg)}
+.asobre .asolapa-a{clip-path:inset(0 0 47.4% 0);transform-origin:50% 52.6%;opacity:0}
 .asolapa-c{transform-origin:50% 52.6%}
 #abrecarta.va .asobre{animation:aentra .5s cubic-bezier(.2,.9,.3,1.3) both}
 #abrecarta.va .asolapa-c{animation:acae .3s ease-in .62s both}
 #abrecarta.va .asolapa-a{animation:asube .3s ease-out .92s both}
 #abrecarta.va .aluz{animation:abrilla .9s ease-out .95s both}
 #abrecarta.va .ahoja{animation:asale .5s cubic-bezier(.2,.8,.3,1) 1.12s both}
-.aboom{position:absolute;left:8%;right:8%;top:13%;height:44%;background:#F6E9D0;opacity:0}
-#abrecarta.va .aboom{animation:aboom .5s cubic-bezier(.6,0,.35,1) 1.56s both}
+.aboom{position:absolute;left:0;top:0;transform-origin:0 0;background:linear-gradient(#FFF8E8,#F6E9D0);opacity:0}
+.aboom img{display:block;width:100%;height:100%;object-fit:cover}
+.aboom::after{content:"";position:absolute;inset:0;background:#FFF9EC;opacity:0}
+#abrecarta.va .aboom{animation:aboom .62s cubic-bezier(.55,0,.3,1) 1.6s both}
+#abrecarta.va .aboom::after{animation:avela .3s ease-in 1.94s both}
 @keyframes aentra{0%{opacity:0;transform:translateY(60px) scale(.86)}100%{opacity:1;transform:none}}
-@keyframes acae{to{transform:rotateX(90deg)}}
-@keyframes asube{from{transform:rotateX(90deg)}to{transform:rotateX(0)}}
+/* Las solapas giran sin 3D compartido y desaparecen de canto: en iPhone quedaban como una línea encima de la foto */
+@keyframes acae{0%{transform:perspective(1500px) rotateX(0)}97%{opacity:1}100%{opacity:0;transform:perspective(1500px) rotateX(89deg)}}
+@keyframes asube{0%{opacity:0;transform:perspective(1500px) rotateX(89deg)}3%{opacity:1}100%{opacity:1;transform:perspective(1500px) rotateX(0)}}
 @keyframes abrilla{40%{opacity:1}100%{opacity:.75}}
 @keyframes asale{to{transform:translateY(-92%)}}
-@keyframes aboom{0%{opacity:0;transform:scale(1)}12%{opacity:1}100%{opacity:1;transform:scale(14)}}
+@keyframes aboom{0%{opacity:0;transform:var(--de)}8%{opacity:1}100%{opacity:1;transform:var(--a)}}
+@keyframes avela{to{opacity:1}}
 /* carta enrollada */
 #newsletter{background:radial-gradient(75% 90% at 50% 45%,#DCC4A6,#C9A887 62%,#B8946F)}
 .chead{text-align:center}
@@ -614,7 +619,7 @@ details p{color:var(--soft);margin-top:10px;max-width:70ch}
 </div>
 </header>
 
-<div id="abrecarta" aria-hidden="true"><div class="asobre"><span class="aluz"></span><img class="asolapa-a" src="sobre-abierto.webp" alt=""><img class="afondo" src="sobre-abierto.webp" alt=""><span class="ahoja" id="ahoja"></span><img src="sobre-bolsillo.webp" alt=""><img class="asolapa-c" src="sobre-solapa.webp" alt=""><span class="aboom"></span></div></div>
+<div id="abrecarta" aria-hidden="true"><div class="asobre"><span class="aluz"></span><img class="asolapa-a" src="sobre-abierto.webp" alt=""><img class="afondo" src="sobre-abierto.webp" alt=""><span class="ahoja" id="ahoja"></span><img src="sobre-bolsillo.webp" alt=""><img class="asolapa-c" src="sobre-solapa.webp" alt=""></div><span class="aboom" id="aboom"></span></div>
 <div id="loader" aria-hidden="true"><div><span class="mark"></span>El Minbar<i></i></div></div>
 <main id="inicio" class="view">
 <section class="hero is-desert">
@@ -1216,11 +1221,18 @@ const noScroll=['apoyar','contacto','cartas'];
 let shown='home',leida=null;const calma=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const want=()=>{const h=location.hash.slice(1);return cartaDe(h)?'le':h.startsWith('carta-')?'ca':route[h]||'home'};
 let turno=0;
+// La foto sale del sobre y crece hasta llenar la pantalla, sea vertical u horizontal
+const preparaFoto=c=>{const img=`<img src="${c.i}" alt="">`,b=document.getElementById('aboom');document.getElementById('ahoja').innerHTML=img;b.innerHTML=img;
+const s=abre.querySelector('.asobre'),S=s.offsetWidth,W=abre.clientWidth,H=abre.clientHeight,w=.84*S,h=.44*S,m=.022*S;
+const f=1.14*Math.max(W/w,H/h),n=f/2; // se dibuja a la mitad del tamaño final para que no pese en el móvil
+b.style.cssText=`width:${w*n}px;height:${h*n}px;padding:${m*n}px ${m*n}px 0`;
+b.style.setProperty('--de',`translate(${s.offsetLeft+.08*S}px,${s.offsetTop+.13*S}px) scale(${1/n})`);
+b.style.setProperty('--a',`translate(${(W-w*f)/2}px,${(H-h*f)/2-m*f/2}px) scale(2)`)};
 const show=(first)=>{const v=want(),h=location.hash.slice(1),c=cartaDe(h),n=++turno;if(c!==leida||v!==shown)calla();
 const go=()=>{if(c&&c!==leida)pintaCarta(c);leida=c;for(const k in pages)pages[k].hidden=(k!==v);shown=v;document.title=c?c.t+' · El Minbar':v==='ca'?'Cartas abiertas · El Minbar':'El Minbar · Podcast';const t=h&&!c&&!noScroll.includes(h)&&document.getElementById(h);if(t)t.scrollIntoView();else window.scrollTo({top:0,behavior:'instant'})};
 loader.classList.remove('on');abre.classList.remove('on','va');
 if(first||(v===shown&&c===leida)){go();return}
-if(c&&!calma){document.getElementById('ahoja').innerHTML=`<img src="${c.i}" alt="">`;void abre.offsetWidth;abre.classList.add('on','va');setTimeout(()=>{if(n!==turno)return;go();setTimeout(()=>{if(n===turno)abre.classList.remove('on')},80)},2040);return}
+if(c&&!calma){preparaFoto(c);void abre.offsetWidth;abre.classList.add('on','va');setTimeout(()=>{if(n!==turno)return;go();setTimeout(()=>{if(n===turno)abre.classList.remove('on')},80)},2260);return}
 loader.classList.add('on');setTimeout(()=>{if(n!==turno)return;go();setTimeout(()=>{if(n===turno)loader.classList.remove('on')},150)},calma?100:900)};
 addEventListener('hashchange',()=>show(false));
 show(true);
