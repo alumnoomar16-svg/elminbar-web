@@ -205,9 +205,33 @@ footer a{text-decoration:none}footer a:hover{color:var(--sand)}
 .band p{color:#F3D9C6;margin-top:8px;max-width:56ch}
 .band .bandtext{flex:1 1 320px}
 .band .bandtext .btn{margin-top:20px}
-.band .balanza{flex:0 0 auto;width:clamp(210px,26vw,290px)}
-.band .scale{width:100%;height:auto;display:block}
-@media(max-width:760px){.band .balanza{margin:4px auto 0;width:min(260px,70vw)}}
+.band .balanza{flex:0 0 auto;width:clamp(320px,38vw,500px)}
+.bal{position:relative;aspect-ratio:640/522;container-type:inline-size}
+.bal img{position:absolute;display:block;max-width:none;height:auto}
+.bal::before{content:"";position:absolute;left:33%;right:33%;bottom:0;height:6%;border-radius:50%;background:#2b1008;opacity:.6;filter:blur(9px)}
+.bpie{left:36.406%;top:11.877%;width:27.250%}
+.bbarra,.bpl{position:absolute;animation-play-state:paused!important}
+.bal.on .bbarra,.bal.on .bpl{animation-play-state:running!important}
+.bbarra{left:14.906%;top:3.046%;width:70.094%;aspect-ratio:448.6/85.9;transform-origin:50.07% 68.80%;transform:rotate(-7deg);animation:bcae 3.4s linear both,bvaiven 5.6s ease-in-out 3.4s infinite}
+.bbarra>img{inset:0;width:100%}
+.bpl{transform:rotate(7deg);animation:pcae 3.4s linear both,pvaiven 5.6s ease-in-out 3.4s infinite}
+.bpl img{position:static;width:100%}
+.bpl.oro{left:-19.371%;top:88.591%;width:43.513%;transform-origin:49.85% 1.14%}
+.bpl.vida{left:76.527%;top:88.591%;width:42.577%;transform-origin:49.84% 1.15%}
+.bpl.oro::before{content:"";position:absolute;left:-12%;right:-12%;top:38%;height:62%;border-radius:50%;background:radial-gradient(closest-side,#ffd27a99,#ffd27a00);animation:bbrillo 3.6s ease-in-out infinite}
+.bpl.oro img{position:relative}
+@keyframes bcae{0%,12%{transform:rotate(0);animation-timing-function:cubic-bezier(.5,0,.6,1)}38%{transform:rotate(-10deg);animation-timing-function:ease-in-out}58%{transform:rotate(-5.2deg);animation-timing-function:ease-in-out}78%{transform:rotate(-7.9deg);animation-timing-function:ease-in-out}100%{transform:rotate(-7deg)}}
+@keyframes pcae{0%,12%{transform:rotate(0);animation-timing-function:cubic-bezier(.5,0,.6,1)}38%{transform:rotate(8.2deg);animation-timing-function:ease-in-out}58%{transform:rotate(6.6deg);animation-timing-function:ease-in-out}78%{transform:rotate(7.3deg);animation-timing-function:ease-in-out}100%{transform:rotate(7deg)}}
+@keyframes bvaiven{0%,100%{transform:rotate(-7deg)}35%{transform:rotate(-8.2deg)}70%{transform:rotate(-6.2deg)}}
+@keyframes pvaiven{0%,100%{transform:rotate(7deg)}35%{transform:rotate(7.7deg)}70%{transform:rotate(6.7deg)}}
+@keyframes bbrillo{50%{opacity:.45}}
+.bal b{position:absolute;width:34%;text-align:center;line-height:1.2;color:#FBEFE2;font-weight:400;animation:brot .7s ease 1.1s both paused}
+.bal.on b{animation-play-state:running}
+@keyframes brot{from{opacity:0}}
+.bal b.s{left:-.4%;top:77%;font:400 max(17px,4.4cqw)/1.2 Marcellus,serif}
+.bal b.v{right:-.4%;top:67%;font:600 max(14px,3.1cqw)/1.2 Mulish,sans-serif;color:#F3D9C6}
+@media(prefers-reduced-motion:reduce){.bbarra,.bpl,.bpl.oro::before,.bal b{animation:none!important}}
+@media(max-width:760px){.band .balanza{margin:12px auto 0;width:min(400px,100%)}}
 /* Pop-up libro / La carta del Minbar */
 /* carta enrollada */
 #newsletter{background:radial-gradient(75% 90% at 50% 45%,#DCC4A6,#C9A887 62%,#B8946F)}
@@ -661,33 +685,11 @@ details p{color:var(--soft);margin-top:10px;max-width:70ch}
 </section>
 
 <section class="band"><div class="wrap"><div class="bandtext"><h2>El Minbar se sostiene gracias a ti</h2><p>Apoyar El Minbar es sadaqa yaria: una ayuda que sigue dando su fruto. Cada persona que escucha, aprende o se acerca a su fe a través de este podcast es parte de tu recompensa, in sha Allah. No tenemos anunciantes que nos marquen el tono, solo te tenemos a ti. Ayúdanos a que siga saliendo cada semana.</p><a class="btn b-sand" href="#apoyar">Cómo apoyar</a></div><div class="balanza">
-<svg class="scale" viewBox="0 0 300 250" role="img" aria-label="Una balanza: tu sadaqah pesa más que lo de esta vida">
-<defs><radialGradient id="sadglow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFE7C2" stop-opacity=".95"/><stop offset=".6" stop-color="#FFD9A6" stop-opacity=".35"/><stop offset="1" stop-color="#FFD9A6" stop-opacity="0"/></radialGradient></defs>
-<ellipse cx="150" cy="227" rx="46" ry="7" fill="#FBEFE2" opacity=".9"/>
-<g fill="none" stroke="#FBEFE2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-<line x1="150" y1="80" x2="150" y2="223"/>
-<path d="M150 66 L158 80 L142 80 Z" fill="#FBEFE2" stroke="none"/>
-<g>
-<animateTransform attributeName="transform" type="rotate" values="-7 150 72;-8.6 150 72;-6 150 72;-7 150 72" keyTimes="0;.34;.68;1" dur="5.2s" calcMode="spline" keySplines=".4 0 .6 1;.4 0 .6 1;.4 0 .6 1" repeatCount="indefinite"/>
-<line x1="58" y1="72" x2="242" y2="72"/>
-<circle cx="150" cy="72" r="5.5" fill="#FBEFE2" stroke="none"/>
-<g>
-<animateTransform attributeName="transform" type="rotate" values="7 58 72;8.6 58 72;6 58 72;7 58 72" keyTimes="0;.34;.68;1" dur="5.2s" calcMode="spline" keySplines=".4 0 .6 1;.4 0 .6 1;.4 0 .6 1" repeatCount="indefinite"/>
-<line x1="58" y1="72" x2="43" y2="110"/><line x1="58" y1="72" x2="73" y2="110"/>
-<path d="M41 110 Q58 129 75 110" fill="#FBEFE2" fill-opacity=".16"/>
-<circle cx="58" cy="97" r="17" fill="url(#sadglow)" stroke="none"/>
-<circle cx="58" cy="98" r="8.5" fill="#FFE7C2" stroke="none"/>
-</g>
-<g opacity=".55">
-<animateTransform attributeName="transform" type="rotate" values="7 242 72;8.6 242 72;6 242 72;7 242 72" keyTimes="0;.34;.68;1" dur="5.2s" calcMode="spline" keySplines=".4 0 .6 1;.4 0 .6 1;.4 0 .6 1" repeatCount="indefinite"/>
-<line x1="242" y1="72" x2="227" y2="103"/><line x1="242" y1="72" x2="257" y2="103"/>
-<path d="M225 103 Q242 119 259 103" fill="none" stroke-width="2.4"/>
-</g>
-</g>
-</g>
-<text x="58" y="152" text-anchor="middle" fill="#FBEFE2" font-family="Marcellus,serif" font-size="15">Tu sadaqah</text>
-<text x="242" y="150" text-anchor="middle" fill="#F3D9C6" font-family="Mulish,sans-serif" font-size="11.5" opacity=".7">Lo de esta vida</text>
-</svg>
+<div class="bal" id="bal" role="img" aria-label="Una balanza: tu sadaqah pesa más que lo de esta vida">
+<img class="bpie" src="balanza-pie.webp" width="380" height="970" alt="">
+<div class="bbarra"><div class="bpl oro"><img src="balanza-sadaqah.webp" width="460" height="621" alt=""></div><div class="bpl vida"><img src="balanza-vida.webp" width="460" height="631" alt=""></div><img src="balanza-barra.webp" width="1000" height="192" alt=""></div>
+<b class="s">Tu sadaqah</b><b class="v">Lo de esta vida</b>
+</div>
 </div></div></section>
 
 <section class="sec news" id="newsletter">
@@ -998,6 +1000,8 @@ var d=await r.json();if(d.success===true||d.success==='true'){slamClose()}else{m
 catch(err){msg.textContent='Uy, revisa tu conexión e inténtalo otra vez.';btn.disabled=false;btn.textContent=prev}});
 });
 }
+
+{const b=document.getElementById('bal');if('IntersectionObserver' in window){const o=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){b.classList.add('on');o.disconnect()}},{threshold:.5});o.observe(b)}else b.classList.add('on')}
 </script>
 <div class="newsov" id="newsov" role="dialog" aria-modal="true" aria-label="Suscríbete a La carta del Minbar">
 <button class="newsx" id="newsx" type="button" aria-label="Cerrar">✕</button><div class="book" id="nbook">
