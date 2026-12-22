@@ -451,6 +451,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--sand)}
 .back{color:var(--sand);font-weight:700;text-decoration:none;font-size:15px}
 .sadh{background:#150d09;isolation:isolate}
 .sadh .sfoto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 60%;z-index:-2}
+.svid{opacity:0;transition:opacity .8s ease;pointer-events:none}.svid.on{opacity:1}.svid::-webkit-media-controls{display:none!important}
 .sadh::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#150d09e6 0,#150d09b8 38%,#150d0900 66%)}
 .sadh .wrap{min-height:min(640px,82vh)}
 .shero.sadh h1{margin-bottom:0;font-size:clamp(40px,6vw,76px);line-height:1.1}
@@ -882,7 +883,7 @@ details p{color:var(--soft);margin-top:10px;max-width:70ch}
 </main>
 
 <main id="apoyar-page" class="view" hidden>
-<section class="shero sadh"><picture><source media="(max-width:860px)" srcset="sadaqah-brote-movil.webp"><img class="sfoto" src="sadaqah-brote.webp" width="1920" height="1080" alt=""></picture><div class="wrap">
+<section class="shero sadh"><picture><source media="(max-width:860px)" srcset="sadaqah-brote-movil.webp"><img class="sfoto" src="sadaqah-brote.webp" width="1920" height="1080" alt=""></picture><video class="sfoto svid" id="brote" muted loop playsinline webkit-playsinline disablepictureinpicture preload="none" aria-hidden="true" tabindex="-1"></video><div class="wrap">
 <div>
 <a class="back" href="#inicio">← Volver al inicio</a>
 <h1>SADAQAH <span class="sar">(<bdi lang="ar">صدقة</bdi>)</span></h1>
@@ -1180,6 +1181,15 @@ amtsEl.addEventListener('click',e=>{const b=e.target.closest('.amt');if(b){amt=+
 otro.addEventListener('input',()=>{otro.value=otro.value.replace(/[^0-9,.]/g,'');drawA()});
 drawA();
 give.addEventListener('click',()=>{const m=document.getElementById('gmsg');m.classList.add('show');m.textContent='Gracias. Aquí se abrirá el pago de '+(otro.value||amt)+' € cuando conectemos la plataforma (Stripe, PayPal o la que elijas).'});
+/* El brote crece en bucle: solo se carga y se mueve cuando se ve; si el móvil no lo permite, queda la foto */
+{const v=document.getElementById('brote'),mv=matchMedia('(max-width:860px)');let visto=false;
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+v.muted=v.defaultMuted=true;v.setAttribute('muted','');
+const anda=()=>{if(!visto||document.hidden)return;const f=mv.matches?'sadaqah-crece-movil.mp4':'sadaqah-crece.mp4';if(v.getAttribute('src')!==f){v.classList.remove('on');v.src=f}const p=v.play();if(p&&p.catch)p.catch(()=>{})};
+v.addEventListener('playing',()=>v.classList.add('on'));
+new IntersectionObserver(e=>{visto=e[e.length-1].isIntersecting;if(visto)anda();else v.pause()}).observe(v.parentNode);
+document.addEventListener('visibilitychange',anda);mv.addEventListener('change',anda);
+['touchstart','click'].forEach(g=>addEventListener(g,()=>{if(v.paused)anda()},{passive:true}))}}
 document.getElementById('sadform').addEventListener('submit',async e=>{e.preventDefault();const g=i=>document.getElementById(i),m=g('sadmsg'),n=g('sadn').value.trim(),v=g('sade').value.trim(),b=e.target.querySelector('button');
 if(!okMail(v)){m.textContent=v?'Revisa tu correo, parece que falta algo.':'Solo te falta tu correo.';g('sade').focus();return}
 const listo=()=>{g('sadpide').hidden=true;g('sadok').hidden=false;g('sadok').focus({preventScroll:true})};
