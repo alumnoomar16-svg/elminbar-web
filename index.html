@@ -47,6 +47,9 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--brown
 .links a:hover{color:var(--sand)}
 .links .btn{color:var(--deep);min-height:42px;padding:0 18px}
 .menu{display:none;margin-left:auto;background:none;border:1.5px solid #C9A88766;color:var(--sand);border-radius:10px;width:46px;height:44px;cursor:pointer}
+.nav .apoya{display:none}
+@media(max-width:860px){.nav{gap:10px}.nav .apoya{display:inline-flex;align-items:center;gap:8px;margin-left:auto;padding:0 18px;height:44px;min-height:0;font-size:16px;white-space:nowrap}.menu{margin-left:0;flex:none}.links .btn{display:none!important}}
+@media(max-width:374px){.nav .logo{font-size:21px;gap:8px}.nav .logo .mark{width:32px}.nav .apoya{padding:0 14px}.nav .apoya span{display:none}}
 @media(max-width:860px){.menu{display:block}.links{display:none;position:absolute;top:72px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--brown);padding:8px 20px 20px;border-bottom:1px solid #ffffff14}.links.open{display:flex}.links a{padding:13px 0;border-bottom:1px solid #ffffff12}.links .btn{margin-top:12px;justify-content:center}}
 
 /* hero */
@@ -516,6 +519,7 @@ details p{color:var(--soft);margin-top:10px;max-width:70ch}
 <header>
 <div class="wrap nav">
 <a class="logo" href="#inicio" aria-label="El Minbar, inicio"><span class="mark"></span>El Minbar</a>
+<a class="btn b-sand apoya" href="#apoyar" aria-label="Apoyar El Minbar">Apoyar <span aria-hidden="true">→</span></a>
 <button class="menu" id="menu" aria-expanded="false" aria-controls="links" aria-label="Abrir menú">&#9776;</button>
 <nav class="links" id="links">
 <a href="#episodios">Episodios</a>
@@ -903,7 +907,7 @@ const th=[
 document.getElementById('themes').innerHTML=th.map(([t,d,p])=>`<div class="theme"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${p}</svg><h3>${t}</h3><p>${d}</p></div>`).join('');
 const menu=document.getElementById('menu'),links=document.getElementById('links');
 menu.addEventListener('click',()=>{const o=links.classList.toggle('open');menu.setAttribute('aria-expanded',o)});
-links.addEventListener('click',e=>{if(e.target.closest('a')){links.classList.remove('open');menu.setAttribute('aria-expanded',false)}});
+links.parentNode.addEventListener('click',e=>{if(e.target.closest('a')){links.classList.remove('open');menu.setAttribute('aria-expanded',false)}});
 const okMail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
 (function(){const c=document.getElementById('carta'),b=document.getElementById('cartabtn'),h=document.getElementById('cartahint'),p=document.getElementById('cartapaper');
 const abrir=()=>{if(c.classList.contains('open'))return;c.classList.add('open');b.setAttribute('aria-expanded','true');b.tabIndex=-1;h.classList.add('fuera');h.inert=true;p.inert=false;p.style.height=p.scrollHeight+'px';setTimeout(()=>{p.style.height='auto';if(matchMedia('(hover:hover)').matches)document.getElementById('nname').focus({preventScroll:true})},2450)};
