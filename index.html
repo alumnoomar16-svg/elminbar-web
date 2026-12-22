@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>El Minbar · Podcast</title>
-<meta name="claude:search" content="Versión de la web del podcast El Minbar, para la comunidad musulmana en España. Página de inicio con portada ilustrada, página para apoyar el podcast con membresías y aportaciones, pantalla de carga con el logo de un arco andalusí, último episodio, listado de episodios con enlaces a YouTube y Spotify, sobre nosotros, newsletter y contacto. Estilo cálido en marrón oscuro y arena con tipografía serif elegante.">
+<meta name="claude:search" content="Versión de la web del podcast El Minbar, para la comunidad musulmana en España. Página de inicio con portada ilustrada, página de la suscripción SADAQAH y de las aportaciones, pantalla de carga con el logo de un arco andalusí, último episodio, listado de episodios con enlaces a YouTube y Spotify, sobre nosotros, newsletter y contacto. Estilo cálido en marrón oscuro y arena con tipografía serif elegante.">
 <link rel="preload" as="image" href="cookies-papel-movil.webp" media="(max-width:560px)">
 <link rel="preload" as="image" href="cookies-papel.webp" media="(min-width:561px)">
 <style>
@@ -449,24 +449,36 @@ footer a{text-decoration:none}footer a:hover{color:var(--sand)}
 .shero .lead{color:#D9C5AC;font-size:19px}
 .shero .big{color:var(--sand);justify-self:center;width:min(280px,70%)}
 .back{color:var(--sand);font-weight:700;text-decoration:none;font-size:15px}
-.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:22px;margin-top:40px}
-.tier{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:30px 28px;display:flex;flex-direction:column;gap:12px}
-.tier.top{background:var(--brown);color:#F1E6D6;border-color:var(--brown)}
-.tier.top p,.tier.top li{color:#D9C5AC}
-.price{font:400 46px/1 Marcellus,serif}.price small{font:600 16px Mulish,sans-serif;opacity:.75}
-.tier ul{list-style:none;padding:0;margin:4px 0 8px;display:grid;gap:8px;color:var(--soft);font-size:15.5px}
-.tier li::before{content:"";display:inline-block;width:7px;height:7px;background:var(--brick);transform:rotate(45deg);margin-right:10px;vertical-align:2px}
-.tier.top li::before{background:var(--sand)}
-.tier .btn{margin-top:auto;justify-content:center}
-.pill{align-self:start;background:var(--sand);color:var(--deep);font-weight:700;font-size:13px;padding:3px 12px;border-radius:999px}
+.sadh{background:#150d09;isolation:isolate}
+.sadh .sfoto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 60%;z-index:-2}
+.sadh::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#150d09e6 0,#150d09b8 38%,#150d0900 66%)}
+.sadh .wrap{min-height:min(640px,82vh)}
+.shero.sadh h1{margin-bottom:0;font-size:clamp(40px,6vw,76px);line-height:1.1}
+.sar{white-space:nowrap;color:var(--sand)}.sar bdi{font-family:"Amiri Quran","Amiri",serif;font-size:.86em;line-height:1}
+.slema{font:400 clamp(24px,3vw,36px)/1.25 Marcellus,serif;color:var(--sand);margin:10px 0 18px}
+.sadcab{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:24px clamp(28px,5vw,72px);align-items:start}
+.sadhadiz{margin:0}.sadhadiz p{font:400 clamp(19px,2vw,23px)/1.5 Marcellus,serif;margin:0 0 10px}
+.sadhadiz cite{font-style:normal;color:var(--soft);font-size:15px}.sadhadiz a{color:var(--brick)}
+.sadlista{list-style:none;padding:0;margin:clamp(34px,5vw,56px) 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px 28px}
+.sadlista li{border-top:2px solid var(--sand);padding-top:18px}
+.sadlista h3{font-size:22px;line-height:1.25}.sadlista p{color:var(--soft);font-size:16px;margin-top:8px}
+.sadlista .don{border-color:var(--brick)}.sadlista .don h3{color:var(--brick)}
+.sadhoja{position:relative;margin:clamp(56px,7vw,88px) auto 0;max-width:880px;padding:clamp(48px,6vw,68px) clamp(34px,8vw,96px);background:url(cookies-papel.webp) center/100% 100% no-repeat;color:#2F1C16;text-align:center;scroll-margin-top:110px;filter:drop-shadow(0 16px 26px #3e25223d)}
+.sadhoja h2{color:#3E2522;font-size:clamp(28px,3.6vw,40px)}.sadhoja p{max-width:54ch;margin:12px auto 0;color:#4a3026}
+.sadhoja .small{font-size:14px}
+.sadsello{position:absolute;width:86px;height:auto;top:-34px;left:50%;transform:translateX(-50%)}
+#sadform{display:grid;grid-template-columns:1fr 1fr auto;gap:14px;align-items:end;margin-top:24px;text-align:left}
+#sadform label{font-weight:700;font-size:14.5px;color:#3E2522}
+#sadform input{display:block;width:100%;min-height:50px;margin-top:6px;padding:10px 14px;border:1.5px solid #8a6a4c;border-radius:10px;background:#fff8ea;color:#2F1C16;font:500 16px Mulish,sans-serif}
+#sadform .btn{min-height:50px;justify-content:center}
+.sadhoja .sadmsg{font-weight:700;color:#7E1F1A}.sadmsg:empty{display:none}#sadok:focus{outline:none}
+@media(max-width:1000px){.sadlista{grid-template-columns:1fr 1fr}}
+@media(max-width:860px){.sadcab{grid-template-columns:1fr}.sadh .wrap{min-height:0;padding-bottom:min(88vw,560px)}.sadh .sfoto{top:auto;height:auto;aspect-ratio:4/5;object-position:50% 100%}.sadh::before{background:linear-gradient(#150d09 0,#150d09 calc(100% - 125vw),#150d0999 calc(100% - 95vw),#150d0900 calc(100% - 66vw))}}
+@media(max-width:640px){.sadlista{grid-template-columns:1fr;gap:24px}#sadform{grid-template-columns:1fr}.sadhoja{background-image:url(cookies-papel-movil.webp);padding:64px 34px 54px}}
 .once{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 .amt{min-height:48px;min-width:84px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:700 17px Mulish,sans-serif;cursor:pointer}
 .amt[aria-pressed=true]{background:var(--brown);color:var(--sand);border-color:var(--brown)}
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
-.uses{display:grid;gap:18px;margin-top:30px}
-.use b{display:flex;justify-content:space-between;font-size:16px}
-.use .bar{height:12px;border-radius:12px;background:var(--line);margin-top:8px;overflow:hidden}
-.use .bar span{display:block;height:100%;background:var(--brick);border-radius:12px}
 .free{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px;margin-top:36px}
 .free div{border-top:2px solid var(--sand);padding-top:16px}
 .free p{color:var(--soft);font-size:15.5px;margin-top:6px}
@@ -829,7 +841,7 @@ details p{color:var(--soft);margin-top:10px;max-width:70ch}
 </div>
 </section>
 
-<section class="band"><div class="wrap"><div class="bandtext"><h2>El Minbar se sostiene gracias a ti</h2><p>Apoyar El Minbar es sadaqa yaria: una ayuda que sigue dando su fruto. Cada persona que escucha, aprende o se acerca a su fe a través de este podcast es parte de tu recompensa, in sha Allah. No tenemos anunciantes que nos marquen el tono, solo te tenemos a ti. Ayúdanos a que siga saliendo cada semana.</p><a class="btn b-sand" href="#apoyar">Cómo apoyar</a></div><div class="balanza">
+<section class="band"><div class="wrap"><div class="bandtext"><h2>El Minbar se sostiene gracias a ti</h2><p>Apoyar El Minbar es sadaqa yaria: una ayuda que sigue dando su fruto. Cada persona que escucha, aprende o se acerca a su fe a través de este podcast es parte de tu recompensa, in sha Allah. No tenemos anunciantes que nos marquen el tono, solo te tenemos a ti. Ayúdanos a que siga saliendo cada semana.</p><a class="btn b-sand" href="#apoyar">Conoce SADAQAH</a></div><div class="balanza">
 <div class="bal" id="bal" role="img" aria-label="Una balanza: tu sadaqah pesa más que lo de esta vida">
 <img class="bpie" src="balanza-pie.webp" width="380" height="970" alt="">
 <div class="bbarra"><div class="bpl oro"><img src="balanza-luz.webp" width="460" height="621" alt=""><span class="bluz"><i></i><i></i><i></i><i></i><i></i></span></div><div class="bpl vida"><img src="balanza-vida.webp" width="460" height="631" alt=""></div><img src="balanza-barra.webp" width="1000" height="192" alt=""></div>
@@ -870,21 +882,37 @@ details p{color:var(--soft);margin-top:10px;max-width:70ch}
 </main>
 
 <main id="apoyar-page" class="view" hidden>
-<section class="shero"><div class="wrap">
+<section class="shero sadh"><picture><source media="(max-width:860px)" srcset="sadaqah-brote-movil.webp"><img class="sfoto" src="sadaqah-brote.webp" width="1920" height="1080" alt=""></picture><div class="wrap">
 <div>
 <a class="back" href="#inicio">← Volver al inicio</a>
-<h1>Apoya El Minbar</h1>
-<p class="lead">Grabar, editar y publicar un episodio cada semana en audio y vídeo cuesta tiempo y dinero. Queremos que siga siendo gratis para todos y sin depender de anunciantes. Con tu ayuda, es posible.</p>
-<div class="ctas"><a class="btn b-sand" href="#planes">Hacerme miembro</a><a class="btn b-line" href="#unica">Aportación única</a></div>
+<h1>SADAQAH <span class="sar">(<bdi lang="ar">صدقة</bdi>)</span></h1>
+<p class="slema">Siembra para el paraíso</p>
+<p class="lead">Cada paso cuenta. Cada bien deja huella. Una comunidad para aprender, viajar, compartir y contribuir.</p>
+<div class="ctas"><a class="btn b-sand" href="#avisame">Avísame cuando abra</a><a class="btn b-line" href="#planes">Qué incluirá</a></div>
 </div>
-<span class="mark big"></span>
 </div></section>
 
 <section class="sec" id="planes"><div class="wrap">
-<h2>Hazte miembro</h2>
-<p class="lead">Una pequeña cuota mensual, sin permanencia. Cancelas cuando quieras.</p>
-<div class="tiers" id="tiers"></div>
-<p class="small" style="margin-top:18px">Importes y ventajas de ejemplo: los ajustamos cuando decidas la plataforma de pago.</p>
+<div class="sadcab"><h2>Qué incluirá</h2>
+<blockquote class="sadhadiz"><p>«Ningún musulmán planta un árbol o siembra una semilla de la que luego coma un ave, una persona o un animal, sin que eso le cuente como sadaqah».</p><cite>El Profeta Muhammad ﷺ&lrm;, <a href="https://sunnah.com/bukhari:2320" target="_blank" rel="noopener">Sahih al-Bujari 2320</a></cite></blockquote></div>
+<ul class="sadlista">
+<li><h3>Entradas para asistir en persona</h3><p>Vive la grabación detrás de cámaras, en el Minbar, y pregúntale al invitado lo que quieras.</p></li>
+<li><h3>Llamada privada con el invitado</h3><p>Después del episodio, para hacerle las preguntas que te hayan quedado.</p></li>
+<li><h3>Comunidad VIP</h3><p>Un espacio para compartir con otros musulmanes.</p></li>
+<li><h3>Quedadas exclusivas y excursiones</h3><p>Para conocernos en persona y viajar juntos.</p></li>
+<li><h3>Descuentos en las umrahs</h3><p>Y acceso anticipado, para que te dé tiempo a reservar tu plaza.</p></li>
+<li><h3>Profesor y profesora de Corán</h3><p>Para aprender a leer el Corán acompañado.</p></li>
+<li><h3>Libros y guías</h3><p>Para seguir aprendiendo sobre el islam.</p></li>
+<li class="don"><h3>El 15 % va a donaciones</h3><p>De cada suscripción, un 15 % irá destinado a las donaciones de Arahma Tours.</p></li>
+</ul>
+<div class="sadhoja" id="avisame"><img class="sadsello" src="cookies-sello.webp" alt="" loading="lazy">
+<div id="sadpide"><h2>Avísame cuando abra</h2>
+<p>SADAQAH todavía no está abierta. Déjanos tu correo y te escribiremos el día que puedas unirte, con el precio y todos los detalles.</p>
+<form id="sadform" novalidate><label>Nombre<input id="sadn" autocomplete="given-name" maxlength="80"></label><label>Correo electrónico<input id="sade" type="email" autocomplete="email" inputmode="email" maxlength="120"></label><button class="btn b-dark" type="submit">Avísame</button></form>
+<p class="sadmsg" id="sadmsg" role="status"></p>
+<p class="small">Sin pagar nada ahora. Solo usaremos tu correo para avisarte de SADAQAH.</p></div>
+<div id="sadok" tabindex="-1" hidden><h2>Tu semilla está plantada</h2><p>Te escribiremos en cuanto abra SADAQAH, in sha Allah.</p></div>
+</div>
 </div></section>
 
 <section class="sec eps" id="unica"><div class="wrap split">
@@ -897,9 +925,8 @@ details p{color:var(--soft);margin-top:10px;max-width:70ch}
 <p class="ok" id="gmsg" role="status" style="background:color-mix(in srgb,var(--sand) 30%,transparent);margin-top:14px"></p>
 </div>
 <div>
-<h3 style="font-size:28px">A qué se destina</h3>
-<div class="uses" id="uses"></div>
-<p class="small" style="margin-top:16px">Reparto orientativo para la maqueta: se publicará el real.</p>
+<h3 style="font-size:28px">Por qué lo necesitamos</h3>
+<p class="lead">Grabar, editar y publicar un episodio cada semana en audio y vídeo cuesta tiempo y dinero. Queremos que siga siendo gratis para todos y sin depender de anunciantes.</p>
 </div>
 </div></section>
 
@@ -914,7 +941,7 @@ details p{color:var(--soft);margin-top:10px;max-width:70ch}
 </div></section>
 
 <section class="sec about" id="faq"><div class="wrap split">
-<div><h2>Preguntas frecuentes</h2><p class="lead">Si te queda alguna duda, escríbenos desde la página de contacto.</p><div class="ctas"><a class="btn b-sand" href="#planes">Ver planes</a></div></div>
+<div><h2>Preguntas frecuentes</h2><p class="lead">Si te queda alguna duda, escríbenos desde la página de contacto.</p><div class="ctas"><a class="btn b-sand" href="#planes">Ver SADAQAH</a></div></div>
 <div id="faqs"></div>
 </div></section>
 </main>
@@ -1138,14 +1165,10 @@ if(d.success===true||d.success==='true'){m.textContent='';mostrarGracias()}
 else{m.textContent='Uy, no se ha podido enviar ahora mismo. Inténtalo de nuevo en un momento.'}}
 catch(err){m.textContent='Uy, no se ha podido enviar. Revisa tu conexión e inténtalo de nuevo.'}
 finally{btn.disabled=false;btn.textContent=prev}});
-const tiers=[['Amigo del Minbar','3','Para quien quiere sumar su granito de arena.',['Tu nombre en los créditos del mes','Newsletter con contenido extra'],0],
-['Sostén del Minbar','7','La opción con la que el podcast se mantiene cada semana.',['Todo lo anterior','Episodios sin cortes un día antes','Pregunta a los invitados'],1],
-['Pilar del Minbar','15','Para quien quiere que crezcamos de verdad.',['Todo lo anterior','Encuentro online trimestral con el equipo','Mención especial en un episodio'],0]];
-document.getElementById('tiers').innerHTML=tiers.map(([n,p,d,l,t])=>`<div class="tier${t?' top':''}">${t?'<span class="pill">La más elegida</span>':''}<h3>${n}</h3><div class="price">${p} €<small> / mes</small></div><p>${d}</p><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul><button class="btn ${t?'b-sand':'b-dark'} join" data-n="${n}">Unirme</button></div>`).join('');
-const uses=[['Producción y edición de vídeo',40],['Equipo de grabación y estudio',25],['Difusión y redes',20],['Transcripciones y accesibilidad',15]];
-document.getElementById('uses').innerHTML=uses.map(([n,v])=>`<div class="use"><b><span>${n}</span><span>${v}%</span></b><div class="bar"><span style="width:${v}%"></span></div></div>`).join('');
-const faqs=[['¿Es una donación o una suscripción?','Las dos opciones existen: puedes hacerte miembro con una cuota mensual o hacer una aportación única cuando quieras.'],
-['¿Puedo cancelar cuando quiera?','Sí. La membresía no tiene permanencia y se cancela en un clic desde tu cuenta.'],
+const faqs=[['¿Qué es SADAQAH?','Es la suscripción de El Minbar: una comunidad con ventajas para quienes quieren aprender, viajar, compartir y contribuir. Un 15 % de cada suscripción irá a las donaciones de Arahma Tours.'],
+['¿Cuándo abre y cuánto costará?','Todavía no está abierta. Déjanos tu correo en esta página y te avisaremos con la fecha y el precio.'],
+['¿Podré cancelar cuando quiera?','Sí. SADAQAH no tendrá permanencia.'],
+['¿Y si solo quiero ayudar una vez?','Puedes hacer una aportación única, sin suscribirte.'],
 ['¿El podcast seguirá siendo gratis?','Sí. Todos los episodios seguirán siendo gratuitos en YouTube y Spotify. El apoyo sirve para mantenerlo así.'],
 ['¿Cómo se paga?','Con tarjeta o con los métodos de la plataforma de pago que elijamos. En esta maqueta los botones aún no cobran nada.'],
 ['¿Puedo patrocinar un episodio con mi negocio?','Sí, siempre que encaje con los valores del podcast. Escríbenos desde contacto y lo hablamos.']];
@@ -1157,7 +1180,14 @@ amtsEl.addEventListener('click',e=>{const b=e.target.closest('.amt');if(b){amt=+
 otro.addEventListener('input',()=>{otro.value=otro.value.replace(/[^0-9,.]/g,'');drawA()});
 drawA();
 give.addEventListener('click',()=>{const m=document.getElementById('gmsg');m.classList.add('show');m.textContent='Gracias. Aquí se abrirá el pago de '+(otro.value||amt)+' € cuando conectemos la plataforma (Stripe, PayPal o la que elijas).'});
-document.getElementById('tiers').addEventListener('click',e=>{const b=e.target.closest('.join');if(b){b.textContent='Pronto disponible';}});
+document.getElementById('sadform').addEventListener('submit',async e=>{e.preventDefault();const g=i=>document.getElementById(i),m=g('sadmsg'),n=g('sadn').value.trim(),v=g('sade').value.trim(),b=e.target.querySelector('button');
+if(!okMail(v)){m.textContent=v?'Revisa tu correo, parece que falta algo.':'Solo te falta tu correo.';g('sade').focus();return}
+const listo=()=>{g('sadpide').hidden=true;g('sadok').hidden=false;g('sadok').focus({preventScroll:true})};
+b.disabled=true;m.textContent='Enviando…';
+if(IS_PREVIEW){setTimeout(listo,450);return}
+try{const r=await fetch('https://formsubmit.co/ajax/'+DEST_MAIL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'Lista de espera de SADAQAH',_template:'table',_captcha:'false',Nombre:n,Email:v,Origen:'Lista de espera de SADAQAH'})});const d=await r.json();
+if(d.success===true||d.success==='true')listo();else throw 0}
+catch(err){m.textContent='Uy, no se ha podido enviar. Inténtalo de nuevo en un momento.';b.disabled=false}});
 {const g=document.getElementById('dstars');if(g){let seed=7;const r=()=>(seed=(seed*9301+49297)%233280)/233280;let h='';for(let i=0;i<110;i++){const x=r()*1440,y=r()*500,rad=(.5+r()*1.3).toFixed(2);h+=`<circle class="st" cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${rad}" style="opacity:${(.3+r()*.5).toFixed(2)};animation-delay:${(r()*9).toFixed(2)}s;animation-duration:${(5+r()*6).toFixed(1)}s"/>`}g.innerHTML=h}
 const m2=document.getElementById('meteor2');if(m2&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const s2=()=>{m2.classList.remove('go');m2.style.setProperty('--x',(300+Math.random()*1000)+'px');m2.style.setProperty('--y',(40+Math.random()*200)+'px');void m2.getBoundingClientRect();m2.classList.add('go')};setTimeout(s2,2500);setInterval(s2,3000)}}
 const met=document.getElementById('meteor');
@@ -1304,7 +1334,7 @@ const pintaCarta=c=>{document.getElementById('cartart').innerHTML=`<div class="c
 document.getElementById('masobres').innerHTML=cartas.filter(x=>x!==c).slice(0,2).map(sobre).join('');montaVoz(c)};
 const loader=document.getElementById('loader'),abre=document.getElementById('abrecarta');
 const pages={home:document.getElementById('inicio'),ap:document.getElementById('apoyar-page'),co:document.getElementById('contacto-page'),ca:document.getElementById('cartas-page'),ck:document.getElementById('cookies-page'),le:document.getElementById('leer-page')};
-const route={apoyar:'ap',planes:'ap',unica:'ap',faq:'ap',contacto:'co',cartas:'ca',cookies:'ck'};
+const route={apoyar:'ap',planes:'ap',unica:'ap',avisame:'ap',faq:'ap',contacto:'co',cartas:'ca',cookies:'ck'};
 const noScroll=['apoyar','contacto','cartas','cookies'];
 let shown='home',leida=null;const calma=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const want=()=>{const h=location.hash.slice(1);return cartaDe(h)?'le':h.startsWith('carta-')?'ca':route[h]||'home'};
