@@ -1142,12 +1142,17 @@ if(d.success===true||d.success==='true'){m.textContent='';mostrarGracias()}
 else{m.textContent='Uy, no se ha podido enviar ahora mismo. Inténtalo de nuevo en un momento.'}}
 catch(err){m.textContent='Uy, no se ha podido enviar. Revisa tu conexión e inténtalo de nuevo.'}
 finally{btn.disabled=false;btn.textContent=prev}});
+// Pagos con Stripe. Al pegar aquí los enlaces, los botones pasan solos de la lista de espera al pago.
+// socio: suscripción mensual. unica: aportación de importe libre. gestionar: página donde cada socio cancela o cambia su tarjeta.
+// En Stripe, después de pagar, volver a: <dirección de la web>/#bienvenida (suscripción) y /#gracias (aportación única).
+const PAGO={socio:'',unica:'',gestionar:''};
+const pagar=(enlace,extra={})=>{const u=new URL(enlace);u.searchParams.set('locale','es');for(const k in extra)if(extra[k])u.searchParams.set(k,extra[k]);if(!window.open(u,'_blank'))location.href=u};
 const faqs=[['¿Qué es LA SADAQAH?','Es la comunidad de El Minbar. Se entra con una suscripción mensual y tiene ventajas para quienes quieren aprender, viajar, compartir y contribuir. Un 15 % de cada suscripción irá a las donaciones de Arahma Tours.'],
-['¿Cuándo abre y cuánto costará?','Costará 11,99 € al mes, IVA incluido. Todavía no está abierta: déjanos tu correo en esta página y te avisaremos el día que puedas entrar.'],
-['¿Podré cancelar cuando quiera?','Sí. LA SADAQAH no tendrá permanencia.'],
+PAGO.socio?['¿Cuánto cuesta?','11,99 € al mes, IVA incluido. Se cobra cada mes en la misma tarjeta hasta que canceles.']:['¿Cuándo abre y cuánto costará?','Costará 11,99 € al mes, IVA incluido. Todavía no está abierta: déjanos tu correo en esta página y te avisaremos el día que puedas entrar.'],
+['¿Podré cancelar cuando quiera?',PAGO.gestionar?`Sí, sin permanencia. <a href="${PAGO.gestionar}" target="_blank" rel="noopener">Gestiona o cancela tu suscripción aquí</a>.`:'Sí. LA SADAQAH no tendrá permanencia.'],
 ['¿Y si solo quiero ayudar una vez?','Puedes hacer una aportación única, sin suscribirte.'],
 ['¿El podcast seguirá siendo gratis?','Sí. Todos los episodios seguirán siendo gratuitos en YouTube y Spotify. El apoyo sirve para mantenerlo así.'],
-['¿Cómo se paga?','Con tarjeta o con los métodos de la plataforma de pago que elijamos. En esta maqueta los botones aún no cobran nada.'],
+['¿Cómo se paga?','Con tarjeta, en la página segura de Stripe. El Minbar nunca verá los datos de tu tarjeta.'+(PAGO.socio?'':' Los pagos todavía no están abiertos.')],
 ['¿Puedo patrocinar un episodio con mi negocio?','Sí, siempre que encaje con los valores del podcast. Escríbenos desde contacto y lo hablamos.']];
 document.getElementById('faqs').innerHTML=faqs.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
 const amts=[5,10,20,50,100];let amt=20;
@@ -1156,7 +1161,15 @@ const drawA=()=>{amtsEl.innerHTML=amts.map(a=>`<button class="amt" aria-pressed=
 amtsEl.addEventListener('click',e=>{const b=e.target.closest('.amt');if(b){amt=+b.dataset.a;otro.value='';drawA()}});
 otro.addEventListener('input',()=>{otro.value=otro.value.replace(/[^0-9,.]/g,'');drawA()});
 drawA();
-give.addEventListener('click',()=>{const m=document.getElementById('gmsg');m.classList.add('show');m.textContent='Gracias. Aquí se abrirá el pago de '+(otro.value||amt)+' € cuando conectemos la plataforma (Stripe, PayPal o la que elijas).'});
+give.addEventListener('click',()=>{const m=document.getElementById('gmsg'),e=Math.round(parseFloat(String(otro.value||amt).replace(',','.'))*100);
+if(PAGO.unica&&e>=100){m.classList.remove('show');pagar(PAGO.unica,{prefilled_amount:e});return}
+m.classList.add('show');m.textContent=PAGO.unica?'La aportación mínima es de 1 €.':'Las aportaciones todavía no están abiertas. Muy pronto podrás hacerlas aquí, in sha Allah.'});
+if(PAGO.socio){const q=document.getElementById('sadpide');q.querySelector('p').textContent='Escribe tu nombre en el carné y tu correo. Pasarás a la página segura de Stripe para terminar.';q.querySelector('button').textContent='Entrar por 11,99 € al mes';q.querySelector('.small').textContent='IVA incluido. Se renueva cada mes. Puedes cancelar cuando quieras.';
+document.addEventListener('click',e=>{if(e.target.closest('a[href="#avisame"]')){e.preventDefault();pagar(PAGO.socio)}})}
+// Vuelta desde Stripe
+const vuelta=()=>{const h=location.hash,g=i=>document.getElementById(i);
+if(PAGO.socio&&h==='#bienvenida'){g('sadpide').hidden=true;const o=g('sadok');o.hidden=false;o.querySelector('h2').textContent='Bienvenido a LA SADAQAH';o.querySelector('p').textContent='Tu semilla ya está plantada. Te hemos enviado el recibo por correo y te escribiremos con los siguientes pasos, in sha Allah.';g('carne').classList.add('sellado');setTimeout(()=>g('avisame').scrollIntoView({block:'center'}),80)}
+if(PAGO.unica&&h==='#gracias'){const m=g('gmsg');m.textContent='Hemos recibido tu aportación. Que Allah te lo recompense.';m.classList.add('show');setTimeout(()=>g('unica').scrollIntoView(),80)}};
 /* La semilla crece una sola vez hasta ser palmera y luego queda el jardín vivo en bucle. Si el móvil no deja, queda la foto del jardín */
 {const c=document.getElementById('crece'),j=document.getElementById('vivo');let visto=false,hecho=false,t=0;
 if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
@@ -1175,6 +1188,7 @@ document.addEventListener('visibilitychange',anda);
 {const n=document.getElementById('sadn'),k=document.getElementById('carnom');n.addEventListener('input',()=>{const v=n.value.trim();k.textContent=v||'Tu nombre';k.classList.toggle('puesto',!!v);k.style.setProperty('--n',Math.max(1,v.length/15))})}
 document.getElementById('sadform').addEventListener('submit',async e=>{e.preventDefault();const g=i=>document.getElementById(i),m=g('sadmsg'),n=g('sadn').value.trim(),v=g('sade').value.trim(),b=e.target.querySelector('button');
 if(!okMail(v)){m.textContent=v?'Revisa tu correo, parece que falta algo.':'Solo te falta tu correo.';g('sade').focus();return}
+if(PAGO.socio){m.textContent='';pagar(PAGO.socio,{prefilled_email:v});return}
 const listo=()=>{g('sadpide').hidden=true;g('sadok').hidden=false;g('carne').classList.add('sellado');g('sadok').focus({preventScroll:true})};
 b.disabled=true;m.textContent='Enviando…';
 if(IS_PREVIEW){setTimeout(listo,450);return}
@@ -1357,7 +1371,7 @@ const pintaCarta=c=>{document.getElementById('cartart').innerHTML=`<div class="c
 document.getElementById('masobres').innerHTML=cartas.filter(x=>x!==c).slice(0,2).map(sobre).join('');montaVoz(c)};
 const loader=document.getElementById('loader'),abre=document.getElementById('abrecarta');
 const pages={home:document.getElementById('inicio'),ap:document.getElementById('apoyar-page'),co:document.getElementById('contacto-page'),ca:document.getElementById('cartas-page'),ck:document.getElementById('cookies-page'),le:document.getElementById('leer-page')};
-const route={apoyar:'ap',planes:'ap',unica:'ap',avisame:'ap',faq:'ap',contacto:'co',cartas:'ca',cookies:'ck'};
+const route={apoyar:'ap',planes:'ap',unica:'ap',avisame:'ap',bienvenida:'ap',gracias:'ap',faq:'ap',contacto:'co',cartas:'ca',cookies:'ck'};
 const noScroll=['apoyar','contacto','cartas','cookies'];
 let shown='home',leida=null;const calma=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const want=()=>{const h=location.hash.slice(1);return cartaDe(h)?'le':h.startsWith('carta-')?'ca':route[h]||'home'};
@@ -1375,8 +1389,8 @@ loader.classList.remove('on');abre.classList.remove('on','va');
 if(first||(v===shown&&c===leida)){go();return}
 if(c&&!calma){preparaFoto(c);void abre.offsetWidth;abre.classList.add('on','va');setTimeout(()=>{if(n!==turno)return;go();setTimeout(()=>{if(n===turno)abre.classList.remove('on')},80)},2260);return}
 loader.classList.add('on');setTimeout(()=>{if(n!==turno)return;go();setTimeout(()=>{if(n===turno)loader.classList.remove('on')},150)},calma?100:900)};
-addEventListener('hashchange',()=>show(false));
-show(true);
+addEventListener('hashchange',()=>{show(false);vuelta()});
+show(true);vuelta();
 // Cookies: nada de terceros se carga sin permiso. El permiso dura 12 meses.
 const Cookies=(()=>{const K='mnb_cookies',V=1,MES12=365*864e5,$=x=>document.getElementById(x);const b=$('cookiesb'),pan=$('ckpan'),sp=$('cksp'),conf=$('ckconf');let el=null,vuelve=null;const espera=[];
 try{const g=JSON.parse(localStorage.getItem(K));if(g&&g.v===V&&Date.now()-g.fecha<MES12)el=g}catch(e){}
