@@ -1146,7 +1146,9 @@ finally{btn.disabled=false;btn.textContent=prev}});
 // socio: suscripción mensual. unica: aportación de importe libre. gestionar: página donde cada socio cancela o cambia su tarjeta.
 // En Stripe, después de pagar, volver a: <dirección de la web>/#bienvenida (suscripción) y /#gracias (aportación única).
 const PAGO={socio:'',unica:'',gestionar:''};
-const pagar=(enlace,extra={})=>{const u=new URL(enlace);u.searchParams.set('locale','es');for(const k in extra)if(extra[k])u.searchParams.set(k,extra[k]);if(!window.open(u,'_blank'))location.href=u};
+// Invitaciones: el código de cada tarjeta lleva a <dirección de la web>/?socio=NÚMERO#apoyar. El número acompaña al pago y a la lista de espera.
+const invita=(location.search.match(/[?&]socio=([\w-]{1,20})(?=&|$)/)||[])[1]||'';
+const pagar=(enlace,extra={})=>{const u=new URL(enlace);u.searchParams.set('locale','es');if(invita&&enlace===PAGO.socio)extra={...extra,client_reference_id:invita,utm_source:'socio',utm_content:invita};for(const k in extra)if(extra[k])u.searchParams.set(k,extra[k]);if(!window.open(u,'_blank'))location.href=u};
 const faqs=[['¿Qué es LA SADAQAH?','Es la comunidad de El Minbar. Se entra con una suscripción mensual y tiene ventajas para quienes quieren aprender, viajar, compartir y contribuir. Un 15 % de cada suscripción irá a las donaciones de Arahma Tours.'],
 ['¿A qué se destina el 15 %?','En Makkah y Medina: agua, dátiles, comida, sillas, sillas de ruedas y alfombras de rezo. En todo el mundo: umrah y hajj para quien no puede pagarlos y ayuda en emergencias.'],
 PAGO.socio?['¿Cuánto cuesta?','11,99 € al mes, IVA incluido. Se cobra cada mes en la misma tarjeta hasta que canceles.']:['¿Cuándo abre y cuánto costará?','Costará 11,99 € al mes, IVA incluido. Todavía no está abierta: déjanos tu correo en esta página y te avisaremos el día que puedas entrar.'],
@@ -1167,7 +1169,10 @@ if(PAGO.unica&&e>=100){m.classList.remove('show');pagar(PAGO.unica,{prefilled_am
 m.classList.add('show');m.textContent=PAGO.unica?'La aportación mínima es de 1 €.':'Las aportaciones todavía no están abiertas. Muy pronto podrás hacerlas aquí, in sha Allah.'});
 if(PAGO.socio){const q=document.getElementById('sadpide');q.querySelector('p').textContent='Escribe tu nombre en el carné y tu correo. Pasarás a la página segura de Stripe para terminar.';q.querySelector('button').textContent='Entrar por 11,99 € al mes';q.querySelector('.small').textContent='IVA incluido. Se renueva cada mes. Puedes cancelar cuando quieras.';
 document.addEventListener('click',e=>{if(e.target.closest('a[href="#avisame"]')){e.preventDefault();pagar(PAGO.socio)}})}
-// Vuelta desde Stripe
+// Vuelta desde Stripe. Si venía invitado, Stripe devuelve el número en la dirección: se avisa una vez por correo y se limpia.
+const traido=(location.href.match(/[?&]utm_content=([\w-]{1,20})(?=[&#]|$)/)||[])[1]||'';
+if(traido&&location.hash.startsWith('#bienvenida')){history.replaceState(null,'',location.pathname+'#bienvenida');
+if(PAGO.socio&&!IS_PREVIEW)fetch('https://formsubmit.co/ajax/'+DEST_MAIL,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'LA SADAQAH: nuevo socio invitado por el socio '+traido,_template:'table',_captcha:'false','Invitado por el socio':traido,Fecha:new Date().toLocaleString('es-ES',{timeZone:'Europe/Madrid'}),Comprobar:'Busca en Stripe el pago de esa misma hora.'})}).catch(()=>{})}
 const vuelta=()=>{const h=location.hash,g=i=>document.getElementById(i);
 if(PAGO.socio&&h==='#bienvenida'){g('sadpide').hidden=true;const o=g('sadok');o.hidden=false;o.querySelector('h2').textContent='Bienvenido a LA SADAQAH';o.querySelector('p').textContent='Tu semilla ya está plantada. Te hemos enviado el recibo por correo y te escribiremos con los siguientes pasos, in sha Allah.';g('carne').classList.add('sellado');setTimeout(()=>g('avisame').scrollIntoView({block:'center'}),80)}
 if(PAGO.unica&&h==='#gracias'){const m=g('gmsg');m.textContent='Hemos recibido tu aportación. Que Allah te lo recompense.';m.classList.add('show');setTimeout(()=>g('unica').scrollIntoView(),80)}};
@@ -1193,7 +1198,7 @@ if(PAGO.socio){m.textContent='';pagar(PAGO.socio,{prefilled_email:v});return}
 const listo=()=>{g('sadpide').hidden=true;g('sadok').hidden=false;g('carne').classList.add('sellado');g('sadok').focus({preventScroll:true})};
 b.disabled=true;m.textContent='Enviando…';
 if(IS_PREVIEW){setTimeout(listo,450);return}
-try{const r=await fetch('https://formsubmit.co/ajax/'+DEST_MAIL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'Lista de espera de LA SADAQAH',_template:'table',_captcha:'false',Nombre:n,Email:v,Origen:'Lista de espera de LA SADAQAH'})});const d=await r.json();
+try{const r=await fetch('https://formsubmit.co/ajax/'+DEST_MAIL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'Lista de espera de LA SADAQAH',_template:'table',_captcha:'false',Nombre:n,Email:v,Origen:'Lista de espera de LA SADAQAH',...(invita&&{'Invitado por el socio':invita})})});const d=await r.json();
 if(d.success===true||d.success==='true')listo();else throw 0}
 catch(err){m.textContent='Uy, no se ha podido enviar. Inténtalo de nuevo en un momento.';b.disabled=false}});
 // Portada: las estrellas que titilan son las de la propia foto (posición y color), con alguna fugaz de vez en cuando.
