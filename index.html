@@ -1145,7 +1145,7 @@ finally{btn.disabled=false;btn.textContent=prev}});
 // Pagos con Stripe. Al pegar aquí los enlaces, los botones pasan solos de la lista de espera al pago.
 // socio: suscripción mensual. unica: aportación de importe libre. gestionar: página donde cada socio cancela o cambia su tarjeta.
 // En Stripe, después de pagar, volver a: <dirección de la web>/#bienvenida (suscripción) y /#gracias (aportación única).
-const PAGO={socio:'https://buy.stripe.com/cNi28r9IA4sHb7c5PO8Vi08',unica:'',gestionar:''};
+const PAGO={socio:'https://buy.stripe.com/cNi28r9IA4sHb7c5PO8Vi08',unica:'https://buy.stripe.com/7sY9AT7Asf7l2AG2DC8Vi09',gestionar:''};
 // Invitaciones: el código de cada tarjeta lleva a <dirección de la web>/?socio=NÚMERO#apoyar. El número acompaña al pago y a la lista de espera.
 const invita=(location.search.match(/[?&]socio=([\w-]{1,20})(?=&|$)/)||[])[1]||'';
 const pagar=(enlace,extra={})=>{const u=new URL(enlace);u.searchParams.set('locale','es');if(invita&&enlace===PAGO.socio)extra={...extra,client_reference_id:invita,utm_source:'socio',utm_content:invita};for(const k in extra)if(extra[k])u.searchParams.set(k,extra[k]);if(!window.open(u,'_blank'))location.href=u};
