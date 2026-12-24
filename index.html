@@ -668,6 +668,9 @@ details p{color:var(--soft);margin-top:10px;max-width:70ch}
 .polit h1{font-size:clamp(34px,5.6vw,56px);max-width:760px;margin-inline:auto}
 .polit .ctexto{max-width:940px;font-size:17px;padding:clamp(36px,5vw,64px) max(9.5%,34px) clamp(56px,7vw,90px);background:url(carta-papel.webp) 50% 0/100% auto repeat-y;filter:drop-shadow(0 0 22px #0009)}.polit .ctexto h1+p{margin-top:12px}
 .polit .ctexto a{color:#7E1F1A;text-underline-offset:3px;overflow-wrap:anywhere}
+#entra{width:min(460px,calc(100% - 28px));margin:auto;padding:46px 40px 40px;border:0;background:url(cookies-papel-movil.webp) center/100% 100% no-repeat;color:#2F1C16;filter:drop-shadow(0 18px 26px #000a)}#entra::backdrop{background:#1a0d0ab8}
+#entra h2{font-size:28px;color:#3E2522;padding-right:34px}#entra p{margin:10px 0 18px;color:#4a3026}#entra .btn{width:100%;min-height:50px;justify-content:center;margin-top:18px}#entra .sadmsg{margin:12px 0 0;color:#7E1F1A}
+.entrax{position:absolute;top:34px;right:28px;width:44px;height:44px;border:0;background:none;color:#3E2522;font-size:19px;cursor:pointer}#sadform label[hidden]{display:none}
 .falta{background:#ffd76a;color:#3b1a00;padding:1px 5px;border-radius:3px;font-weight:700}
 .lgnav{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:18px;font-weight:700}#legal-page h2,#legal-page h3{scroll-margin-top:100px}#legal-page .ctexto>h3{font-size:21px;margin-top:26px}
 #bajaform label{display:block;font-weight:700;font-size:15px;margin-bottom:14px}#bajaform input{display:block;width:100%;min-height:50px;margin-top:6px;padding:10px 14px;border:1.5px solid #8a6a4c;border-radius:10px;background:#fff8ea;color:#2F1C16;font:500 16px Mulish,sans-serif}
@@ -889,7 +892,7 @@ details p{color:var(--soft);margin-top:10px;max-width:70ch}
 <div class="carne" id="carne" aria-hidden="true"><img src="club-carne.webp" width="1038" height="666" alt="" loading="lazy"><span class="cartit">LA SADAQAH</span><span class="carnom" id="carnom">Tu nombre</span><img class="carsello" src="cookies-sello.webp" alt="" loading="lazy"></div>
 <div><div id="sadpide"><h2>Tu carné te espera</h2>
 <p>LA SADAQAH todavía no está abierta. Escribe tu nombre en el carné y déjanos tu correo: te avisaremos el día que puedas entrar.</p>
-<form id="sadform" novalidate><label>Tu nombre<input id="sadn" autocomplete="given-name" maxlength="32"></label><label>Tu correo<input id="sade" type="email" autocomplete="email" inputmode="email" maxlength="120"></label><label class="acepto" id="sadcond" hidden><input type="checkbox" id="sadac"><span>He leído y acepto las <a href="#condiciones">condiciones</a> y la <a href="#privacidad">política de privacidad</a>.</span></label><button class="btn b-dark" type="submit">Avísame cuando abra</button></form>
+<form id="sadform" novalidate><label>Tu nombre<input id="sadn" autocomplete="given-name" maxlength="32"></label><label>Tu correo<input id="sade" type="email" autocomplete="email" inputmode="email" maxlength="120"></label><button class="btn b-dark" type="submit">Avísame cuando abra</button></form>
 <p class="sadmsg" id="sadmsg" role="status"></p>
 <p class="small">Sin pagar nada ahora. Solo usaremos tu correo para avisarte de LA SADAQAH.</p></div>
 <div id="sadok" tabindex="-1" hidden><h2>Tu semilla está plantada</h2><p>Te escribiremos en cuanto abra LA SADAQAH, in sha Allah.</p></div></div>
@@ -976,6 +979,12 @@ details p{color:var(--soft);margin-top:10px;max-width:70ch}
 <section class="sec mascartas"><div class="wrap"><h2>Otras cartas</h2><div class="sobres" id="masobres"></div></div></section>
 </main>
 
+<dialog id="entra" aria-labelledby="entrat"><button type="button" class="entrax" aria-label="Cerrar">✕</button>
+<h2 id="entrat">Entrar en LA SADAQAH</h2>
+<p>11,99 € al mes, precio final. Sin permanencia y con 14 días para arrepentirte.</p>
+<label class="acepto"><input type="checkbox" id="sadac"><span>He leído y acepto las <a href="#condiciones">condiciones</a> y la <a href="#privacidad">política de privacidad</a>.</span></label>
+<button type="button" class="btn b-dark" id="entrap">Pagar 11,99 € al mes</button>
+<p class="sadmsg" id="entram" role="status"></p></dialog>
 <main id="legal-page" class="view" hidden>
 <section class="polit"><div class="wrap"><div class="ctexto">
 <a class="back" href="#apoyar">← Volver a LA SADAQAH</a>
@@ -1222,8 +1231,13 @@ give.addEventListener('click',()=>{const m=document.getElementById('gmsg'),e=Mat
 if(PAGO.unica&&e>=100&&!document.getElementById('otac').checked){m.classList.add('show');m.textContent='Marca la casilla para aceptar las condiciones.';document.getElementById('otac').focus();return}
 if(PAGO.unica&&e>=100){m.classList.remove('show');pagar(PAGO.unica,{prefilled_amount:e});return}
 m.classList.add('show');m.textContent=PAGO.unica?'La aportación mínima es de 1 €.':'Las aportaciones todavía no están abiertas. Muy pronto podrás hacerlas aquí, in sha Allah.'});
-if(PAGO.socio){const q=document.getElementById('sadpide');q.querySelector('p').textContent='Escribe tu nombre en el carné y tu correo. Pasarás a la página segura de Stripe para terminar.';q.querySelector('button').textContent='Pagar 11,99 € al mes';document.getElementById('sadcond').hidden=false;q.querySelector('.small').textContent='Precio final. Se renueva cada mes. Puedes cancelar cuando quieras.';
-}
+if(PAGO.socio){const q=document.getElementById('sadpide');q.querySelector('p').textContent='Escribe tu nombre y mira cómo queda grabado. El pago se hace en la página segura de Stripe.';document.getElementById('sade').parentNode.hidden=true;q.querySelector('button').textContent='Entrar en LA SADAQAH';q.querySelector('.small').textContent='Precio final. Se renueva cada mes. Puedes cancelar cuando quieras.';
+const v=document.getElementById('entra'),ac=document.getElementById('sadac'),em=document.getElementById('entram');
+document.addEventListener('click',e=>{if(e.target.closest('a[href="#avisame"]')){e.preventDefault();entrar()}});
+v.addEventListener('click',e=>{if(e.target===v||e.target.closest('.entrax,a'))v.close()});
+ac.addEventListener('change',()=>em.textContent='');
+document.getElementById('entrap').addEventListener('click',()=>{if(!ac.checked){em.textContent='Marca la casilla para seguir.';ac.focus();return}v.close();pagar(PAGO.socio)})}
+const entrar=()=>{document.getElementById('entram').textContent='';document.getElementById('entra').showModal();document.getElementById('sadac').focus()};
 // Vuelta desde Stripe. Si venía invitado, Stripe devuelve el número en la dirección: se avisa una vez por correo y se limpia.
 const traido=(location.href.match(/[?&]utm_content=([\w-]{1,20})(?=[&#]|$)/)||[])[1]||'';
 if(traido&&location.hash.startsWith('#bienvenida')){history.replaceState(null,'',location.pathname+'#bienvenida');
@@ -1248,9 +1262,8 @@ document.addEventListener('visibilitychange',anda);
 /* El nombre se graba en el carné mientras se escribe */
 {const n=document.getElementById('sadn'),k=document.getElementById('carnom');n.addEventListener('input',()=>{const v=n.value.trim();k.textContent=v||'Tu nombre';k.classList.toggle('puesto',!!v);k.style.setProperty('--n',Math.max(1,v.length/15))})}
 document.getElementById('sadform').addEventListener('submit',async e=>{e.preventDefault();const g=i=>document.getElementById(i),m=g('sadmsg'),n=g('sadn').value.trim(),v=g('sade').value.trim(),b=e.target.querySelector('button');
+if(PAGO.socio){entrar();return}
 if(!okMail(v)){m.textContent=v?'Revisa tu correo, parece que falta algo.':'Solo te falta tu correo.';g('sade').focus();return}
-if(PAGO.socio&&!g('sadac').checked){m.textContent='Marca la casilla para aceptar las condiciones.';g('sadac').focus();return}
-if(PAGO.socio){m.textContent='';pagar(PAGO.socio,{prefilled_email:v});return}
 const listo=()=>{g('sadpide').hidden=true;g('sadok').hidden=false;g('carne').classList.add('sellado');g('sadok').focus({preventScroll:true})};
 b.disabled=true;m.textContent='Enviando…';
 if(IS_PREVIEW){setTimeout(listo,450);return}
