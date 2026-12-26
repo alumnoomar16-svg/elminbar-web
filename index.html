@@ -738,26 +738,26 @@ details p{color:var(--soft);margin-top:10px;max-width:70ch}
 
 <section class="sec" id="ultimo">
 <div class="wrap">
-<div class="head"><div><h2>Último episodio</h2><p class="lead">Nuestro primer episodio ya está fuera. Míralo completo en YouTube o escúchalo en Spotify.</p></div></div>
+<div class="head"><div><h2>Último episodio</h2><p class="lead">El segundo episodio ya está fuera. Míralo completo en YouTube.</p></div></div>
 <div class="feat">
-<a class="thumb" href="https://youtu.be/eYBSI-UZp30" aria-label="Ver el episodio 1 en YouTube"><svg id="featimg" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"></svg><span class="play"></span></a>
+<a class="thumb" href="https://www.youtube.com/@ElMinbarPodcast" aria-label="Ver el episodio 2 en YouTube"><svg id="featimg" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"></svg><span class="play"></span></a>
 <div>
-<span class="tag">Episodio 1 · Ya disponible</span>
+<span class="tag">Episodio 2 · Ya disponible</span>
 <h3 id="ftitle"></h3>
 <p><span class="guest" id="fguest"></span></p>
 <p class="lead" id="fdesc" style="font-size:16.5px"></p>
 <div class="spembed" id="spembed" data-show="38Jlek3bzYz437hUb1Uc0f">
 <a class="spcard" href="https://open.spotify.com/show/38Jlek3bzYz437hUb1Uc0f" target="_blank" rel="noopener">
 <img class="spcover" src="ep1.jpg" alt="" loading="lazy">
-<div class="spinfo"><b>El Minbar en Spotify</b><span>Escucha el último episodio y sigue el podcast</span></div>
+<div class="spinfo"><b>El Minbar en Spotify</b><span>Escucha los episodios y sigue el podcast</span></div>
 <span class="spfollow">Seguir</span>
 <span class="spplay" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
 </a>
 </div>
 <button type="button" class="spactiva" id="spactiva" hidden>Escucharlo aquí, sin salir de la web<span>Al activarlo aceptas las cookies de Spotify, que mide el uso y puede personalizar publicidad.</span></button>
-<p class="small spnote" id="spnote">Pulsa para escuchar el episodio y seguir a El Minbar en Spotify.</p>
+<p class="small spnote" id="spnote">Pulsa para escuchar El Minbar en Spotify y seguir el podcast.</p>
 <div class="ctas">
-<a class="btn b-dark" href="https://youtu.be/eYBSI-UZp30" style="--yt-in:#3E2522"><svg style="color:#C9A887"><use href="#yt"/></svg>Ver en YouTube</a>
+<a class="btn b-dark" href="https://www.youtube.com/@ElMinbarPodcast" style="--yt-in:#3E2522"><svg style="color:#C9A887"><use href="#yt"/></svg>Ver en YouTube</a>
 <a class="btn b-line" href="https://open.spotify.com/show/38Jlek3bzYz437hUb1Uc0f" style="--yt-in:var(--bg)"><svg><use href="#sp"/></svg>Abrir en Spotify</a>
 </div>
 </div>
@@ -770,8 +770,8 @@ details p{color:var(--soft);margin-top:10px;max-width:70ch}
 <div class="wrap ngrid2" style="margin-top:-24px">
 <div class="ncar"><div class="nscroll" id="nscroll" tabindex="0" aria-label="Próximos episodios, desliza para ver más"></div><div class="nnav"><button id="nup" aria-label="Episodio anterior">&#8593;</button><div class="ndots" id="ndots"></div><button id="ndown" aria-label="Episodio siguiente">&#8595;</button></div><p class="nhint">Desliza o usa las flechas para ver los próximos</p></div>
 <div>
-<div id="ninfo"><span class="tag">Episodio 2 · Próximamente</span>
-<h2>Lo sacrifiqué todo por mi hijo</h2>
+<div id="ninfo"><span class="tag">Episodio 3 · Próximo estreno</span>
+<h2>Emigrar por la causa de Allah</h2>
 <p class="when" id="dlong"></p>
 <div class="cd"><div><b id="cdd">0</b><small>días</small></div><div><b id="cdh">0</b><small>horas</small></div><div><b id="cdm">0</b><small>minutos</small></div><div><b id="cds">0</b><small>segundos</small></div></div>
 <div class="ctas" style="margin-top:0">
@@ -1098,6 +1098,7 @@ details p{color:var(--soft);margin-top:10px;max-width:70ch}
 {
 const YT='https://www.youtube.com/@ElMinbarPodcast', SP='https://open.spotify.com/show/38Jlek3bzYz437hUb1Uc0f';
 const eps=[
+{n:2,t:'Lo sacrifiqué todo por mi hijo',g:'El Minbar #2',d:'¿Hasta dónde llegarías por un hijo? El segundo episodio de El Minbar ya está disponible.',tema:'Sociedad',yt:YT,sp:SP,img:'ep2.jpg'},
 {n:1,t:'Ser musulmán en España tiene un precio',g:'El Minbar #1',d:'Arrancamos con la pregunta que da sentido a este podcast: qué cuesta hoy vivir el islam en España, en lo personal, en lo familiar y en lo social.',tema:'Sociedad',yt:'https://youtu.be/eYBSI-UZp30',sp:SP,img:'ep1.jpg'}];
 const temas=['Todos','Fe','Identidad','Historia','Sociedad'];
 const pals=[['#3E2522','#C9A887'],['#9A4E36','#F1E0C6'],['#2B1917','#D9B48A'],['#5A3A30','#E8D2B4']];
@@ -1109,8 +1110,7 @@ const fi=document.getElementById('featimg');fi.outerHTML=pic(f);
 document.getElementById('ftitle').textContent=f.t;
 document.getElementById('fguest').textContent=f.g;
 document.getElementById('fdesc').textContent=f.d;
-const UP=[{n:2,t:'Lo sacrifiqué todo por mi hijo',img:'ep2.jpg',at:new Date('2026-12-26T19:00:00+01:00')},
-{n:3,t:'Emigrar por la causa de Allah',img:'ep3.jpg',at:new Date('2027-01-09T19:00:00+01:00')}];
+const UP=[{n:3,t:'Emigrar por la causa de Allah',img:'ep3.jpg',at:new Date('2027-01-09T19:00:00+01:00')}];
 const LIST=UP.filter(e=>e.at>Date.now());if(!LIST.length)LIST.push(UP[UP.length-1]);
 const fmtd=(d,o)=>new Intl.DateTimeFormat('es-ES',{timeZone:'Europe/Madrid',...o}).format(d);
 const cap=x=>x.charAt(0).toUpperCase()+x.slice(1);
@@ -1147,6 +1147,7 @@ document.getElementById('nup').addEventListener('click',()=>go(ci-1));
 document.getElementById('ndown').addEventListener('click',()=>go(ci+1));
 ns.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){e.preventDefault();go(ci+1)}if(e.key==='ArrowUp'){e.preventDefault();go(ci-1)}});
 setCur(0);
+if(LIST.length<2){document.querySelector('.nhint').hidden=true;document.querySelector('.nnav').style.display='none';document.querySelector('#proximo .lead').textContent='Lo próximo que viene, con su fecha y su cuenta atrás.'}
 tick();setInterval(tick,1000);
 const soon=UP.map(u=>`<article class="ep"><a class="thumb" href="#proximo"><img src="${u.img}" alt="Portada del episodio ${u.n}" loading="lazy"><span class="soonbadge">Próximamente · ${fmtd(u.at,{day:'numeric',month:'short'})}</span></a><div class="body"><div class="info"><span>Ep. ${u.n}</span><span>Estreno ${fmtd(u.at,{weekday:'long',day:'numeric',month:'long'})}</span></div><h3>${u.t}</h3><p>Suscríbete en YouTube o síguenos en Spotify para verlo en cuanto salga.</p><div class="plat"><a href="${YT}" style="--yt-in:var(--bg)"><svg><use href="#yt"/></svg>Suscribirme</a><a href="${SP}" style="--yt-in:var(--bg)"><svg><use href="#sp"/></svg>Seguir</a></div></div></article>`).join('');
 const card=e=>`<article class="ep"><a class="thumb" href="${esc(e.yt)}" aria-label="Ver episodio ${e.n} en YouTube">${pic(e)}<span class="play"></span></a><div class="body"><div class="info"><span>Ep. ${e.n}</span><span>${esc(e.tema)}</span><span>Audio y vídeo</span></div><h3>${esc(e.t)}</h3><p>${esc(e.d)}</p><div class="plat"><a href="${esc(e.yt)}" style="--yt-in:var(--bg)"><svg><use href="#yt"/></svg>YouTube</a><a href="${esc(e.sp)}" style="--yt-in:var(--bg)"><svg><use href="#sp"/></svg>Spotify</a></div></div></article>`;
@@ -1484,7 +1485,7 @@ show(true);vuelta();
 const Cookies=(()=>{const K='mnb_cookies',V=1,MES12=365*864e5,$=x=>document.getElementById(x);const b=$('cookiesb'),pan=$('ckpan'),sp=$('cksp'),conf=$('ckconf');let el=null,vuelve=null;const espera=[];
 try{const g=JSON.parse(localStorage.getItem(K));if(g&&g.v===V&&Date.now()-g.fecha<MES12)el=g}catch(e){}
 const box=$('spembed'),tarjeta=box.innerHTML,activa=$('spactiva'),nota=$('spnote');
-const aplica=()=>{const si=!!(el&&el.spotify)&&!IS_PREVIEW;activa.hidden=si||IS_PREVIEW;nota.textContent=si?'Dale al play para escuchar el episodio o pulsa Seguir para suscribirte a El Minbar en Spotify sin salir de la web.':'Pulsa la tarjeta para abrir el episodio en Spotify.';
+const aplica=()=>{const si=!!(el&&el.spotify)&&!IS_PREVIEW;activa.hidden=si||IS_PREVIEW;nota.textContent=si?'Dale al play para escuchar el episodio o pulsa Seguir para suscribirte a El Minbar en Spotify sin salir de la web.':'Pulsa la tarjeta para abrir El Minbar en Spotify.';
 const f=box.querySelector('iframe');if(si&&!f){const n=document.createElement('iframe');n.src='https://open.spotify.com/embed/show/'+box.dataset.show+'?utm_source=generator&theme=0';n.width='100%';n.height='152';n.loading='lazy';n.title='Reproductor de El Minbar en Spotify';n.allow='autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';n.style.cssText='border:0;border-radius:14px';box.replaceChildren(n)}else if(!si&&f)box.innerHTML=tarjeta};
 const panel=v=>{pan.hidden=!v;conf.setAttribute('aria-expanded',v);conf.textContent=v?'Guardar mi elección':'Configurar'};
 const abre=v=>{sp.checked=!!(el&&el.spotify);panel(v);b.hidden=false};
