@@ -456,6 +456,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--sand)}
 .scom{margin:22px 0 10px;font-weight:700;font-size:17px;color:var(--sand)}
 .slema{font:400 clamp(24px,2.8vw,34px)/1.25 Marcellus,serif;color:var(--sand);margin:10px 0 18px}
 .sadh .lead{max-width:50ch}
+.spdia{max-width:34em;margin:16px 0 0;font-size:17px;line-height:1.5;color:#E8D2B4}.spdia b{color:#F1E0C6;font-weight:700}
 .spre{margin:24px 0 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}.spre b{font:400 clamp(42px,4.4vw,56px)/1 Marcellus,serif;color:#E3BE85}.spre span{font-size:14.5px;color:#9C948C}
 /* El hadiz sigue al vídeo y las cartas cuelgan de cuerdas justo debajo */
 .sadsiembra{background:#150d09;color:#F1E6D6;text-align:center;padding-block:clamp(44px,6vw,84px) 0}
@@ -868,6 +869,7 @@ details p{color:var(--soft);margin-top:10px;max-width:70ch}
 <p class="slema">Siembra para el paraíso</p>
 <p class="lead">Toda palmera empieza con una semilla. LA SADAQAH es el punto de encuentro de quienes escuchamos El Minbar: una comunidad para aprender, viajar, compartir y contribuir. Cada paso cuenta. Cada bien deja huella.</p>
 <p class="spre"><b>11,99 €</b> <span>al mes, precio final · sin permanencia</span></p>
+<p class="spdia"><b>Son unos 40 céntimos al día.</b> Casi no lo notas, y a final de mes has aportado un granito de arena muy grande a la comunidad musulmana.</p>
 <div class="ctas"><a class="btn b-sand" href="#avisame">Entrar en LA SADAQAH</a><a class="btn b-line" href="#planes">Qué tendrás dentro</a></div>
 </div>
 </div></section>
@@ -1215,7 +1217,7 @@ const invita=(location.search.match(/[?&]socio=([\w-]{1,20})(?=&|$)/)||[])[1]||'
 const pagar=(enlace,extra={})=>{const u=new URL(enlace);u.searchParams.set('locale','es');if(invita&&enlace===PAGO.socio)extra={...extra,client_reference_id:invita,utm_source:'socio',utm_content:invita};for(const k in extra)if(extra[k])u.searchParams.set(k,extra[k]);if(!window.open(u,'_blank'))location.href=u};
 const faqs=[['¿Qué es LA SADAQAH?','Es la comunidad de El Minbar. Se entra con una suscripción mensual y tiene ventajas para quienes quieren aprender, viajar, compartir y contribuir. Un 15 % de cada suscripción irá a las donaciones de Arahma Tours.'],
 ['¿A qué se destina el 15 %?','En Makkah y Medina: agua, dátiles, comida, sillas, sillas de ruedas y alfombras de rezo. En todo el mundo: umrah y hajj para quien no puede pagarlos y ayuda en emergencias.'],
-PAGO.socio?['¿Cuánto cuesta?','11,99 € al mes, precio final. Se cobra cada mes en la misma tarjeta hasta que canceles.']:['¿Cuándo abre y cuánto costará?','Costará 11,99 € al mes, IVA incluido. Todavía no está abierta: déjanos tu correo en esta página y te avisaremos el día que puedas entrar.'],
+PAGO.socio?['¿Cuánto cuesta?','11,99 € al mes, precio final. Son unos 40 céntimos al día. Se cobra cada mes en la misma tarjeta hasta que canceles.']:['¿Cuándo abre y cuánto costará?','Costará 11,99 € al mes, IVA incluido. Todavía no está abierta: déjanos tu correo en esta página y te avisaremos el día que puedas entrar.'],
 ['¿Podré cancelar cuando quiera?',PAGO.gestionar?`Sí, sin permanencia. <a href="${PAGO.gestionar}" target="_blank" rel="noopener">Gestiona o cancela tu suscripción aquí</a>.`:'Sí, sin permanencia. <a href="#baja">Date de baja aquí</a> y no se te volverá a cobrar. Si llevas 14 días o menos, te devolvemos todo.'],
 ['¿Y si solo quiero ayudar una vez?','Puedes hacer una aportación única, sin suscribirte.'],
 ['¿El podcast seguirá siendo gratis?','Sí. Todos los episodios seguirán siendo gratuitos en YouTube y Spotify. El apoyo sirve para mantenerlo así.'],
