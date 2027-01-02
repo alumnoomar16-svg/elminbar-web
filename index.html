@@ -504,7 +504,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--sand)}
 .ccierra{position:absolute;z-index:2;top:-12px;right:-6px;width:46px;height:46px;border-radius:50%;border:1px solid #c9a88780;background:#3E2522;color:#F6ECDD;font-size:18px;line-height:1;cursor:pointer;box-shadow:0 5px 12px #0008}
 .ccierra:focus-visible{outline:3px solid var(--sand);outline-offset:3px}
 .sadhoja{position:relative;margin:clamp(48px,6vw,76px) auto 0;max-width:1040px;padding:clamp(48px,6vw,72px) clamp(34px,7vw,84px);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,4vw,52px);align-items:center;background:url(cookies-papel.webp) center/100% 100% no-repeat;color:#2F1C16;scroll-margin-top:110px;filter:drop-shadow(0 16px 26px #3e25223d)}
-.sadhoja h2{color:#3E2522;font-size:clamp(28px,3.2vw,38px)}.sadhoja p{margin:12px 0 0;color:#4a3026}
+.sadhoja h2{text-wrap:balance;color:#3E2522;font-size:clamp(28px,3.2vw,38px)}.sadhoja p{margin:12px 0 0;color:#4a3026}
 .sadhoja .small{font-size:14px}
 .sadhoja .sadmsg{font-weight:700;color:#7E1F1A}.sadmsg:empty{display:none}#sadok:focus{outline:none}
 @media(prefers-reduced-motion:reduce){.wtar{transition:none}}
@@ -662,7 +662,8 @@ details p{color:var(--soft);margin-top:10px;max-width:70ch}
 .wtar>img{width:45%;height:auto;margin:auto auto 0;border-radius:.4em;background:#fff}
 .wcaja{display:grid;place-items:center}@media(max-width:760px){.wcaja .wtar{--w:216px}}.wcaja .wtar{transform:rotate(-3deg)}.wcaja .wtar:hover{transform:none}
 .wtar.mini{--w:70px;flex:none;transform:rotate(-4deg)}
-.wrec{list-style:none;margin:18px 0 24px;padding:0;display:grid;gap:14px;color:#4a3026}.wrec b{display:block;color:#3E2522;font-size:18px}
+.wrec{list-style:none;margin:16px 0 18px;padding:0;color:#3E2522}.wrec li{position:relative;padding:9px 0 9px 32px;border-bottom:1px solid #9a4e3638;font-weight:700;font-size:16.5px;line-height:1.35}.wrec li::before{content:"";position:absolute;left:4px;top:13px;width:15px;height:8px;border:solid #7E1F1A;border-width:0 0 2.5px 2.5px;transform:rotate(-45deg)}
+.wcaja>p{max-width:250px;margin-top:26px!important;text-align:center;font-size:15.5px}.wcaja>p b{display:block;color:#3E2522;font-size:18px}.wcta{grid-column:1/-1;text-align:center}.wcta .btn{min-height:54px;padding-inline:34px}.wcta .small{margin-top:10px}.wcta[hidden]{display:none}
 #entra{width:min(460px,calc(100% - 20px));max-height:calc(100dvh - 16px);margin:auto;padding:40px 36px 34px;border:0;background:url(cookies-papel-movil.webp) center/100% 100% no-repeat;color:#2F1C16;filter:drop-shadow(0 18px 26px #000a)}#entra::backdrop{background:#1a0d0ab8}
 #entra h2{font-size:28px;color:#3E2522;padding-right:34px}#entra p{margin:10px 0 0;color:#4a3026;font-size:15.5px;line-height:1.5}#entra .btn{width:100%;min-height:50px;justify-content:center;margin-top:14px}#entra .sadmsg{color:#7E1F1A}#entra .acepto{margin-top:14px}#entra .epie{text-align:center;font-size:13.5px;margin-top:8px}
 #entra .eale{margin-top:10px;padding:8px 0 12px;border-block:1px solid #9a4e3659;text-align:center}#entra .eale [lang=ar]{margin:0;font:400 min(21px,4.45vw)/2 "Amiri Quran","Amiri","Traditional Arabic",serif;color:#2F1C16}#entra .eale p+p{margin:2px 0 4px;font-size:16px;color:#3E2522}.eale small{font-weight:700;font-size:13.5px;color:#7E1F1A}
@@ -889,12 +890,13 @@ details p{color:var(--soft);margin-top:10px;max-width:70ch}
 </div></section>
 <section class="sec"><div class="wrap">
 <div class="sadhoja" id="avisame">
-<div class="wcaja"><div class="wtar" aria-hidden="true"><span class="wlogo"><span class="mark"></span>El Minbar</span><span class="wcam"><small>SOCIO</small><b>Tu nombre</b></span><span class="wfila"><span><small>COMUNIDAD</small>LA SADAQAH 🌴</span><span><small>DESDE</small><i class="wfec">2027</i></span></span><img src="tarjeta-qr.svg" width="33" height="33" alt="" loading="lazy"></div></div>
-<div><div id="sadpide"><h2>Qué recibes al entrar</h2>
-<ul class="wrec"><li><b>Tu tarjeta de socio</b>Con tu nombre, para llevarla en el móvil. Te la enviamos al correo con el que pagues.</li><li><b>Tu sitio en la comunidad</b>Ahí anunciaremos las grabaciones, las quedadas y las novedades.</li><li><b>Tu parte en el bien</b>Un 15 % de tu suscripción va a donaciones. El resto mantiene vivo El Minbar.</li></ul>
-<a class="btn b-dark" href="#avisame">Entrar en LA SADAQAH</a>
-<p class="small">11,99 € al mes, precio final. Sin permanencia.</p></div>
+<div><div id="sadpide"><h2>Al entrar, todo esto es tuyo</h2>
+<p>Con una sola suscripción tienes todo lo que has visto en las cartas:</p>
+<ul class="wrec"><li>Entradas al podcast, en persona y detrás de cámaras</li><li>Llamada privada con el invitado</li><li>Comunidad VIP</li><li>Quedadas exclusivas y excursiones</li><li>Descuentos en las umrahs</li><li>Profesor y profesora de Corán</li><li>Libros y guías</li><li>El 15 % va a donaciones</li></ul>
+<p>En la comunidad te avisaremos de cada grabación, quedada y novedad.</p></div>
 <div id="sadok" tabindex="-1" hidden><h2>Tu semilla está plantada</h2><p>Te escribiremos en cuanto abra LA SADAQAH, in sha Allah.</p></div></div>
+<div class="wcaja"><div class="wtar" aria-hidden="true"><span class="wlogo"><span class="mark"></span>El Minbar</span><span class="wcam"><small>SOCIO</small><b>Tu nombre</b></span><span class="wfila"><span><small>COMUNIDAD</small>LA SADAQAH 🌴</span><span><small>DESDE</small><i class="wfec">2027</i></span></span><img src="tarjeta-qr.svg" width="33" height="33" alt="" loading="lazy"></div><p><b>Y además, tu tarjeta de socio</b>Con tu nombre, para llevarla en el móvil.</p></div>
+<div class="wcta" id="sadcta"><a class="btn b-dark" href="#avisame">Entrar en LA SADAQAH</a><p class="small">11,99 € al mes, precio final. Sin permanencia.</p></div>
 </div>
 </div></section>
 
@@ -982,7 +984,7 @@ details p{color:var(--soft);margin-top:10px;max-width:70ch}
 <h2 id="entrat">Gracias por dar</h2>
 <div class="eale"><p lang="ar" dir="rtl">وَمَآ أَنفَقۡتُم مِّن شَيۡءٖ فَهُوَ يُخۡلِفُهُۥۖ وَهُوَ خَيۡرُ ٱلرَّٰزِقِينَ</p><p>«Todo lo que deis, Él os lo compensará. Él es el mejor de los proveedores».</p><small>Corán, 34:39</small></div>
 <p>Entras en una comunidad que va a crecer mucho, in sha Allah. No nos olvidaremos de ti. Y Allah, subhanahu wa ta’ala, no olvida el bien que haces.</p>
-<div class="etar"><div class="wtar mini" aria-hidden="true"><span class="wlogo"><span class="mark"></span>El Minbar</span><span class="wcam"><small>SOCIO</small><b>Tu nombre</b></span><span class="wfila"><span><small>COMUNIDAD</small>LA SADAQAH 🌴</span><span><small>DESDE</small><i class="wfec">2027</i></span></span><img src="tarjeta-qr.svg" width="33" height="33" alt="" loading="lazy"></div><p><b>Tendrás tu propia tarjeta</b>Con tu nombre, para llevarla siempre en el móvil.</p></div>
+<div class="etar"><div class="wtar mini" aria-hidden="true"><span class="wlogo"><span class="mark"></span>El Minbar</span><span class="wcam"><small>SOCIO</small><b>Tu nombre</b></span><span class="wfila"><span><small>COMUNIDAD</small>LA SADAQAH 🌴</span><span><small>DESDE</small><i class="wfec">2027</i></span></span><img src="tarjeta-qr.svg" width="33" height="33" alt="" loading="lazy"></div><p><b>Y además, tu propia tarjeta</b>Con tu nombre, para llevarla siempre en el móvil.</p></div>
 <label class="acepto"><input type="checkbox" id="sadac"><span>He leído y acepto las <a href="#condiciones">condiciones y devoluciones</a> y la <a href="#privacidad">política de privacidad</a>.</span></label>
 <button type="button" class="btn b-dark" id="entrap">Pagar 11,99 € al mes</button>
 <p class="epie">Precio final. Sin permanencia.</p>
@@ -1245,7 +1247,7 @@ const traido=(location.href.match(/[?&]utm_content=([\w-]{1,20})(?=[&#]|$)/)||[]
 if(traido&&location.hash.startsWith('#bienvenida')){history.replaceState(null,'',location.pathname+'#bienvenida');
 if(PAGO.socio&&!IS_PREVIEW)fetch('https://formsubmit.co/ajax/'+DEST_MAIL,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'LA SADAQAH: nuevo socio invitado por el socio '+traido,_template:'table',_captcha:'false','Invitado por el socio':traido,Fecha:new Date().toLocaleString('es-ES',{timeZone:'Europe/Madrid'}),Comprobar:'Busca en Stripe el pago de esa misma hora.'})}).catch(()=>{})}
 const vuelta=()=>{const h=location.hash,g=i=>document.getElementById(i);
-if(PAGO.socio&&h==='#bienvenida'){g('sadpide').hidden=true;const o=g('sadok');o.hidden=false;o.querySelector('h2').textContent='Bienvenido a LA SADAQAH';o.querySelector('p').textContent='Tu semilla ya está plantada. Te hemos enviado el recibo por correo y te escribiremos con los siguientes pasos, in sha Allah.';setTimeout(()=>g('avisame').scrollIntoView({block:'center'}),80)}
+if(PAGO.socio&&h==='#bienvenida'){g('sadpide').hidden=g('sadcta').hidden=true;const o=g('sadok');o.hidden=false;o.querySelector('h2').textContent='Bienvenido a LA SADAQAH';o.querySelector('p').textContent='Tu semilla ya está plantada. Te hemos enviado el recibo por correo y te escribiremos con los siguientes pasos, in sha Allah.';setTimeout(()=>g('avisame').scrollIntoView({block:'center'}),80)}
 if(PAGO.unica&&h==='#gracias'){const m=g('gmsg');m.textContent='Hemos recibido tu aportación. Que Allah te lo recompense.';m.classList.add('show');setTimeout(()=>g('unica').scrollIntoView(),80)}};
 /* La semilla crece una sola vez hasta ser palmera y luego queda el jardín vivo en bucle. Si el móvil no deja, queda la foto del jardín */
 {const c=document.getElementById('crece'),j=document.getElementById('vivo');let visto=false,hecho=false,t=0;
