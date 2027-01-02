@@ -978,7 +978,7 @@ details p{color:var(--soft);margin-top:10px;max-width:70ch}
 <section class="polit"><div class="wrap"><div class="ctexto">
 <a class="back" href="#inicio">← Volver al inicio</a>
 <h1>Política de cookies</h1>
-<p>Última actualización: 22 de diciembre de 2026.</p>
+<p>Última revisión: 2 de enero de 2027.</p>
 <p>Esta página explica qué guarda la web de El Minbar en tu dispositivo, para qué sirve y cómo puedes aceptarlo, rechazarlo o cambiar de idea. El responsable de la web es Omar Ghazi, fundador de El Minbar. Puedes escribirle desde la <a href="#contacto">página de contacto</a>.</p>
 <h2>Qué es una cookie</h2>
 <p>Es un pequeño archivo que una web guarda en tu navegador para recordar algo entre una visita y otra. Hay técnicas parecidas, como el almacenamiento local del navegador, que sirven para lo mismo y siguen las mismas reglas. Aquí las llamamos cookies a todas.</p>
@@ -1017,7 +1017,7 @@ details p{color:var(--soft);margin-top:10px;max-width:70ch}
 <div><h4>El podcast</h4><ul><li><a href="#nosotros">Sobre nosotros</a></li><li><a href="#contacto">Ser invitado</a></li><li><a href="#contacto">Colaboraciones</a></li></ul></div>
 <div><h4>Escúchanos</h4><ul><li><a href="https://www.youtube.com/@ElMinbarPodcast">YouTube</a></li><li><a href="https://open.spotify.com/show/38Jlek3bzYz437hUb1Uc0f">Spotify</a></li><li><a href="#newsletter">Newsletter</a></li></ul></div>
 </div>
-<div class="legal"><span>© 2026 El Minbar</span><nav aria-label="Cookies"><a href="#cookies">Política de cookies</a><button type="button" class="ckpie" data-cookies>Configurar cookies</button></nav></div>
+<div class="legal"><span>© <span id="anio">2027</span> El Minbar</span><nav aria-label="Cookies"><a href="#cookies">Política de cookies</a><button type="button" class="ckpie" data-cookies>Configurar cookies</button></nav></div>
 </div>
 </footer>
 
@@ -1121,6 +1121,7 @@ const mal=x=>{m.textContent=x;t.disabled=false;t.textContent=prev};
 if(IS_PREVIEW){setTimeout(listo,450);return}
 try{const r=await fetch('https://formsubmit.co/ajax/'+DEST_MAIL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'Nueva suscripción — La carta del Minbar',_template:'table',_captcha:'false',Nombre:n,Email:v,Origen:'Carta de la portada'})});const d=await r.json();
 if(d.success===true||d.success==='true')listo();else mal('No se ha podido enviar ahora mismo. Inténtalo otra vez.')}catch(err){mal('Revisa tu conexión e inténtalo otra vez.')}})})();
+document.getElementById('anio').textContent=Math.max(2027,new Date().getFullYear());
 const DEST_MAIL='elminbarpodcast@gmail.com';
 const _h=(location.hostname||'').toLowerCase();
 const IS_PREVIEW=_h===''||/(claude|usercontent|anthropic|localhost|127\.0\.0\.1)/.test(_h);
